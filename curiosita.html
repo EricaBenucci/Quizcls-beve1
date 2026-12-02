@@ -225,6 +225,9 @@
             font-size: 1.05em;
             font-weight: 700;
             cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
             transition: all 0.15s ease;
         }
         .vf-btn:hover:not(:disabled) {
@@ -263,6 +266,9 @@
             background: rgba(224, 172, 76, 0.18);
             border: 1px solid #e0ac4c;
             color: #f0be5e;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
         }
         .answer-verdict-badge.verdict-right {
             background: rgba(46, 125, 50, 0.42);
@@ -458,7 +464,8 @@
             color: #ff6b6b;
         }
         .tag-correct {
-            color: #81c784;
+            color: #f0be5e;
+            font-weight: 700;
         }
         .tag-missing {
             color: #ff6b6b;
@@ -872,7 +879,8 @@
         let state = {
             currentIndex: 0,
             answers: {}, // { [id]: true | false }
-            videoOpened: {} // { [id]: true }
+            videoOpened: {}, // { [id]: true }
+            completed: false
         };
 
         function loadState() {
@@ -889,6 +897,9 @@
                 if (parsed.videoOpened && typeof parsed.videoOpened === "object") {
                     state.videoOpened = parsed.videoOpened;
                 }
+                if (typeof parsed.completed === "boolean") {
+                    state.completed = parsed.completed;
+                }
             } catch (e) {}
         }
 
@@ -903,7 +914,8 @@
             state = {
                 currentIndex: 0,
                 answers: {},
-                videoOpened: {}
+                videoOpened: {},
+                completed: false
             };
             try {
                 sessionStorage.removeItem(STORAGE_KEY);
@@ -931,7 +943,8 @@
                 });
                 allScores.curiosita = {
                     score: score,
-                    total: CURIOSITA_QUESTIONS.length
+                    total: CURIOSITA_QUESTIONS.length,
+                    completed: state.completed
                 };
                 localStorage.setItem("clsb_topic_scores_v1", JSON.stringify(allScores));
             } catch (e) {}
@@ -1174,7 +1187,8 @@
 
         function renderSummary() {
             stopAudio();
-            saveTopicScoreForHome();
+            state.completed = true;
+            saveState();
             document.getElementById("questionStage").style.display = "none";
             const summarySection = document.getElementById("summarySection");
             summarySection.classList.add("active");
