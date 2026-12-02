@@ -497,7 +497,7 @@
             gap: 12px;
         }
 
-        /* --- MODALE CONFERMA USCITA LOGO E AZZERAMENTO RISPOSTE --- */
+        /* --- MODALE CONFERMA USCITA LOGO --- */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -640,7 +640,7 @@
                 <!-- SCHERMATA DI GIOCO -->
                 <div id="questionStage">
                     <div class="top-bar-q">
-                        <span id="qCounterLabel" class="topic-label">Curiosità • Domanda 1 di 12</span>
+                        <span id="qCounterLabel" class="topic-label">Domanda 1 di 12</span>
                         <button type="button" id="btnAudio" class="audio-btn">
                             <i class="fas fa-volume-up"></i>
                             <span id="audioLabel">Ascolta domanda</span>
@@ -716,17 +716,6 @@
             <div class="modal-actions">
                 <button type="button" id="btnCancelLeave" class="btn-cancel">Resta nel gioco</button>
                 <button type="button" id="btnConfirmLeave" class="btn-confirm">Esci al sito</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODALE RICHIESTA AZZERAMENTO DATI RISPOSTE -->
-    <div id="resetAnswersModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetAnswersModalText">
-        <div class="modal-card">
-            <p id="resetAnswersModalText">Sono presenti risposte salvate per Curiosità. Vuoi azzerare i dati delle risposte per ricominciare?</p>
-            <div class="modal-actions">
-                <button type="button" id="btnKeepAnswers" class="btn-cancel">Mantieni risposte</button>
-                <button type="button" id="btnConfirmResetAnswers" class="btn-confirm">Azzera risposte</button>
             </div>
         </div>
     </div>
@@ -910,27 +899,6 @@
             saveTopicScoreForHome();
         }
 
-        function resetAnswersData() {
-            state = {
-                currentIndex: 0,
-                answers: {},
-                videoOpened: {},
-                completed: false
-            };
-            try {
-                sessionStorage.removeItem(STORAGE_KEY);
-                const raw = localStorage.getItem("clsb_topic_scores_v1");
-                if (raw) {
-                    const allScores = JSON.parse(raw);
-                    if (allScores && typeof allScores === "object") {
-                        delete allScores.curiosita;
-                        localStorage.setItem("clsb_topic_scores_v1", JSON.stringify(allScores));
-                    }
-                }
-            } catch (e) {}
-            renderQuestion();
-        }
-
         function saveTopicScoreForHome() {
             try {
                 const raw = localStorage.getItem("clsb_topic_scores_v1");
@@ -1050,7 +1018,7 @@
             const chosen = state.answers[q.id];
             const hasAnswered = chosen !== undefined;
 
-            document.getElementById("qCounterLabel").textContent = `Curiosità • Domanda ${q.id} di ${total}`;
+            document.getElementById("qCounterLabel").textContent = `Domanda ${q.id} di ${total}`;
             document.getElementById("qText").textContent = q.questionText;
 
             const qImg = document.getElementById("qImage");
@@ -1241,26 +1209,6 @@
             closeSummaryToQuestion(state.currentIndex);
         });
 
-        // Modale richiesta azzeramento dati risposte all'apertura se esistono risposte salvate
-        const resetAnswersModal = document.getElementById("resetAnswersModal");
-        const btnKeepAnswers = document.getElementById("btnKeepAnswers");
-        const btnConfirmResetAnswers = document.getElementById("btnConfirmResetAnswers");
-
-        if (resetAnswersModal && btnKeepAnswers && btnConfirmResetAnswers) {
-            btnKeepAnswers.addEventListener("click", () => {
-                resetAnswersModal.classList.remove("active");
-            });
-            btnConfirmResetAnswers.addEventListener("click", () => {
-                resetAnswersModal.classList.remove("active");
-                resetAnswersData();
-            });
-            resetAnswersModal.addEventListener("click", (e) => {
-                if (e.target === resetAnswersModal) {
-                    resetAnswersModal.classList.remove("active");
-                }
-            });
-        }
-
         // Modale conferma uscita dal logo centrale
         const logoLink = document.getElementById("logo-leave-link");
         const leaveModal = document.getElementById("leaveModal");
@@ -1296,9 +1244,6 @@
         // Avvio
         loadState();
         renderQuestion();
-        if (Object.keys(state.answers).length > 0 && resetAnswersModal) {
-            resetAnswersModal.classList.add("active");
-        }
     </script>
 </body>
 </html>
