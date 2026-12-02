@@ -36,16 +36,19 @@
             z-index: 1;
         }
 
-        /* --- HEADER (SENZA MENU LATERALE E SENZA SOCIAL) --- */
+        /* --- HEADER (SENZA MENU LATERALE) --- */
         header {
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
             background-color: rgba(0, 0, 0, 0.85);
             padding: 25px 20px;
             position: relative;
             z-index: 10;
             min-height: 80px;
+        }
+        .header-spacer {
+            width: 30px;
         }
         .logo-container {
             position: absolute;
@@ -57,6 +60,20 @@
             height: 90px;
             display: block;
             cursor: pointer;
+        }
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            z-index: 15;
+        }
+        .ig-link {
+            font-size: 1.5em;
+            color: #fff;
+            text-decoration: none;
+        }
+        .ig-link:hover {
+            color: #e0ac4c;
         }
 
         /* --- CONTENUTO BENVENUTO --- */
@@ -78,31 +95,11 @@
             text-align: center;
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
         }
-        .title-row {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 14px;
-            margin-bottom: 10px;
-        }
         .welcome-box h1 {
-            margin: 0;
+            margin: 0 0 10px;
             font-size: 2.2em;
             color: #e0ac4c;
             letter-spacing: 0.5px;
-        }
-        .score-counter-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            background: rgba(224, 172, 76, 0.16);
-            border: 1px solid rgba(224, 172, 76, 0.65);
-            border-radius: 999px;
-            padding: 7px 15px;
-            font-size: 1.05em;
-            font-weight: 700;
-            color: #f0be5e;
         }
         .tagline {
             margin: 0 0 18px;
@@ -161,4 +158,268 @@
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.16);
             border-radius: 12px;
-            padding: 24px 26px
+            padding: 24px 26px;
+            text-align: left;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+        .rules-box h2 {
+            margin: 0 0 14px;
+            font-size: 1.2em;
+            color: #e0ac4c;
+            text-align: center;
+        }
+        .rules-list {
+            margin: 0;
+            padding-left: 20px;
+            line-height: 1.65;
+            font-size: 0.98em;
+        }
+        .rules-list li {
+            margin-bottom: 9px;
+        }
+        .rules-outro {
+            margin: 16px 0 0;
+            text-align: center;
+            font-weight: 700;
+            color: #e0ac4c;
+        }
+
+        /* --- MODALE CONFERMA USCITA LOGO --- */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 2000;
+        }
+        .modal-backdrop.active {
+            display: flex;
+        }
+        .modal-card {
+            background: #181818;
+            border: 1px solid rgba(224, 172, 76, 0.5);
+            border-radius: 14px;
+            padding: 24px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+        }
+        .modal-card p {
+            margin: 0 0 20px;
+            font-size: 1.1em;
+            line-height: 1.45;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        .btn-confirm {
+            background: #e0ac4c;
+            color: #111;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 18px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-cancel {
+            background: transparent;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 8px;
+            padding: 10px 18px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            background-color: rgba(0, 0, 0, 0.85);
+            text-align: center;
+            padding: 25px;
+            font-size: 0.9em;
+            margin-top: auto;
+        }
+
+        /* --- COOKIE BANNER --- */
+        #cookieBanner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            color: #fff;
+            padding: 15px;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            z-index: 1000;
+            box-sizing: border-box;
+        }
+        #cookieBanner button {
+            background: #e0ac4c;
+            color: #111;
+            border: none;
+            padding: 8px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        @media screen and (max-width: 800px) {
+            .logo-container img {
+                height: 65px;
+            }
+            .welcome-box {
+                padding: 24px 18px;
+            }
+            .welcome-box h1 {
+                font-size: 1.75em;
+            }
+        }
+
+        @media screen and (max-width: 640px) {
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+            .topic-btn,
+            .topic-btn:nth-child(4),
+            .topic-btn:nth-child(5) {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <header>
+            <div class="header-spacer" aria-hidden="true"></div>
+            <div class="logo-container">
+                <a href="https://italianbeerschool.it" id="logo-leave-link" data-url="https://italianbeerschool.it" title="Torna a Italian Beer School">
+                    <img src="Logo-IBS-italian-beer-school-firenze.png" alt="Logo IBS" />
+                </a>
+            </div>
+            <div class="nav-right">
+                <a href="https://www.instagram.com/italianbeerschool/?hl=en" target="_blank" rel="noopener" class="ig-link" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </header>
+
+        <main class="content">
+            <section class="welcome-box">
+                <h1>CHI LA SA LA BEVE!</h1>
+                <p class="tagline">Quiz di birra • Sfida gli amici • Impara • Divertiti!</p>
+                <p class="intro-text">
+                    Benvenuti ai 5 quiz di birra con 12 domande l'uno, suddivisi per argomento!
+                    Scegli da quale tema vuoi iniziare la sfida.
+                </p>
+
+                <p class="topics-title">Scegli l'argomento</p>
+                <div class="topics-grid">
+                    <button type="button" class="topic-btn" data-topic="curiosita" data-href="curiosita.html">CURIOSITÀ</button>
+                    <button type="button" class="topic-btn" data-topic="aneddoti">ANEDDOTI</button>
+                    <button type="button" class="topic-btn" data-topic="birre-dal-mondo">BIRRE DAL MONDO</button>
+                    <button type="button" class="topic-btn" data-topic="basi-del-bicchiere">LE BASI DEL BICCHIERE</button>
+                    <button type="button" class="topic-btn" data-topic="livello-conoscitore">LIVELLO CONOSCITORE</button>
+                </div>
+
+                <div class="rules-box">
+                    <h2>REGOLE DEL GIOCO</h2>
+                    <ol class="rules-list">
+                        <li><strong>Inizia il quiz:</strong> scegli uno dei 5 argomenti qui sopra per aprire la tua sfida.</li>
+                        <li><strong>Leggi e ascolta la domanda:</strong> segui la domanda sullo schermo e, quando attivato, ascoltala con l'audio.</li>
+                        <li><strong>Seleziona la risposta:</strong> rispondi e prosegui fino alla fine del pacchetto di domande.</li>
+                        <li><strong>Punteggio e soluzioni:</strong> in fondo vedrai il punteggio e le soluzioni.</li>
+                        <li><strong>Approfondisci:</strong> alla fine puoi approfondire gli argomenti di ogni singola domanda.</li>
+                    </ol>
+                    <p class="rules-outro">Buon divertimento!</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            2026 IBS ITALIAN BEER SCHOOL – P.IVA: IT07436420488 | <a href="privacy.html" style="color:#e0ac4c">Privacy</a>
+        </footer>
+    </div>
+
+    <!-- MODALE CONFERMA USCITA DAL LOGO -->
+    <div id="leaveModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="leaveModalText">
+        <div class="modal-card">
+            <p id="leaveModalText">Vuoi davvero abbandonare il gioco?</p>
+            <div class="modal-actions">
+                <button type="button" id="btnCancelLeave" class="btn-cancel">Resta nel gioco</button>
+                <button type="button" id="btnConfirmLeave" class="btn-confirm">Esci al sito</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cookieBanner">
+        <p>Utilizziamo i cookie per migliorare la tua esperienza. <a href="privacy.html" style="color:#e0ac4c">Privacy Policy</a></p>
+        <button id="acceptBtn">Accetta</button>
+    </div>
+
+    <script>
+        // Conferma uscita cliccando sul logo centrale
+        const logoLink = document.getElementById('logo-leave-link');
+        const leaveModal = document.getElementById('leaveModal');
+        const btnCancelLeave = document.getElementById('btnCancelLeave');
+        const btnConfirmLeave = document.getElementById('btnConfirmLeave');
+        let targetSiteUrl = logoLink ? (logoLink.dataset.url || logoLink.href) : 'https://italianbeerschool.it';
+
+        if (logoLink && leaveModal) {
+            logoLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                targetSiteUrl = logoLink.dataset.url || logoLink.href;
+                leaveModal.classList.add('active');
+            });
+
+            btnCancelLeave.addEventListener('click', () => {
+                leaveModal.classList.remove('active');
+            });
+
+            btnConfirmLeave.addEventListener('click', () => {
+                window.location.href = targetSiteUrl;
+            });
+
+            leaveModal.addEventListener('click', (e) => {
+                if (e.target === leaveModal) {
+                    leaveModal.classList.remove('active');
+                }
+            });
+        }
+
+        // Selezione argomento senza pop-up
+        document.querySelectorAll('.topic-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const topic = btn.dataset.topic;
+                const href = btn.dataset.href;
+                sessionStorage.setItem('clsb_selected_topic', topic);
+                if (href) {
+                    window.location.href = href;
+                }
+            });
+        });
+
+        // Cookie banner
+        const banner = document.getElementById('cookieBanner');
+        const btn = document.getElementById('acceptBtn');
+        if (!localStorage.getItem('cookiesAccepted')) {
+            banner.style.display = 'flex';
+        }
+        btn.onclick = () => {
+            localStorage.setItem('cookiesAccepted', 'true');
+            banner.style.display = 'none';
+        };
+    </script>
+</body>
+</html>
