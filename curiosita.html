@@ -36,19 +36,16 @@
             z-index: 1;
         }
 
-        /* --- HEADER (SENZA MENU LATERALE) --- */
+        /* --- HEADER (SENZA MENU LATERALE E SENZA SOCIAL) --- */
         header {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
             background-color: rgba(0, 0, 0, 0.85);
             padding: 25px 20px;
             position: relative;
             z-index: 10;
             min-height: 80px;
-        }
-        .header-spacer {
-            width: 30px;
         }
         .logo-container {
             position: absolute;
@@ -61,26 +58,12 @@
             display: block;
             cursor: pointer;
         }
-        .nav-right {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            z-index: 15;
-        }
-        .ig-link {
-            font-size: 1.5em;
-            color: #fff;
-            text-decoration: none;
-        }
-        .ig-link:hover {
-            color: #e0ac4c;
-        }
 
-        /* --- BANDA ALTA AUTOMATICA NON RISPOSTE --- */
+        /* --- BANDA ALTA AUTOMATICA --- */
         .unanswered-banner {
             background: rgba(18, 18, 18, 0.92);
             border-bottom: 1px solid rgba(224, 172, 76, 0.35);
-            padding: 12px 18px;
+            padding: 14px 18px;
             box-sizing: border-box;
         }
         .unanswered-inner {
@@ -88,27 +71,36 @@
             margin: 0 auto;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            align-items: center;
+            gap: 10px;
+            text-align: center;
+        }
+        .banner-quiz-title {
+            margin: 0;
+            font-size: 1.55em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: #e0ac4c;
         }
         .unanswered-status-row {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            font-size: 0.9em;
+            font-size: 0.95em;
         }
         .unanswered-alert {
-            color: #f0be5e;
+            color: #ff6b6b;
             font-weight: 700;
         }
         .unanswered-complete {
-            color: #7ee081;
+            color: #f0be5e;
             font-weight: 700;
         }
         .q-pills {
             display: flex;
             flex-wrap: wrap;
+            justify-content: center;
             gap: 6px;
         }
         .q-pill {
@@ -125,14 +117,14 @@
             transition: all 0.15s ease;
         }
         .q-pill.answered {
-            background: rgba(46, 125, 50, 0.45);
-            border-color: #66bb6a;
-            color: #e8f5e9;
+            background: rgba(224, 172, 76, 0.28);
+            border-color: #e0ac4c;
+            color: #f7d27c;
         }
         .q-pill.unanswered {
-            background: rgba(224, 172, 76, 0.16);
-            border-color: rgba(224, 172, 76, 0.7);
-            color: #f0be5e;
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.28);
+            color: rgba(255, 255, 255, 0.82);
         }
         .q-pill.current {
             outline: 2px solid #fff;
@@ -243,9 +235,14 @@
             color: #111;
             border-color: #e0ac4c;
         }
+        .vf-btn.selected-true {
+            background: rgba(46, 125, 50, 0.42);
+            color: #e8f5e9;
+            border-color: #66bb6a;
+        }
         .vf-btn:disabled {
             cursor: default;
-            opacity: 0.92;
+            opacity: 0.95;
         }
         .vf-btn.locked-other {
             opacity: 0.4;
@@ -457,14 +454,17 @@
             font-size: 0.9em;
             font-weight: 700;
         }
-        .tag-player {
-            color: #f0be5e;
+        .tag-player-right {
+            color: #66bb6a;
+        }
+        .tag-player-wrong {
+            color: #ff6b6b;
         }
         .tag-correct {
             color: #81c784;
         }
         .tag-missing {
-            color: #ef9a9a;
+            color: #ff6b6b;
         }
         .total-score-box {
             background: rgba(224, 172, 76, 0.14);
@@ -613,24 +613,18 @@
 <body>
     <div class="overlay">
         <header>
-            <div class="header-spacer" aria-hidden="true"></div>
             <div class="logo-container">
                 <a href="https://italianbeerschool.it" id="logo-leave-link" data-url="https://italianbeerschool.it" title="Torna a Italian Beer School">
                     <img src="Logo-IBS-italian-beer-school-firenze.png" alt="Logo IBS" />
                 </a>
             </div>
-            <div class="nav-right">
-                <a href="https://www.instagram.com/italianbeerschool/?hl=en" target="_blank" rel="noopener" class="ig-link" aria-label="Instagram">
-                    <i class="fab fa-instagram"></i>
-                </a>
-            </div>
         </header>
 
-        <!-- BANDA ALTA AUTOMATICA PER DOMANDE NON RISPOSTE -->
+        <!-- BANDA ALTA AUTOMATICA -->
         <div class="unanswered-banner" aria-live="polite">
             <div class="unanswered-inner">
+                <h2 class="banner-quiz-title">CURIOSITÀ</h2>
                 <div class="unanswered-status-row">
-                    <span class="topic-label">Curiosità • 12 Domande</span>
                     <span id="unansweredSummaryText" class="unanswered-alert"></span>
                 </div>
                 <div id="questionPills" class="q-pills" role="navigation" aria-label="Stato delle 12 domande"></div>
@@ -701,7 +695,7 @@
 
                     <div class="summary-actions">
                         <button type="button" id="btnBackToQuestions" class="nav-btn nav-btn-secondary">← Torna alle domande</button>
-                        <button type="button" id="btnRestartQuiz" class="nav-btn nav-btn-primary">Ricomincia Curiosità</button>
+                        <a href="index.html" class="nav-btn nav-btn-primary" style="text-decoration: none; display: inline-block;">Torna agli argomenti</a>
                     </div>
                 </div>
             </section>
@@ -895,6 +889,25 @@
             try {
                 sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             } catch (e) {}
+            saveTopicScoreForHome();
+        }
+
+        function saveTopicScoreForHome() {
+            try {
+                const raw = localStorage.getItem("clsb_topic_scores_v1");
+                const allScores = raw ? JSON.parse(raw) : {};
+                let score = 0;
+                CURIOSITA_QUESTIONS.forEach((q) => {
+                    if (state.answers[q.id] === q.correctAnswer) {
+                        score += 1;
+                    }
+                });
+                allScores.curiosita = {
+                    score: score,
+                    total: CURIOSITA_QUESTIONS.length
+                };
+                localStorage.setItem("clsb_topic_scores_v1", JSON.stringify(allScores));
+            } catch (e) {}
         }
 
         // Audio
@@ -947,22 +960,20 @@
             }
         });
 
-        // Banda alta automatica domande non risposte
+        // Banda alta automatica
         function renderUnansweredBanner() {
             const pillsWrap = document.getElementById("questionPills");
             const summaryEl = document.getElementById("unansweredSummaryText");
             const summaryActive = document.getElementById("summarySection").classList.contains("active");
 
-            const unansweredIds = CURIOSITA_QUESTIONS
-                .filter((q) => state.answers[q.id] === undefined)
-                .map((q) => q.id);
+            const hasUnanswered = CURIOSITA_QUESTIONS.some((q) => state.answers[q.id] === undefined);
 
-            if (unansweredIds.length === 0) {
+            if (!hasUnanswered) {
                 summaryEl.className = "unanswered-complete";
-                summaryEl.textContent = "Tutte le 12 domande hanno ricevuto risposta";
+                summaryEl.textContent = "Tutte le domande hanno ricevuto risposta";
             } else {
                 summaryEl.className = "unanswered-alert";
-                summaryEl.textContent = `Non risposte (${unansweredIds.length}): #${unansweredIds.join(", #")}`;
+                summaryEl.textContent = "Attenzione alcune domande non hanno risposta";
             }
 
             pillsWrap.innerHTML = CURIOSITA_QUESTIONS.map((q) => {
@@ -1005,14 +1016,14 @@
             const btnTrue = document.getElementById("btnTrue");
             const btnFalse = document.getElementById("btnFalse");
 
-            btnTrue.classList.remove("selected", "locked-other");
-            btnFalse.classList.remove("selected", "locked-other");
+            btnTrue.classList.remove("selected", "selected-true", "locked-other");
+            btnFalse.classList.remove("selected", "selected-true", "locked-other");
 
             if (hasAnswered) {
                 btnTrue.disabled = true;
                 btnFalse.disabled = true;
                 if (chosen === true) {
-                    btnTrue.classList.add("selected");
+                    btnTrue.classList.add("selected-true");
                     btnFalse.classList.add("locked-other");
                 } else {
                     btnFalse.classList.add("selected");
@@ -1032,9 +1043,8 @@
 
             if (hasAnswered) {
                 postArea.classList.add("visible");
-                const isRight = chosen === q.correctAnswer;
                 const answerWord = q.correctAnswer ? "VERO" : "FALSO";
-                verdictBadge.textContent = isRight ? `Risposta: ${answerWord}` : `Risposta: ${answerWord}`;
+                verdictBadge.textContent = `Risposta: ${answerWord}`;
 
                 if (state.videoOpened[q.id]) {
                     videoBox.classList.add("open");
@@ -1129,6 +1139,7 @@
 
         function renderSummary() {
             stopAudio();
+            saveTopicScoreForHome();
             document.getElementById("questionStage").style.display = "none";
             const summarySection = document.getElementById("summarySection");
             summarySection.classList.add("active");
@@ -1138,12 +1149,16 @@
 
             listEl.innerHTML = CURIOSITA_QUESTIONS.map((q) => {
                 const playerAns = state.answers[q.id];
-                if (playerAns === q.correctAnswer) {
+                const isRight = playerAns === q.correctAnswer;
+                if (isRight) {
                     score += 1;
                 }
                 const playerText = formatBoolAnswer(playerAns);
                 const correctText = formatBoolAnswer(q.correctAnswer);
-                const playerCls = playerAns === undefined ? "tag-missing" : "tag-player";
+                let playerCls = "tag-missing";
+                if (playerAns !== undefined) {
+                    playerCls = isRight ? "tag-player-right" : "tag-player-wrong";
+                }
 
                 return `
                     <div class="summary-row">
@@ -1175,16 +1190,6 @@
 
         document.getElementById("btnBackToQuestions").addEventListener("click", () => {
             closeSummaryToQuestion(state.currentIndex);
-        });
-
-        document.getElementById("btnRestartQuiz").addEventListener("click", () => {
-            state = {
-                currentIndex: 0,
-                answers: {},
-                videoOpened: {}
-            };
-            saveState();
-            renderQuestion();
         });
 
         // Modale conferma uscita dal logo centrale
