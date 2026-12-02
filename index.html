@@ -39,16 +39,13 @@
         /* --- HEADER (SENZA MENU LATERALE) --- */
         header {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
             background-color: rgba(0, 0, 0, 0.85);
             padding: 25px 20px;
             position: relative;
             z-index: 10;
             min-height: 80px;
-        }
-        .header-spacer {
-            width: 30px;
         }
         .logo-container {
             position: absolute;
@@ -60,20 +57,6 @@
             height: 90px;
             display: block;
             cursor: pointer;
-        }
-        .nav-right {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            z-index: 15;
-        }
-        .ig-link {
-            font-size: 1.5em;
-            color: #fff;
-            text-decoration: none;
-        }
-        .ig-link:hover {
-            color: #e0ac4c;
         }
 
         /* --- CONTENUTO BENVENUTO --- */
@@ -117,12 +100,36 @@
         }
 
         /* --- 5 PULSANTI ARGOMENTO (3 SOPRA + 2 SOTTO SU DESKTOP) --- */
+        .topics-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
         .topics-title {
-            margin: 0 0 14px;
+            margin: 0;
             font-size: 1.05em;
             text-transform: uppercase;
             letter-spacing: 0.8px;
             color: #e0ac4c;
+        }
+        .reset-scores-btn {
+            background: transparent;
+            color: #f0be5e;
+            border: 1px solid rgba(224, 172, 76, 0.65);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.85em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .reset-scores-btn:hover {
+            background: rgba(224, 172, 76, 0.18);
+            color: #fff;
         }
         .topics-grid {
             display: grid;
@@ -136,12 +143,23 @@
             color: #111;
             border: none;
             border-radius: 10px;
-            padding: 15px 16px;
+            padding: 14px 14px;
             font-family: 'Quicksand', sans-serif;
-            font-size: 1em;
+            font-size: 0.98em;
             font-weight: 700;
             cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
             transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .topic-score-label {
+            font-size: 0.84em;
+            font-weight: 700;
+            color: #111;
+            opacity: 0.9;
         }
         .topic-btn:nth-child(4),
         .topic-btn:nth-child(5) {
@@ -302,15 +320,9 @@
 <body>
     <div class="overlay">
         <header>
-            <div class="header-spacer" aria-hidden="true"></div>
             <div class="logo-container">
                 <a href="https://italianbeerschool.it" id="logo-leave-link" data-url="https://italianbeerschool.it" title="Torna a Italian Beer School">
                     <img src="Logo-IBS-italian-beer-school-firenze.png" alt="Logo IBS" />
-                </a>
-            </div>
-            <div class="nav-right">
-                <a href="https://www.instagram.com/italianbeerschool/?hl=en" target="_blank" rel="noopener" class="ig-link" aria-label="Instagram">
-                    <i class="fab fa-instagram"></i>
                 </a>
             </div>
         </header>
@@ -324,13 +336,31 @@
                     Scegli da quale tema vuoi iniziare la sfida.
                 </p>
 
-                <p class="topics-title">Scegli l'argomento</p>
+                <div class="topics-header-row">
+                    <p class="topics-title">Scegli l'argomento</p>
+                    <button type="button" id="btnResetScores" class="reset-scores-btn">Azzera risultati</button>
+                </div>
                 <div class="topics-grid">
-                    <button type="button" class="topic-btn" data-topic="curiosita" data-href="curiosita.html">CURIOSITÀ</button>
-                    <button type="button" class="topic-btn" data-topic="aneddoti">ANEDDOTI</button>
-                    <button type="button" class="topic-btn" data-topic="birre-dal-mondo">BIRRE DAL MONDO</button>
-                    <button type="button" class="topic-btn" data-topic="basi-del-bicchiere">LE BASI DEL BICCHIERE</button>
-                    <button type="button" class="topic-btn" data-topic="livello-conoscitore">LIVELLO CONOSCITORE</button>
+                    <button type="button" class="topic-btn" data-topic="curiosita" data-href="curiosita.html">
+                        <span>CURIOSITÀ</span>
+                        <span class="topic-score-label" data-score-topic="curiosita">0/12 risposte corrette!</span>
+                    </button>
+                    <button type="button" class="topic-btn" data-topic="aneddoti">
+                        <span>ANEDDOTI</span>
+                        <span class="topic-score-label" data-score-topic="aneddoti">0/12 risposte corrette!</span>
+                    </button>
+                    <button type="button" class="topic-btn" data-topic="birre-dal-mondo">
+                        <span>BIRRE DAL MONDO</span>
+                        <span class="topic-score-label" data-score-topic="birre-dal-mondo">0/12 risposte corrette!</span>
+                    </button>
+                    <button type="button" class="topic-btn" data-topic="basi-del-bicchiere">
+                        <span>LE BASI DEL BICCHIERE</span>
+                        <span class="topic-score-label" data-score-topic="basi-del-bicchiere">0/12 risposte corrette!</span>
+                    </button>
+                    <button type="button" class="topic-btn" data-topic="livello-conoscitore">
+                        <span>LIVELLO CONOSCITORE</span>
+                        <span class="topic-score-label" data-score-topic="livello-conoscitore">0/12 risposte corrette!</span>
+                    </button>
                 </div>
 
                 <div class="rules-box">
@@ -369,6 +399,46 @@
     </div>
 
     <script>
+        const SCORES_STORAGE_KEY = 'clsb_topic_scores_v1';
+
+        function renderTopicScores() {
+            let scores = {};
+            try {
+                const raw = localStorage.getItem(SCORES_STORAGE_KEY);
+                if (raw) scores = JSON.parse(raw) || {};
+            } catch (e) {
+                scores = {};
+            }
+
+            document.querySelectorAll('.topic-score-label').forEach((el) => {
+                const topic = el.dataset.scoreTopic;
+                const entry = scores[topic];
+                if (entry && entry.completed === true && typeof entry.score === 'number' && typeof entry.total === 'number') {
+                    el.textContent = `${entry.score}/${entry.total} risposte corrette!`;
+                } else {
+                    el.textContent = '0/12 risposte corrette!';
+                }
+            });
+        }
+
+        renderTopicScores();
+
+        // Tasto esclusivo in index per azzerare tutti i risultati e ricominciare da capo
+        const btnResetScores = document.getElementById('btnResetScores');
+        if (btnResetScores) {
+            btnResetScores.addEventListener('click', () => {
+                try {
+                    localStorage.removeItem(SCORES_STORAGE_KEY);
+                    sessionStorage.removeItem('clsb_curiosita_state_v1');
+                    sessionStorage.removeItem('clsb_aneddoti_state_v1');
+                    sessionStorage.removeItem('clsb_birre-dal-mondo_state_v1');
+                    sessionStorage.removeItem('clsb_basi-del-bicchiere_state_v1');
+                    sessionStorage.removeItem('clsb_livello-conoscitore_state_v1');
+                } catch (e) {}
+                renderTopicScores();
+            });
+        }
+
         // Conferma uscita cliccando sul logo centrale
         const logoLink = document.getElementById('logo-leave-link');
         const leaveModal = document.getElementById('leaveModal');
