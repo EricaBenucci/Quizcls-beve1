@@ -118,14 +118,19 @@
             letter-spacing: 0.8px;
             color: #e0ac4c;
         }
+        .reset-all-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
         .reset-scores-btn {
             background: transparent;
             color: #f0be5e;
             border: 1px solid rgba(224, 172, 76, 0.65);
             border-radius: 8px;
-            padding: 6px 12px;
+            padding: 8px 16px;
             font-family: 'Quicksand', sans-serif;
-            font-size: 0.85em;
+            font-size: 0.9em;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.15s ease;
@@ -138,7 +143,7 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 14px;
-            margin-bottom: 30px;
+            margin-bottom: 18px;
         }
         .topic-card {
             background: #e0ac4c;
@@ -359,7 +364,6 @@
 
                 <div class="topics-header-row">
                     <p class="topics-title">Scegli l'argomento</p>
-                    <button type="button" id="btnResetScores" class="reset-scores-btn">Azzera risultati</button>
                 </div>
                 <div class="topics-grid">
                     <div class="topic-card">
@@ -411,14 +415,20 @@
                     </div>
                 </div>
 
+                <div class="reset-all-wrap">
+                    <button type="button" id="btnResetScores" class="reset-scores-btn">Azzera tutti i risultati</button>
+                </div>
+
                 <div class="rules-box">
                     <h2>REGOLE DEL GIOCO</h2>
                     <ol class="rules-list">
                         <li><strong>Inizia il quiz:</strong> scegli uno dei 5 argomenti per iniziare la tua sfida.</li>
-                        <li><strong>Leggi e ascolta la domanda</strong></li>
-                        <li><strong>Seleziona la risposta e verifica</strong><br>Prosegui fino alla fine delle domande per vedere il tuo punteggio e confrontare con i tuoi amici!<br>Puoi azzerare le risposte e ripetere le sfide tutte le volte che vuoi!</li>
-                        <li><strong>Punteggio e soluzioni:</strong> in fondo vedrai il punteggio e le soluzioni.</li>
-                        <li><strong>Approfondisci:</strong> puoi scoprire nel video i dettagli e di ogni singola storia.</li>
+                        <li><strong>Leggi e ascolta bene la domanda</strong></li>
+                        <li><strong>Seleziona la risposta, vedrai subito se è corretta!</strong></li>
+                        <li><strong>Approfondisci grazie al video.</strong></li>
+                        <li><strong>Verifica alla fine il tuo punteggio.</strong></li>
+                        <li><strong>Puoi saltare momentaneamente una domanda e rispondere dopo, non dimenticarla! Altrimenti conterà come risposta errata.</strong></li>
+                        <li><strong>Sfidati con i tuoi amici!</strong></li>
                     </ol>
                     <p class="rules-outro">Buon divertimento!</p>
                 </div>
