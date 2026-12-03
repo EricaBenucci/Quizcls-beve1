@@ -162,7 +162,7 @@
             text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            justify-content: center;
             transition: all 0.15s ease;
         }
         .banner-index-btn:hover {
@@ -444,7 +444,7 @@
             margin-bottom: 24px;
         }
         .summary-header h1 {
-            margin: 0 0 8px;
+            margin: 0;
             color: #e0ac4c;
             font-size: 1.9em;
         }
@@ -627,14 +627,108 @@
         }
 
         @media screen and (max-width: 800px) {
+            header {
+                padding: 10px 14px;
+                min-height: 54px;
+            }
             .logo-container img {
-                height: 65px;
+                height: 46px;
+            }
+            .unanswered-banner {
+                padding: 9px 12px;
+            }
+            .unanswered-inner {
+                gap: 6px;
+            }
+            .banner-quiz-title {
+                font-size: 1.18em;
+                letter-spacing: 1px;
+            }
+            .unanswered-status-row {
+                font-size: 0.84em;
+            }
+            .banner-controls-row {
+                gap: 6px;
+            }
+            .q-pills {
+                gap: 4px;
+            }
+            .q-pill {
+                width: 26px;
+                height: 26px;
+                border-radius: 6px;
+                font-size: 0.78em;
+            }
+            .banner-index-btn {
+                padding: 5px 10px;
+                font-size: 0.76em;
+            }
+            .content {
+                padding: 14px 12px 24px;
             }
             .quiz-card {
-                padding: 22px 16px;
+                padding: 16px 14px;
+                border-radius: 14px;
+            }
+            .top-bar-q {
+                margin-bottom: 10px;
+            }
+            .audio-btn {
+                padding: 6px 12px;
+                font-size: 0.84em;
+            }
+            .question-image-box {
+                margin: 0 auto 12px;
+                max-height: 170px;
+            }
+            .question-image-box img {
+                max-height: 170px;
             }
             .question-text {
-                font-size: 1.1em;
+                margin: 0 auto 14px;
+                font-size: 1.04em;
+                line-height: 1.4;
+            }
+            .vf-buttons {
+                gap: 10px;
+                margin: 0 auto 12px;
+            }
+            .vf-btn {
+                padding: 11px 12px;
+                font-size: 0.98em;
+            }
+            .post-answer-area {
+                margin: 0 auto 14px;
+                gap: 10px;
+            }
+            .answer-verdict-badge {
+                padding: 7px 14px;
+                font-size: 0.9em;
+            }
+            .video-unlock-btn {
+                padding: 9px 15px;
+                font-size: 0.9em;
+            }
+            .video-player-box video {
+                max-height: 200px;
+            }
+            .result-cta-wrap {
+                margin: 0 auto 14px;
+            }
+            .btn-result-cta {
+                padding: 11px 18px;
+                font-size: 0.98em;
+            }
+            .nav-controls {
+                padding-top: 12px;
+            }
+            .nav-btn {
+                padding: 8px 14px;
+                font-size: 0.9em;
+            }
+            .footer {
+                padding: 14px 12px;
+                font-size: 0.8em;
             }
         }
 
@@ -672,10 +766,7 @@
                 </div>
                 <div class="banner-controls-row">
                     <div id="questionPills" class="q-pills" role="navigation" aria-label="Stato delle 12 domande"></div>
-                    <a href="index.html" class="banner-index-btn" title="Torna all'indice delle sfide">
-                        <i class="fas fa-list-ul"></i>
-                        <span>Torna all'indice delle sfide</span>
-                    </a>
+                    <a href="index.html" class="banner-index-btn" title="Torna all'indice delle sfide">Torna all'indice delle sfide</a>
                 </div>
             </div>
         </div>
@@ -731,7 +822,6 @@
                 <div id="summarySection" class="summary-section">
                     <div class="summary-header">
                         <h1>Il tuo risultato — Birre di Natale</h1>
-                        <p class="summary-info-sub">Ecco il riepilogo delle 12 domande, la tua risposta e quella corretta.</p>
                     </div>
 
                     <div id="summaryList" class="summary-list"></div>
@@ -1036,7 +1126,7 @@
 
             if (!hasUnanswered) {
                 summaryEl.className = "unanswered-complete";
-                summaryEl.textContent = "Tutte le domande hanno ricevuto risposta";
+                summaryEl.textContent = "";
             } else if (isAtLastQuestion || summaryActive) {
                 summaryEl.className = "unanswered-alert";
                 summaryEl.textContent = "Attenzione alcune domande non hanno risposta";
