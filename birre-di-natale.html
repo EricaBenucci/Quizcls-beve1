@@ -97,6 +97,13 @@
             color: #f0be5e;
             font-weight: 700;
         }
+        .banner-controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
         .q-pills {
             display: flex;
             flex-wrap: wrap;
@@ -114,12 +121,25 @@
             font-size: 0.85em;
             font-weight: 700;
             cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
             transition: all 0.15s ease;
         }
         .q-pill.answered {
             background: rgba(224, 172, 76, 0.28);
             border-color: #e0ac4c;
             color: #f7d27c;
+        }
+        .q-pill.pill-right {
+            background: rgba(46, 125, 50, 0.36);
+            border-color: #66bb6a;
+            color: #e8f5e9;
+        }
+        .q-pill.pill-wrong {
+            background: rgba(198, 40, 40, 0.36);
+            border-color: #ef5350;
+            color: #ffebee;
         }
         .q-pill.unanswered {
             background: rgba(255, 255, 255, 0.05);
@@ -129,6 +149,25 @@
         .q-pill.current {
             outline: 2px solid #fff;
             transform: scale(1.06);
+        }
+        .banner-index-btn {
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(224, 172, 76, 0.65);
+            background: rgba(224, 172, 76, 0.14);
+            color: #f7d27c;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.82em;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+        .banner-index-btn:hover {
+            background: #e0ac4c;
+            color: #111;
         }
 
         /* --- CONTENUTO PRINCIPALE --- */
@@ -631,7 +670,13 @@
                 <div class="unanswered-status-row">
                     <span id="unansweredSummaryText" class="unanswered-complete"></span>
                 </div>
-                <div id="questionPills" class="q-pills" role="navigation" aria-label="Stato delle 12 domande"></div>
+                <div class="banner-controls-row">
+                    <div id="questionPills" class="q-pills" role="navigation" aria-label="Stato delle 12 domande"></div>
+                    <a href="index.html" class="banner-index-btn" title="Torna all'indice delle sfide">
+                        <i class="fas fa-list-ul"></i>
+                        <span>Torna all'indice delle sfide</span>
+                    </a>
+                </div>
             </div>
         </div>
 
@@ -698,7 +743,7 @@
 
                     <div class="summary-actions">
                         <button type="button" id="btnBackToQuestions" class="nav-btn nav-btn-secondary">← Torna alle domande</button>
-                        <a href="index.html" class="nav-btn nav-btn-primary" style="text-decoration: none; display: inline-block;">Torna agli argomenti</a>
+                        <a href="index.html" class="nav-btn nav-btn-primary" style="text-decoration: none; display: inline-block;">Torna all'indice delle sfide</a>
                     </div>
                 </div>
             </section>
@@ -732,11 +777,11 @@
             {
                 id: 1,
                 slug: "stile-birra-di-natale",
-                shortName: "Esiste uno stile ben preciso chiamato \"Birra di Natale\"?",
+                shortName: "Esiste uno stile chiamato \"Birra di Natale\"?",
                 image: "stile-birra-di-natale.webp",
                 audioFile: "stile-birra-di-natale.mp3",
                 videoFile: "spiegazione-stile-birra-di-natale.mp4",
-                questionText: "Esiste uno stile ben preciso chiamato \"Birra di Natale\"?",
+                questionText: "Esiste uno stile chiamato \"Birra di Natale\"?",
                 audioExtendedText: "Si sente spesso parlare di 'Birre di Natale': con questa espressione si fa riferimento a uno stile ben preciso, con caratteristiche e una ricetta codificata? Vero o falso?",
                 explanationText: "È falso: non esiste un unico stile codificato con una ricetta fissa. Con \"birra di Natale\" si indica una categoria stagionale molto ampia, che cambia a seconda dei paesi, delle tradizioni e della fantasia del birraio.",
                 correctAnswer: false
@@ -1001,11 +1046,17 @@
             }
 
             pillsWrap.innerHTML = BIRRE_DI_NATALE_QUESTIONS.map((q) => {
-                const isAnswered = state.answers[q.id] !== undefined;
+                const chosen = state.answers[q.id];
+                const isAnswered = chosen !== undefined;
+                const isRight = isAnswered && chosen === q.correctAnswer;
                 const isCurrent = !summaryActive && state.currentIndex === (q.id - 1);
+                let stateCls = "unanswered";
+                if (isAnswered) {
+                    stateCls = isRight ? "pill-right" : "pill-wrong";
+                }
                 const cls = [
                     "q-pill",
-                    isAnswered ? "answered" : "unanswered",
+                    stateCls,
                     isCurrent ? "current" : ""
                 ].filter(Boolean).join(" ");
                 return `<button type="button" class="${cls}" data-goto="${q.id - 1}" title="Vai alla domanda ${q.id}">${q.id}</button>`;
