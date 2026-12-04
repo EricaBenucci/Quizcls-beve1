@@ -11,7 +11,7 @@
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Birre di Natale — Chi la sa la beve! | Italian Beer School</title>
+    <title>Curiosità — Chi la sa la beve! | Italian Beer School</title>
     <link rel="icon" type="image/png" href="favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
@@ -760,7 +760,7 @@
         <!-- BANDA ALTA AUTOMATICA -->
         <div class="unanswered-banner" aria-live="polite">
             <div class="unanswered-inner">
-                <h2 class="banner-quiz-title">BIRRE DI NATALE</h2>
+                <h2 class="banner-quiz-title">CURIOSITÀ</h2>
                 <div class="unanswered-status-row">
                     <span id="unansweredSummaryText" class="unanswered-complete"></span>
                 </div>
@@ -784,7 +784,7 @@
                     </div>
 
                     <div class="question-image-box">
-                        <img id="qImage" src="stile-birra-di-natale.webp" alt="" />
+                        <img id="qImage" src="space-barley.webp" alt="" />
                     </div>
 
                     <p id="qText" class="question-text"></p>
@@ -821,7 +821,7 @@
                 <!-- SCHERMATA RIEPILOGO FINALE -->
                 <div id="summarySection" class="summary-section">
                     <div class="summary-header">
-                        <h1>Il tuo risultato — Birre di Natale</h1>
+                        <h1>Il tuo risultato — Curiosità</h1>
                     </div>
 
                     <div id="summaryList" class="summary-list"></div>
@@ -863,130 +863,130 @@
     <audio id="questionAudio"></audio>
 
     <script>
-        const BIRRE_DI_NATALE_QUESTIONS = [
+        const CURIOSITA_QUESTIONS = [
             {
                 id: 1,
-                slug: "stile-birra-di-natale",
-                shortName: "Esiste uno stile chiamato \"Birra di Natale\"?",
-                image: "stile-birra-di-natale.webp",
-                audioFile: "stile-birra-di-natale.mp3",
-                videoFile: "spiegazione-stile-birra-di-natale.mp4",
-                questionText: "Esiste uno stile chiamato \"Birra di Natale\"?",
-                audioExtendedText: "Si sente spesso parlare di 'Birre di Natale': con questa espressione si fa riferimento a uno stile ben preciso, con caratteristiche e una ricetta codificata? Vero o falso?",
-                explanationText: "È falso: non esiste un unico stile codificato con una ricetta fissa. Con \"birra di Natale\" si indica una categoria stagionale molto ampia, che cambia a seconda dei paesi, delle tradizioni e della fantasia del birraio.",
-                correctAnswer: false
-            },
-            {
-                id: 2,
-                slug: "rivolte-natale-cromwell",
-                shortName: "Nel Seicento in Inghilterra il Natale venne abolito per legge, portando a vere \"rivolte della birra\"?",
-                image: "rivolte-natale-cromwell.webp",
-                audioFile: "rivolte-natale-cromwell.mp3",
-                videoFile: "spiegazione-rivolte-natale-cromwell.mp4",
-                questionText: "Nel Seicento in Inghilterra il Natale venne abolito per legge, portando a vere \"rivolte della birra\"?",
-                audioExtendedText: "Nell'Inghilterra puritana del Seicento, Oliver Cromwell arrivò a vietare per legge i festeggiamenti del Natale considerandoli troppo pagani e licenziosi, scatenando vere e proprie proteste popolari a base di birra e taverne prese d'assalto: vero o falso?",
-                explanationText: "È vero: durante il periodo puritano del Seicento le restrizioni sul Natale scatenarono forti malumori, con proteste di piazza e taverne riaperte a forza dove si brindava proprio in segno di sfida.",
+                slug: "space-barley",
+                shortName: "Nel 2006 alcuni semi d'orzo sono stati inviati a bordo di una Stazione Spaziale per poi tornare sulla terra e dare luogo ad una birra: vero o falso?",
+                image: "space-barley.webp",
+                audioFile: "space-barley.mp3",
+                videoFile: "spiegazione-space-barley.mp4",
+                questionText: "Nel 2006 alcuni semi d'orzo sono stati inviati a bordo di una Stazione Spaziale per poi tornare sulla terra e dare luogo ad una birra: vero o falso?",
+                audioExtendedText: "Nel 2006 alcuni semi d'orzo sono stati portati a bordo della Stazione Spaziale Internazionale nell'ambito del progetto Space Barley, sono tornati poi sulla terra, seminati e hanno dato luogo ad altro orzo utilizzato in seguito per produrre una birra da Sapporo, andata in vendita a prezzi stellari! Secondo te è vero o falso?",
+                explanationText: "È vero: nel 2006 alcuni semi d'orzo trascorsero cinque mesi sulla Stazione Spaziale Internazionale. Una volta rientrati, furono seminati e coltivati per produrre una birra celebrativa in edizione limitatissima firmata Sapporo, diventata così ambita da arrivare a cifre da capogiro.",
                 correctAnswer: true
             },
             {
+                id: 2,
+                slug: "birre-per-cani",
+                shortName: "Sono state inventate delle birre per cani a diversa gradazione alcolica indicate a seconda della taglia del miglior amico dell'uomo: vero o falso?",
+                image: "birre-per-cani.webp",
+                audioFile: "birre-per-cani.mp3",
+                videoFile: "spiegazione-birre-per-cani.mp4",
+                questionText: "Sono state inventate delle birre per cani a diversa gradazione alcolica indicate a seconda della taglia del miglior amico dell'uomo: vero o falso?",
+                audioExtendedText: "Sono state inventate delle birre per cani a diversa gradazione alcolica pensate a seconda della taglia per non far ubriacare il miglior amico dell'uomo: vero o falso?",
+                explanationText: "È falso: esistono davvero delle bevande pensate per i cani che ricordano le nostre birre! Ma sono analcoliche e prive di luppolo, che per loro è tossico. Quindi birra analcolica per un brindisi con il loro umano preferito!",
+                correctAnswer: false
+            },
+            {
                 id: 3,
-                slug: "festival-birre-di-natale",
-                shortName: "Esiste un festival interamente dedicato alle birre di Natale?",
-                image: "festival-birre-di-natale.webp",
-                audioFile: "festival-birre-di-natale.mp3",
-                videoFile: "spiegazione-festival-birre-di-natale.mp4",
-                questionText: "Esiste un festival interamente dedicato alle birre di Natale?",
-                audioExtendedText: "Esiste una manifestazione dedicata a queste birre dove si possono trovare oltre 200 etichette e va prenotata addirittura mesi prima? Vero o falso?",
-                explanationText: "È vero: ci sono manifestazioni dedicate proprio alle birre invernali e natalizie, come il celebre festival di Essen in Belgio, dove si assaggiano centinaia di etichette stagionali e conviene muoversi in anticipo per il posto.",
+                slug: "birra-in-polvere",
+                shortName: "È stata prodotta una birra in polvere da ricostituire con acqua: vero o falso?",
+                image: "birra-in-polvere.webp",
+                audioFile: "birra-in-polvere.mp3",
+                videoFile: "spiegazione-birra-in-polvere.mp4",
+                questionText: "È stata prodotta una birra in polvere da ricostituire con acqua: vero o falso?",
+                audioExtendedText: "Nel corso del tempo sono stati realizzati esperimenti per ottenere birra in polvere da ricostituire con acqua. È vero o falso?",
+                explanationText: "È vero! Sono stati sviluppati diversi esperimenti commerciali e brevetti per ottenere birra disidratata in granuli. Basta aggiungere acqua frizzante per ricostituirla, una soluzione pensata per abbattere peso, ingombro e costi di trasporto. C'è però un limite chimico importante: queste versioni sono analcoliche, perché l'etanolo è liquido a temperatura ambiente ed evapora durante il processo di essiccazione, rendendo impossibile ridurlo in polvere senza processi complessi e molto costosi.",
                 correctAnswer: true
             },
             {
                 id: 4,
-                slug: "botte-heidelberg-natale",
-                shortName: "In Germania esiste una botte di birra da 200.000 litri costruita per offrire birra gratis a Natale?",
-                image: "botte-heidelberg-natale.webp",
-                audioFile: "botte-heidelberg-natale.mp3",
-                videoFile: "spiegazione-botte-heidelberg-natale.mp4",
-                questionText: "In Germania esiste una botte di birra da 200.000 litri costruita per offrire birra gratis a Natale?",
-                audioExtendedText: "Nel castello tedesco di Heidelberg è custodita una botte colossale da oltre 200.000 litri che veniva riempita ogni anno dai birrai della città per offrire birra gratuita ai cittadini la notte di Natale: vero o falso?",
-                explanationText: "È falso: la botte gigante di Heidelberg esiste davvero ed è enorme, ma serviva per il vino raccolto come tributo dai vignaioli del Palatinato, non per distribuire birra gratis a Natale.",
+                slug: "birra-scura-piu-alcolica",
+                shortName: "Una birra scura è sempre più alcolica di una chiara?",
+                image: "birra-scura-piu-alcolica.webp",
+                audioFile: "birra-scura-piu-alcolica.mp3",
+                videoFile: "spiegazione-birra-scura-piu-alcolica.mp4",
+                questionText: "Una birra scura è sempre più alcolica di una chiara?",
+                audioExtendedText: "Se una birra ha un colore nero o molto scuro, significa che ha sempre una gradazione alcolica più alta rispetto a una birra chiara: vero o falso?",
+                explanationText: "È falso: il colore scuro non è sinonimo di alta gradazione alcolica. Il tono nero, marrone o mogano dipende dai malti tostati o torrefatti usati in ricetta, mentre l'alcol dipende dagli zuccheri fermentati dal lievito: esistono birre scurissime ma leggere, come certe Dark Mild o Session Stout, e birre chiare molto alcoliche.",
                 correctAnswer: false
             },
             {
                 id: 5,
-                slug: "kerstbier-spezie-miele",
-                shortName: "È possibile usare spezie e miele nelle birre di Natale belghe?",
-                image: "kerstbier-spezie-miele.webp",
-                audioFile: "kerstbier-spezie-miele.mp3",
-                videoFile: "spiegazione-kerstbier-spezie-miele.mp4",
-                questionText: "È possibile usare spezie e miele nelle birre di Natale belghe?",
-                audioExtendedText: "Nelle Kerstbier belghe, birre del periodo di Natale, è frequente l'uso di spezie, zucchero candito, miele o caramello per donare aromi ed elevare l'alcol. Vero o falso?",
-                explanationText: "È vero: nella tradizione delle Kerstbier belghe si usano spesso spezie, zuccheri canditi, miele o caramello. Questi ingredienti arricchiscono il profilo aromatico, scaldano il sorso e fanno salire la struttura e la gradazione alcolica.",
+                slug: "cone-top-cans",
+                shortName: "In passato esistevano lattine a forma di bottiglia di vetro: vero o falso?",
+                image: "cone-top-cans.webp",
+                audioFile: "cone-top-cans.mp3",
+                videoFile: "spiegazione-cone-top-cans.mp4",
+                questionText: "In passato esistevano lattine a forma di bottiglia di vetro: vero o falso?",
+                audioExtendedText: "Prima che si affermassero le classiche lattine cilindriche che conosciamo oggi, alcuni birrifici vendevano la birra in lattine metalliche con il collo stretto e la forma delle tradizionali bottiglie di vetro. Vero o falso?",
+                explanationText: "È vero! Tra gli anni Trenta e Cinquanta esistevano le cosiddette cone-top cans, lattine in banda stagnata con la parte superiore a cono e chiuse da un normale tappo a corona, proprio come le bottiglie. Furono inventate perché i birrifici potessero usare le stesse linee di imbottigliamento e tappatura già presenti negli impianti, senza dover acquistare macchinari costosi per sigillare le lattine piatte. Con il tempo, il calo dei costi delle linee di inscatolamento moderne e il minore ingombro delle lattine cilindriche durante il trasporto le fecero sparire dal mercato.",
                 correctAnswer: true
             },
             {
                 id: 6,
-                slug: "alta-fermentazione-obbligatoria",
-                shortName: "Per produrre birre di Natale è necessario il lievito ad alta fermentazione?",
-                image: "alta-fermentazione-obbligatoria.webp",
-                audioFile: "alta-fermentazione-obbligatoria.mp3",
-                videoFile: "spiegazione-alta-fermentazione-obbligatoria.mp4",
-                questionText: "Per produrre birre di Natale è necessario il lievito ad alta fermentazione?",
-                audioExtendedText: "Le birre di Natale sono caratterizzate da profumi intensi e complessi. Per ottenerli i mastri birrai devono ricorrere necessariamente all'impiego di lieviti ad alta fermentazione che sono responsabili della produzione di esteri fruttati e fenoli speziati. Vero o falso?",
-                explanationText: "È falso: non è una regola obbligatoria. Anche le basse fermentazioni possono dare birre invernali ricche e complesse, giocando su malti speciali, tempi di maturazione e spezie, senza bisogno di affidarsi solo ai lieviti ale.",
+                slug: "pane-liquido-porridge",
+                shortName: "L'espressione \"pane liquido\" indica una ricetta a base di pane inzuppato in birra?",
+                image: "pane-liquido-porridge.webp",
+                audioFile: "pane-liquido-porridge.mp3",
+                videoFile: "spiegazione-pane-liquido-porridge.mp4",
+                questionText: "L'espressione \"pane liquido\" indica una ricetta a base di pane inzuppato in birra?",
+                audioExtendedText: "Il cosiddetto 'pane liquido', preparato con birra e pane raffermo, era una specie di porridge e costituiva la colazione dei monaci in molte abbazie: vero o falso?",
+                explanationText: "È falso: non è un porridge con il pane raffermo. L'espressione \"pane liquido\" è una metafora storica nata per descrivere birre ricche e nutrienti, capaci di sostenere chi beveva anche nei periodi di digiuno.",
                 correctAnswer: false
             },
             {
                 id: 7,
-                slug: "birra-calda-gluhbier",
-                shortName: "Si può bere la birra calda?",
-                image: "birra-calda-gluhbier.webp",
-                audioFile: "birra-calda-gluhbier.mp3",
-                videoFile: "spiegazione-birra-calda-gluhbier.mp4",
-                questionText: "Si può bere la birra calda?",
-                audioExtendedText: "In diverse tradizioni europee la birra può essere scaldata e bevuta nelle stagioni fredde, prende nomi come Glühbier, Heißbier o Hot Flip: vero o falso?",
-                explanationText: "È vero: scaldare la birra con spezie, miele o agrumi è un'antica usanza invernale. Che si chiami Glühbier, Heißbier o Hot Flip, è pensata proprio per scaldare nelle serate più fredde.",
+                slug: "bagni-di-birra",
+                shortName: "Esistono spa in Europa dove ci si immerge in vasche di birra?",
+                image: "bagni-di-birra.webp",
+                audioFile: "bagni-di-birra.mp3",
+                videoFile: "spiegazione-bagni-di-birra.mp4",
+                questionText: "Esistono spa in Europa dove ci si immerge in vasche di birra?",
+                audioExtendedText: "In Europa esistono vere e proprie spa e centri benessere in cui ci si immerge in vasche calde piene di birra, luppolo e lievito: vero o falso?",
+                explanationText: "È vero: in diversi centri termali, soprattutto tra Repubblica Ceca e Austria, esistono i bagni di birra. Si sta immersi in acqua calda arricchita con ingredienti birrai come luppolo, lievito o malto, spesso con un boccale di birra a portata di mano, per un'esperienza rilassante e curiosa che punta sul benessere della pelle più che su miracoli medici.",
                 correctAnswer: true
             },
             {
                 id: 8,
-                slug: "j-dag-danimarca",
-                shortName: "In Danimarca il J-Dag è il giorno in cui si festeggia il lancio ufficiale delle birre di Natale?",
-                image: "j-dag-danimarca.webp",
-                audioFile: "j-dag-danimarca.mp3",
-                videoFile: "spiegazione-j-dag-danimarca.mp4",
-                questionText: "In Danimarca il J-Dag è il giorno in cui si festeggia il lancio ufficiale delle birre di Natale?",
-                audioExtendedText: "In Danimarca, il primo venerdì di novembre si celebra il J-Dag, una vera e propria festa nazionale in cui allo scoccare dell'ora X vengono stappate e lanciate ufficialmente le birre di Natale della stagione, come la celebre Julebryg: vero o falso?",
-                explanationText: "È vero: il J-Dag in Danimarca è una vera festa collettiva che dà il via ufficiale alla stagione delle birre natalizie, tra pub affollati, brindisi e l'arrivo atteso della Julebryg.",
+                slug: "luppolo-cannabis",
+                shortName: "Il luppolo è parente della cannabis?",
+                image: "luppolo-cannabis.webp",
+                audioFile: "luppolo-cannabis.mp3",
+                videoFile: "spiegazione-luppolo-cannabis.mp4",
+                questionText: "Il luppolo è parente della cannabis?",
+                audioExtendedText: "Il luppolo che dà aroma e amaro alla birra appartiene davvero alla stessa famiglia botanica della cannabis: vero o falso?",
+                explanationText: "È vero: luppolo (Humulus lupulus) e cannabis fanno parte della stessa famiglia botanica, le Cannabaceae. Condividono anche alcuni composti aromatici, come certi terpeni, che possono regalare note erbacee o resinose in birra, pur trattandosi di piante distinte con effetti e usi completamente diversi.",
                 correctAnswer: true
             },
             {
                 id: 9,
-                slug: "wassail-vassalli",
-                shortName: "Il Wassail era il brindisi obbligatorio dei vassalli al signore feudale per Natale?",
-                image: "wassail-vassalli.webp",
-                audioFile: "wassail-vassalli.mp3",
-                videoFile: "spiegazione-wassail-vassalli.mp4",
-                questionText: "Il Wassail era il brindisi obbligatorio dei vassalli al signore feudale per Natale?",
-                audioExtendedText: "Nel Medioevo inglese il Wassail era il brindisi fiscale con cui i vassalli pagavano una tassa in birra al signore del feudo alla vigilia di Natale: vero o falso?",
-                explanationText: "È falso: non c'entra nulla con i vassalli o con una tassa feudale. Il termine deriva dall'antico augurio anglosassone \"waes hael\", cioè \"stai in salute\", legato ai brindisi invernali e ai riti di buon augurio nei frutteti.",
+                slug: "lattine-anni-settanta",
+                shortName: "Le prime lattine di birra nacquero negli anni Settanta?",
+                image: "lattine-anni-settanta.webp",
+                audioFile: "lattine-anni-settanta.mp3",
+                videoFile: "spiegazione-lattine-anni-settanta.mp4",
+                questionText: "Le prime lattine di birra nacquero negli anni Settanta?",
+                audioExtendedText: "La prima birra in lattina della storia arrivò sugli scaffali soltanto negli anni Settanta del Novecento: vero o falso?",
+                explanationText: "È falso: le prime lattine di birra fecero la loro comparsa ben prima, negli anni Trenta del Novecento. Il debutto commerciale storico avvenne nel gennaio 1935 negli Stati Uniti con la Krueger's Finest Beer, seguita a ruota da altri birrifici, e da lì iniziò una rivoluzione legata a praticità e trasporto.",
                 correctAnswer: false
             },
             {
                 id: 10,
-                slug: "vichinghi-yule-beer",
-                shortName: "Nell'antica Norvegia i Vichinghi rischiavano multe o l'esilio se non producevano birra per le feste d'inverno?",
-                image: "vichinghi-yule-beer.webp",
-                audioFile: "vichinghi-yule-beer.mp3",
-                videoFile: "spiegazione-vichinghi-yule-beer.mp4",
-                questionText: "Nell'antica Norvegia i Vichinghi rischiavano multe o l'esilio se non producevano birra per le feste d'inverno?",
-                audioExtendedText: "Nell'antica Norvegia, durante le feste invernali dello Yule, le leggi vichinghe obbligavano ogni fattoria a produrre birra per celebrare la stagione, prevedendo multe salate e persino la confisca dei beni per chi si rifiutava senza motivo: vero o falso?",
-                explanationText: "È vero: nelle antiche leggi norrene legate allo Yule la birra per le feste invernali non era un dettaglio facoltativo, ma un dovere comunitario regolato da norme severe per chi si sottraeva.",
+                slug: "birre-fondale-marino",
+                shortName: "Esistono birre invecchiate sul fondale marino: vero o falso?",
+                image: "birre-fondale-marino.webp",
+                audioFile: "birre-fondale-marino.mp3",
+                videoFile: "spiegazione-birre-fondale-marino.mp4",
+                questionText: "Esistono birre invecchiate sul fondale marino: vero o falso?",
+                audioExtendedText: "Alcuni produttori hanno invecchiato bottiglie di birra nelle profondità marine per poi metterle in vendita. Vero o falso?",
+                explanationText: "È vero! Diversi birrifici hanno sperimentato l'affinamento sul fondale marino o in laghi profondi. L'assenza totale di luce, le temperature basse e costanti, la pressione esterna e il leggero cullare delle correnti creano un microclima unico, capace di favorire un'evoluzione lenta e molto particolare della birra.",
                 correctAnswer: true
             }
         ];
 
-        const STORAGE_KEY = "clsb_birre_di_natale_state_v1";
+        const STORAGE_KEY = "clsb_curiosita_state_v1";
 
         let state = {
             currentIndex: 0,
@@ -1001,7 +1001,7 @@
                 if (!raw) return;
                 const parsed = JSON.parse(raw);
                 if (typeof parsed.currentIndex === "number") {
-                    state.currentIndex = Math.max(0, Math.min(BIRRE_DI_NATALE_QUESTIONS.length - 1, parsed.currentIndex));
+                    state.currentIndex = Math.max(0, Math.min(CURIOSITA_QUESTIONS.length - 1, parsed.currentIndex));
                 }
                 if (parsed.answers && typeof parsed.answers === "object") {
                     state.answers = parsed.answers;
@@ -1027,14 +1027,14 @@
                 const raw = localStorage.getItem("clsb_topic_scores_v1");
                 const allScores = raw ? JSON.parse(raw) : {};
                 let score = 0;
-                BIRRE_DI_NATALE_QUESTIONS.forEach((q) => {
+                CURIOSITA_QUESTIONS.forEach((q) => {
                     if (state.answers[q.id] === q.correctAnswer) {
                         score += 1;
                     }
                 });
-                allScores.birre_di_natale = {
+                allScores.curiosita = {
                     score: score,
-                    total: BIRRE_DI_NATALE_QUESTIONS.length,
+                    total: CURIOSITA_QUESTIONS.length,
                     completed: state.completed
                 };
                 localStorage.setItem("clsb_topic_scores_v1", JSON.stringify(allScores));
@@ -1056,7 +1056,7 @@
         }
 
         btnAudio.addEventListener("click", () => {
-            const q = BIRRE_DI_NATALE_QUESTIONS[state.currentIndex];
+            const q = CURIOSITA_QUESTIONS[state.currentIndex];
             if (!q) return;
 
             if (!audioPlayer.paused) {
@@ -1097,8 +1097,8 @@
             const summaryEl = document.getElementById("unansweredSummaryText");
             const summaryActive = document.getElementById("summarySection").classList.contains("active");
 
-            const hasUnanswered = BIRRE_DI_NATALE_QUESTIONS.some((q) => state.answers[q.id] === undefined);
-            const isAtLastQuestion = state.currentIndex === BIRRE_DI_NATALE_QUESTIONS.length - 1;
+            const hasUnanswered = CURIOSITA_QUESTIONS.some((q) => state.answers[q.id] === undefined);
+            const isAtLastQuestion = state.currentIndex === CURIOSITA_QUESTIONS.length - 1;
 
             if (!hasUnanswered) {
                 summaryEl.className = "unanswered-complete";
@@ -1111,7 +1111,7 @@
                 summaryEl.textContent = "Rispondere alle domande";
             }
 
-            pillsWrap.innerHTML = BIRRE_DI_NATALE_QUESTIONS.map((q) => {
+            pillsWrap.innerHTML = CURIOSITA_QUESTIONS.map((q) => {
                 const chosen = state.answers[q.id];
                 const isAnswered = chosen !== undefined;
                 const isRight = isAnswered && chosen === q.correctAnswer;
@@ -1142,8 +1142,8 @@
             document.getElementById("summarySection").classList.remove("active");
             document.getElementById("questionStage").style.display = "block";
 
-            const q = BIRRE_DI_NATALE_QUESTIONS[state.currentIndex];
-            const total = BIRRE_DI_NATALE_QUESTIONS.length;
+            const q = CURIOSITA_QUESTIONS[state.currentIndex];
+            const total = CURIOSITA_QUESTIONS.length;
             const chosen = state.answers[q.id];
             const hasAnswered = chosen !== undefined;
 
@@ -1232,7 +1232,7 @@
         }
 
         function handleAnswer(selectedBool) {
-            const q = BIRRE_DI_NATALE_QUESTIONS[state.currentIndex];
+            const q = CURIOSITA_QUESTIONS[state.currentIndex];
             if (!q || state.answers[q.id] !== undefined) return;
             state.answers[q.id] = selectedBool;
             saveState();
@@ -1243,7 +1243,7 @@
         document.getElementById("btnFalse").addEventListener("click", () => handleAnswer(false));
 
         document.getElementById("btnUnlockVideo").addEventListener("click", () => {
-            const q = BIRRE_DI_NATALE_QUESTIONS[state.currentIndex];
+            const q = CURIOSITA_QUESTIONS[state.currentIndex];
             if (!q || state.answers[q.id] === undefined) return;
             state.videoOpened[q.id] = true;
             saveState();
@@ -1268,7 +1268,7 @@
         });
 
         document.getElementById("btnNext").addEventListener("click", () => {
-            if (state.currentIndex < BIRRE_DI_NATALE_QUESTIONS.length - 1) {
+            if (state.currentIndex < CURIOSITA_QUESTIONS.length - 1) {
                 state.currentIndex += 1;
                 saveState();
                 renderQuestion();
@@ -1293,7 +1293,7 @@
             const listEl = document.getElementById("summaryList");
             let score = 0;
 
-            listEl.innerHTML = BIRRE_DI_NATALE_QUESTIONS.map((q) => {
+            listEl.innerHTML = CURIOSITA_QUESTIONS.map((q) => {
                 const playerAns = state.answers[q.id];
                 const isRight = playerAns === q.correctAnswer;
                 if (isRight) {
@@ -1322,12 +1322,12 @@
                 `;
             }).join("");
 
-            document.getElementById("totalScoreValue").textContent = `${score} / ${BIRRE_DI_NATALE_QUESTIONS.length}`;
+            document.getElementById("totalScoreValue").textContent = `${score} / ${CURIOSITA_QUESTIONS.length}`;
             renderUnansweredBanner();
         }
 
         function closeSummaryToQuestion(index) {
-            state.currentIndex = Math.max(0, Math.min(BIRRE_DI_NATALE_QUESTIONS.length - 1, index));
+            state.currentIndex = Math.max(0, Math.min(CURIOSITA_QUESTIONS.length - 1, index));
             saveState();
             renderQuestion();
         }
