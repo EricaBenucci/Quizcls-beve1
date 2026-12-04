@@ -364,7 +364,7 @@
             color: rgba(255, 255, 255, 0.72);
         }
 
-        /* --- PULSANTE FINALE ALLA 12ESIMA RISPOSTA --- */
+        /* --- PULSANTE FINALE ALL'ULTIMA RISPOSTA --- */
         .result-cta-wrap {
             display: none;
             margin: 0 auto 22px;
@@ -765,7 +765,7 @@
                     <span id="unansweredSummaryText" class="unanswered-complete"></span>
                 </div>
                 <div class="banner-controls-row">
-                    <div id="questionPills" class="q-pills" role="navigation" aria-label="Stato delle 12 domande"></div>
+                    <div id="questionPills" class="q-pills" role="navigation" aria-label="Stato delle 10 domande"></div>
                     <a href="index.html" class="banner-index-btn" title="Torna all'indice delle sfide">Torna all'indice delle sfide</a>
                 </div>
             </div>
@@ -776,7 +776,7 @@
                 <!-- SCHERMATA DI GIOCO -->
                 <div id="questionStage">
                     <div class="top-bar-q">
-                        <span id="qCounterLabel" class="topic-label">Domanda 1 di 12</span>
+                        <span id="qCounterLabel" class="topic-label">Domanda 1 di 10</span>
                         <button type="button" id="btnAudio" class="audio-btn">
                             <i class="fas fa-volume-up"></i>
                             <span id="audioLabel">Ascolta domanda</span>
@@ -807,7 +807,7 @@
                         </div>
                     </div>
 
-                    <!-- PULSANTE FINALE ALLA 12ESIMA RISPOSTA -->
+                    <!-- PULSANTE FINALE ALL'ULTIMA RISPOSTA -->
                     <div id="resultCtaWrap" class="result-cta-wrap">
                         <button type="button" id="btnShowResult" class="btn-result-cta">Scopri il tuo risultato</button>
                     </div>
@@ -828,7 +828,7 @@
 
                     <div class="total-score-box">
                         <div class="total-score-label">Punteggio totale</div>
-                        <div id="totalScoreValue" class="total-score-value">0 / 12</div>
+                        <div id="totalScoreValue" class="total-score-value">0 / 10</div>
                     </div>
 
                     <div class="summary-actions">
@@ -878,15 +878,15 @@
             },
             {
                 id: 2,
-                slug: "pane-liquido-porridge",
-                shortName: "L'espressione \"pane liquido\" indica una ricetta a base di pane inzuppato in birra?",
-                image: "pane-liquido-porridge.webp",
-                audioFile: "pane-liquido-porridge.mp3",
-                videoFile: "spiegazione-pane-liquido-porridge.mp4",
-                questionText: "L'espressione \"pane liquido\" indica una ricetta a base di pane inzuppato in birra?",
-                audioExtendedText: "Il cosiddetto 'pane liquido', preparato con birra e pane raffermo, era una specie di porridge e costituiva la colazione dei monaci in molte abbazie: vero o falso?",
-                explanationText: "È falso: non è un porridge con il pane raffermo. L'espressione \"pane liquido\" è una metafora storica nata per descrivere birre ricche e nutrienti, capaci di sostenere chi beveva anche nei periodi di digiuno.",
-                correctAnswer: false
+                slug: "rivolte-natale-cromwell",
+                shortName: "Nel Seicento in Inghilterra il Natale venne abolito per legge, portando a vere \"rivolte della birra\"?",
+                image: "rivolte-natale-cromwell.webp",
+                audioFile: "rivolte-natale-cromwell.mp3",
+                videoFile: "spiegazione-rivolte-natale-cromwell.mp4",
+                questionText: "Nel Seicento in Inghilterra il Natale venne abolito per legge, portando a vere \"rivolte della birra\"?",
+                audioExtendedText: "Nell'Inghilterra puritana del Seicento, Oliver Cromwell arrivò a vietare per legge i festeggiamenti del Natale considerandoli troppo pagani e licenziosi, scatenando vere e proprie proteste popolari a base di birra e taverne prese d'assalto: vero o falso?",
+                explanationText: "È vero: durante il periodo puritano del Seicento le restrizioni sul Natale scatenarono forti malumori, con proteste di piazza e taverne riaperte a forza dove si brindava proprio in segno di sfida.",
+                correctAnswer: true
             },
             {
                 id: 3,
@@ -902,15 +902,15 @@
             },
             {
                 id: 4,
-                slug: "suffisso-ator-doppelbock",
-                shortName: "Il suffisso -ator nelle etichette indica uno stile di birra ben preciso e piuttosto alcolico?",
-                image: "suffisso-ator-doppelbock.webp",
-                audioFile: "suffisso-ator-doppelbock.mp3",
-                videoFile: "spiegazione-suffisso-ator-doppelbock.mp4",
-                questionText: "Il suffisso -ator nelle etichette indica uno stile di birra ben preciso e piuttosto alcolico?",
-                audioExtendedText: "In Germania molte etichette di birra terminano con il suffisso -ator, come Salvator e Celebrator. Queste rientrano in uno stile chiamato Doppelbock, vero o falso?",
-                explanationText: "È vero: il suffisso \"-ator\" è un grande classico per le Doppelbock tedesche, birre scure o ambrate dal corpo ricco e dalla gradazione sostenuta, nate sulla scia storica della celebre Salvator di Monaco.",
-                correctAnswer: true
+                slug: "botte-heidelberg-natale",
+                shortName: "In Germania esiste una botte di birra da 200.000 litri costruita per offrire birra gratis a Natale?",
+                image: "botte-heidelberg-natale.webp",
+                audioFile: "botte-heidelberg-natale.mp3",
+                videoFile: "spiegazione-botte-heidelberg-natale.mp4",
+                questionText: "In Germania esiste una botte di birra da 200.000 litri costruita per offrire birra gratis a Natale?",
+                audioExtendedText: "Nel castello tedesco di Heidelberg è custodita una botte colossale da oltre 200.000 litri che veniva riempita ogni anno dai birrai della città per offrire birra gratuita ai cittadini la notte di Natale: vero o falso?",
+                explanationText: "È falso: la botte gigante di Heidelberg esiste davvero ed è enorme, ma serviva per il vino raccolto come tributo dai vignaioli del Palatinato, non per distribuire birra gratis a Natale.",
+                correctAnswer: false
             },
             {
                 id: 5,
@@ -920,7 +920,7 @@
                 audioFile: "kerstbier-spezie-miele.mp3",
                 videoFile: "spiegazione-kerstbier-spezie-miele.mp4",
                 questionText: "È possibile usare spezie e miele nelle birre di Natale belghe?",
-                audioExtendedText: "Nelle Kerstbier belghe, birre del periodo di Natale, è frequente l'uso di spezie, zucchero candito, miele o caramello per donare aromi ed elevare l’alcol. Vero o falso?",
+                audioExtendedText: "Nelle Kerstbier belghe, birre del periodo di Natale, è frequente l'uso di spezie, zucchero candito, miele o caramello per donare aromi ed elevare l'alcol. Vero o falso?",
                 explanationText: "È vero: nella tradizione delle Kerstbier belghe si usano spesso spezie, zuccheri canditi, miele o caramello. Questi ingredienti arricchiscono il profilo aromatico, scaldano il sorso e fanno salire la struttura e la gradazione alcolica.",
                 correctAnswer: true
             },
@@ -932,8 +932,8 @@
                 audioFile: "alta-fermentazione-obbligatoria.mp3",
                 videoFile: "spiegazione-alta-fermentazione-obbligatoria.mp4",
                 questionText: "Per produrre birre di Natale è necessario il lievito ad alta fermentazione?",
-                audioExtendedText: "Le birre di Natale sono caratterizzate da profumi intensi e complessi. Per ottenerli i mastri birrai devono ricorrere necessariamente all’impiego di lieviti ad alta fermentazione che sono responsabili della produzione di esteri fruttati e fenoli speziati. Vero o falso?",
-                explanationText: "È falso: non è una regola obbligatoria. Anche le basse fermentazioni possono dare birre invernali ricche e complesse, giocando su malti speciali, tempi di maturazione e spezie, senza bisogno di affidarsi solo ai lieviti ad alta fermentazione.",
+                audioExtendedText: "Le birre di Natale sono caratterizzate da profumi intensi e complessi. Per ottenerli i mastri birrai devono ricorrere necessariamente all'impiego di lieviti ad alta fermentazione che sono responsabili della produzione di esteri fruttati e fenoli speziati. Vero o falso?",
+                explanationText: "È falso: non è una regola obbligatoria. Anche le basse fermentazioni possono dare birre invernali ricche e complesse, giocando su malti speciali, tempi di maturazione e spezie, senza bisogno di affidarsi solo ai lieviti ale.",
                 correctAnswer: false
             },
             {
@@ -963,11 +963,11 @@
             {
                 id: 9,
                 slug: "wassail-vassalli",
-                shortName: "Il Wassail era il brindisi obbligatorio dei vassalli al signore feudale?",
+                shortName: "Il Wassail era il brindisi obbligatorio dei vassalli al signore feudale per Natale?",
                 image: "wassail-vassalli.webp",
                 audioFile: "wassail-vassalli.mp3",
                 videoFile: "spiegazione-wassail-vassalli.mp4",
-                questionText: "Il Wassail era il brindisi obbligatorio dei vassalli al signore feudale?",
+                questionText: "Il Wassail era il brindisi obbligatorio dei vassalli al signore feudale per Natale?",
                 audioExtendedText: "Nel Medioevo inglese il Wassail era il brindisi fiscale con cui i vassalli pagavano una tassa in birra al signore del feudo alla vigilia di Natale: vero o falso?",
                 explanationText: "È falso: non c'entra nulla con i vassalli o con una tassa feudale. Il termine deriva dall'antico augurio anglosassone \"waes hael\", cioè \"stai in salute\", legato ai brindisi invernali e ai riti di buon augurio nei frutteti.",
                 correctAnswer: false
@@ -982,30 +982,6 @@
                 questionText: "Nell'antica Norvegia i Vichinghi rischiavano multe o l'esilio se non producevano birra per le feste d'inverno?",
                 audioExtendedText: "Nell'antica Norvegia, durante le feste invernali dello Yule, le leggi vichinghe obbligavano ogni fattoria a produrre birra per celebrare la stagione, prevedendo multe salate e persino la confisca dei beni per chi si rifiutava senza motivo: vero o falso?",
                 explanationText: "È vero: nelle antiche leggi norrene legate allo Yule la birra per le feste invernali non era un dettaglio facoltativo, ma un dovere comunitario regolato da norme severe per chi si sottraeva.",
-                correctAnswer: true
-            },
-            {
-                id: 11,
-                slug: "botte-heidelberg-natale",
-                shortName: "In Germania esiste una botte di birra da 200.000 litri costruita per offrire birra gratis a Natale?",
-                image: "botte-heidelberg-natale.webp",
-                audioFile: "botte-heidelberg-natale.mp3",
-                videoFile: "spiegazione-botte-heidelberg-natale.mp4",
-                questionText: "In Germania esiste una botte di birra da 200.000 litri costruita per offrire birra gratis a Natale?",
-                audioExtendedText: "Nel castello tedesco di Heidelberg è custodita una botte colossale da oltre 200.000 litri che veniva riempita ogni anno dai birrai della città per offrire birra gratuita ai cittadini la notte di Natale: vero o falso?",
-                explanationText: "È falso: la botte gigante di Heidelberg esiste davvero ed è enorme, ma serviva per il vino raccolto come tributo dai vignaioli del Palatinato, non per distribuire birra gratis a Natale.",
-                correctAnswer: false
-            },
-            {
-                id: 12,
-                slug: "rivolte-natale-cromwell",
-                shortName: "Nel Seicento in Inghilterra il Natale venne abolito per legge, portando a vere \"rivolte della birra\"?",
-                image: "rivolte-natale-cromwell.webp",
-                audioFile: "rivolte-natale-cromwell.mp3",
-                videoFile: "spiegazione-rivolte-natale-cromwell.mp4",
-                questionText: "Nel Seicento in Inghilterra il Natale venne abolito per legge, portando a vere \"rivolte della birra\"?",
-                audioExtendedText: "Nell'Inghilterra puritana del Seicento, Oliver Cromwell arrivò a vietare per legge i festeggiamenti del Natale considerandoli troppo pagani e licenziosi, scatenando vere e proprie proteste popolari a base di birra e taverne prese d'assalto: vero o falso?",
-                explanationText: "È vero: durante il periodo puritano del Seicento le restrizioni sul Natale scatenarono forti malumori, con proteste di piazza e taverne riaperte a forza dove si brindava proprio in segno di sfida.",
                 correctAnswer: true
             }
         ];
@@ -1232,7 +1208,7 @@
                 videoEl.pause();
             }
 
-            // Pulsante "Scopri il tuo risultato" alla 12esima domanda una volta risposta
+            // Pulsante "Scopri il tuo risultato" all'ultima domanda una volta risposta
             const resultCtaWrap = document.getElementById("resultCtaWrap");
             const isLastQuestion = state.currentIndex === total - 1;
             if (isLastQuestion && hasAnswered) {
