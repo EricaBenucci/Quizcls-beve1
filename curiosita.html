@@ -11,7 +11,7 @@
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Curiosità — Chi la sa la beve! | Italian Beer School</title>
+    <title>Birre di Natale — Chi la sa la beve! | Italian Beer School</title>
     <link rel="icon" type="image/png" href="favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
@@ -97,6 +97,13 @@
             color: #f0be5e;
             font-weight: 700;
         }
+        .banner-controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
         .q-pills {
             display: flex;
             flex-wrap: wrap;
@@ -114,12 +121,25 @@
             font-size: 0.85em;
             font-weight: 700;
             cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
             transition: all 0.15s ease;
         }
         .q-pill.answered {
             background: rgba(224, 172, 76, 0.28);
             border-color: #e0ac4c;
             color: #f7d27c;
+        }
+        .q-pill.pill-right {
+            background: rgba(46, 125, 50, 0.36);
+            border-color: #66bb6a;
+            color: #e8f5e9;
+        }
+        .q-pill.pill-wrong {
+            background: rgba(198, 40, 40, 0.36);
+            border-color: #ef5350;
+            color: #ffebee;
         }
         .q-pill.unanswered {
             background: rgba(255, 255, 255, 0.05);
@@ -129,6 +149,25 @@
         .q-pill.current {
             outline: 2px solid #fff;
             transform: scale(1.06);
+        }
+        .banner-index-btn {
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(224, 172, 76, 0.65);
+            background: rgba(224, 172, 76, 0.14);
+            color: #f7d27c;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.82em;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+        }
+        .banner-index-btn:hover {
+            background: #e0ac4c;
+            color: #111;
         }
 
         /* --- CONTENUTO PRINCIPALE --- */
@@ -325,7 +364,7 @@
             color: rgba(255, 255, 255, 0.72);
         }
 
-        /* --- PULSANTE FINALE ALLA 12ESIMA RISPOSTA --- */
+        /* --- PULSANTE FINALE ALL'ULTIMA RISPOSTA --- */
         .result-cta-wrap {
             display: none;
             margin: 0 auto 22px;
@@ -405,7 +444,7 @@
             margin-bottom: 24px;
         }
         .summary-header h1 {
-            margin: 0 0 8px;
+            margin: 0;
             color: #e0ac4c;
             font-size: 1.9em;
         }
@@ -588,14 +627,108 @@
         }
 
         @media screen and (max-width: 800px) {
+            header {
+                padding: 10px 14px;
+                min-height: 54px;
+            }
             .logo-container img {
-                height: 65px;
+                height: 46px;
+            }
+            .unanswered-banner {
+                padding: 9px 12px;
+            }
+            .unanswered-inner {
+                gap: 6px;
+            }
+            .banner-quiz-title {
+                font-size: 1.18em;
+                letter-spacing: 1px;
+            }
+            .unanswered-status-row {
+                font-size: 0.84em;
+            }
+            .banner-controls-row {
+                gap: 6px;
+            }
+            .q-pills {
+                gap: 4px;
+            }
+            .q-pill {
+                width: 26px;
+                height: 26px;
+                border-radius: 6px;
+                font-size: 0.78em;
+            }
+            .banner-index-btn {
+                padding: 5px 10px;
+                font-size: 0.76em;
+            }
+            .content {
+                padding: 14px 12px 24px;
             }
             .quiz-card {
-                padding: 22px 16px;
+                padding: 16px 14px;
+                border-radius: 14px;
+            }
+            .top-bar-q {
+                margin-bottom: 10px;
+            }
+            .audio-btn {
+                padding: 6px 12px;
+                font-size: 0.84em;
+            }
+            .question-image-box {
+                margin: 0 auto 12px;
+                max-height: 170px;
+            }
+            .question-image-box img {
+                max-height: 170px;
             }
             .question-text {
-                font-size: 1.1em;
+                margin: 0 auto 14px;
+                font-size: 1.04em;
+                line-height: 1.4;
+            }
+            .vf-buttons {
+                gap: 10px;
+                margin: 0 auto 12px;
+            }
+            .vf-btn {
+                padding: 11px 12px;
+                font-size: 0.98em;
+            }
+            .post-answer-area {
+                margin: 0 auto 14px;
+                gap: 10px;
+            }
+            .answer-verdict-badge {
+                padding: 7px 14px;
+                font-size: 0.9em;
+            }
+            .video-unlock-btn {
+                padding: 9px 15px;
+                font-size: 0.9em;
+            }
+            .video-player-box video {
+                max-height: 200px;
+            }
+            .result-cta-wrap {
+                margin: 0 auto 14px;
+            }
+            .btn-result-cta {
+                padding: 11px 18px;
+                font-size: 0.98em;
+            }
+            .nav-controls {
+                padding-top: 12px;
+            }
+            .nav-btn {
+                padding: 8px 14px;
+                font-size: 0.9em;
+            }
+            .footer {
+                padding: 14px 12px;
+                font-size: 0.8em;
             }
         }
 
@@ -627,11 +760,14 @@
         <!-- BANDA ALTA AUTOMATICA -->
         <div class="unanswered-banner" aria-live="polite">
             <div class="unanswered-inner">
-                <h2 class="banner-quiz-title">CURIOSITÀ</h2>
+                <h2 class="banner-quiz-title">BIRRE DI NATALE</h2>
                 <div class="unanswered-status-row">
                     <span id="unansweredSummaryText" class="unanswered-complete"></span>
                 </div>
-                <div id="questionPills" class="q-pills" role="navigation" aria-label="Stato delle 12 domande"></div>
+                <div class="banner-controls-row">
+                    <div id="questionPills" class="q-pills" role="navigation" aria-label="Stato delle 10 domande"></div>
+                    <a href="index.html" class="banner-index-btn" title="Torna all'indice delle sfide">Torna all'indice delle sfide</a>
+                </div>
             </div>
         </div>
 
@@ -640,7 +776,7 @@
                 <!-- SCHERMATA DI GIOCO -->
                 <div id="questionStage">
                     <div class="top-bar-q">
-                        <span id="qCounterLabel" class="topic-label">Domanda 1 di 12</span>
+                        <span id="qCounterLabel" class="topic-label">Domanda 1 di 10</span>
                         <button type="button" id="btnAudio" class="audio-btn">
                             <i class="fas fa-volume-up"></i>
                             <span id="audioLabel">Ascolta domanda</span>
@@ -648,7 +784,7 @@
                     </div>
 
                     <div class="question-image-box">
-                        <img id="qImage" src="space-barley.webp" alt="" />
+                        <img id="qImage" src="stile-birra-di-natale.webp" alt="" />
                     </div>
 
                     <p id="qText" class="question-text"></p>
@@ -671,7 +807,7 @@
                         </div>
                     </div>
 
-                    <!-- PULSANTE FINALE ALLA 12ESIMA RISPOSTA -->
+                    <!-- PULSANTE FINALE ALL'ULTIMA RISPOSTA -->
                     <div id="resultCtaWrap" class="result-cta-wrap">
                         <button type="button" id="btnShowResult" class="btn-result-cta">Scopri il tuo risultato</button>
                     </div>
@@ -685,20 +821,19 @@
                 <!-- SCHERMATA RIEPILOGO FINALE -->
                 <div id="summarySection" class="summary-section">
                     <div class="summary-header">
-                        <h1>Il tuo risultato — Curiosità</h1>
-                        <p class="summary-info-sub">Ecco il riepilogo delle 12 domande, la tua risposta e quella corretta.</p>
+                        <h1>Il tuo risultato — Birre di Natale</h1>
                     </div>
 
                     <div id="summaryList" class="summary-list"></div>
 
                     <div class="total-score-box">
                         <div class="total-score-label">Punteggio totale</div>
-                        <div id="totalScoreValue" class="total-score-value">0 / 12</div>
+                        <div id="totalScoreValue" class="total-score-value">0 / 10</div>
                     </div>
 
                     <div class="summary-actions">
                         <button type="button" id="btnBackToQuestions" class="nav-btn nav-btn-secondary">← Torna alle domande</button>
-                        <a href="index.html" class="nav-btn nav-btn-primary" style="text-decoration: none; display: inline-block;">Torna agli argomenti</a>
+                        <a href="index.html" class="nav-btn nav-btn-primary" style="text-decoration: none; display: inline-block;">Torna all'indice delle sfide</a>
                     </div>
                 </div>
             </section>
@@ -728,142 +863,130 @@
     <audio id="questionAudio"></audio>
 
     <script>
-        const CURIOSITA_QUESTIONS = [
+        const BIRRE_DI_NATALE_QUESTIONS = [
             {
                 id: 1,
-                slug: "space-barley",
-                shortName: "Space Barley in orbita",
-                image: "space-barley.webp",
-                audioFile: "space-barley.mp3",
-                videoFile: "spiegazione-space-barley.mp4",
-                questionText: "Nel 2006 alcuni semi d'orzo sono stati portati a bordo della Stazione Spaziale Internazionale nell'ambito del progetto Space Barley: vero o falso?",
-                audioExtendedText: "Prima curiosità! Nel 2006 alcuni semi d'orzo sono stati portati a bordo della Stazione Spaziale Internazionale nell'ambito del progetto Space Barley, dando poi origine a coltivazioni successive e a una birra celebrativa. Secondo te è vero o falso?",
-                correctAnswer: true
+                slug: "stile-birra-di-natale",
+                shortName: "Esiste uno stile chiamato \"Birra di Natale\"?",
+                image: "stile-birra-di-natale.webp",
+                audioFile: "stile-birra-di-natale.mp3",
+                videoFile: "spiegazione-stile-birra-di-natale.mp4",
+                questionText: "Esiste uno stile chiamato \"Birra di Natale\"?",
+                audioExtendedText: "Si sente spesso parlare di 'Birre di Natale': con questa espressione si fa riferimento a uno stile ben preciso, con caratteristiche e una ricetta codificata? Vero o falso?",
+                explanationText: "È falso: non esiste un unico stile codificato con una ricetta fissa. Con \"birra di Natale\" si indica una categoria stagionale molto ampia, che cambia a seconda dei paesi, delle tradizioni e della fantasia del birraio.",
+                correctAnswer: false
             },
             {
                 id: 2,
-                slug: "london-beer-flood",
-                shortName: "L'inondazione di Londra del 1814",
-                image: "london-beer-flood.webp",
-                audioFile: "london-beer-flood.mp3",
-                videoFile: "spiegazione-london-beer-flood.mp4",
-                questionText: "Nel 1814 a Londra la rottura di una grande cisterna di birra provocò un'inondazione reale nelle strade del quartiere: vero o falso?",
-                audioExtendedText: "Seconda curiosità: nell'ottobre del 1814 a Londra la rottura di un'enorme cisterna di Porter provocò un'inondazione di birra nelle strade circostanti, con gravi conseguenze. È vero o falso?",
+                slug: "rivolte-natale-cromwell",
+                shortName: "Nel Seicento in Inghilterra il Natale venne abolito per legge, portando a vere \"rivolte della birra\"?",
+                image: "rivolte-natale-cromwell.webp",
+                audioFile: "rivolte-natale-cromwell.mp3",
+                videoFile: "spiegazione-rivolte-natale-cromwell.mp4",
+                questionText: "Nel Seicento in Inghilterra il Natale venne abolito per legge, portando a vere \"rivolte della birra\"?",
+                audioExtendedText: "Nell'Inghilterra puritana del Seicento, Oliver Cromwell arrivò a vietare per legge i festeggiamenti del Natale considerandoli troppo pagani e licenziosi, scatenando vere e proprie proteste popolari a base di birra e taverne prese d'assalto: vero o falso?",
+                explanationText: "È vero: durante il periodo puritano del Seicento le restrizioni sul Natale scatenarono forti malumori, con proteste di piazza e taverne riaperte a forza dove si brindava proprio in segno di sfida.",
                 correctAnswer: true
             },
             {
                 id: 3,
-                slug: "birra-per-cani",
-                shortName: "La birra pensata per i cani",
-                image: "birra-per-cani.webp",
-                audioFile: "birra-per-cani.mp3",
-                videoFile: "spiegazione-birra-per-cani.mp4",
-                questionText: "Le bevande pensate per i cani vendute come 'birra per cani' contengono alcol e luppolo proprio come una birra normale: vero o falso?",
-                audioExtendedText: "Terza curiosità: le bevande pensate per i cani vendute come birra per cani contengono alcol e luppolo proprio come una birra normale? Attenzione: il luppolo è tossico per i cani. Vero o falso?",
-                correctAnswer: false
+                slug: "festival-birre-di-natale",
+                shortName: "Esiste un festival interamente dedicato alle birre di Natale?",
+                image: "festival-birre-di-natale.webp",
+                audioFile: "festival-birre-di-natale.mp3",
+                videoFile: "spiegazione-festival-birre-di-natale.mp4",
+                questionText: "Esiste un festival interamente dedicato alle birre di Natale?",
+                audioExtendedText: "Esiste una manifestazione dedicata a queste birre dove si possono trovare oltre 200 etichette e va prenotata addirittura mesi prima? Vero o falso?",
+                explanationText: "È vero: ci sono manifestazioni dedicate proprio alle birre invernali e natalizie, come il celebre festival di Essen in Belgio, dove si assaggiano centinaia di etichette stagionali e conviene muoversi in anticipo per il posto.",
+                correctAnswer: true
             },
             {
                 id: 4,
-                slug: "beer-tolt",
-                shortName: "La sfida islandese del Beer Tölt",
-                image: "beer-tolt.webp",
-                audioFile: "beer-tolt.mp3",
-                videoFile: "spiegazione-beer-tolt.mp4",
-                questionText: "In Islanda esiste una prova goliardica chiamata Beer Tölt in cui vince chi riesce a fare il passo più veloce anche se rovescia tutta la birra: vero o falso?",
-                audioExtendedText: "Quarta curiosità dall'Islanda: nella sfida chiamata Beer Tölt, ispirata all'andatura del cavallo islandese, vince chi riesce a fare il passo più veloce anche se rovescia tutta la birra? Vero o falso?",
+                slug: "botte-heidelberg-natale",
+                shortName: "In Germania esiste una botte di birra da 200.000 litri costruita per offrire birra gratis a Natale?",
+                image: "botte-heidelberg-natale.webp",
+                audioFile: "botte-heidelberg-natale.mp3",
+                videoFile: "spiegazione-botte-heidelberg-natale.mp4",
+                questionText: "In Germania esiste una botte di birra da 200.000 litri costruita per offrire birra gratis a Natale?",
+                audioExtendedText: "Nel castello tedesco di Heidelberg è custodita una botte colossale da oltre 200.000 litri che veniva riempita ogni anno dai birrai della città per offrire birra gratuita ai cittadini la notte di Natale: vero o falso?",
+                explanationText: "È falso: la botte gigante di Heidelberg esiste davvero ed è enorme, ma serviva per il vino raccolto come tributo dai vignaioli del Palatinato, non per distribuire birra gratis a Natale.",
                 correctAnswer: false
             },
             {
                 id: 5,
-                slug: "divieto-estivo-baviera",
-                shortName: "Il divieto estivo in Baviera",
-                image: "divieto-estivo-baviera.webp",
-                audioFile: "divieto-estivo-baviera.mp3",
-                videoFile: "spiegazione-divieto-estivo-baviera.mp4",
-                questionText: "In Baviera nel Cinquecento esistevano norme che limitavano la birrificazione nei mesi caldi, spingendo a produrre birre più forti e resistenti come le Märzen: vero o falso?",
-                audioExtendedText: "Quinta curiosità dalla Baviera: prima della refrigerazione moderna, le regole stagionali limitavano la produzione nei mesi più caldi e favorivano birre più ricche e resistenti come le Märzen. Vero o falso?",
+                slug: "kerstbier-spezie-miele",
+                shortName: "È possibile usare spezie e miele nelle birre di Natale belghe?",
+                image: "kerstbier-spezie-miele.webp",
+                audioFile: "kerstbier-spezie-miele.mp3",
+                videoFile: "spiegazione-kerstbier-spezie-miele.mp4",
+                questionText: "È possibile usare spezie e miele nelle birre di Natale belghe?",
+                audioExtendedText: "Nelle Kerstbier belghe, birre del periodo di Natale, è frequente l'uso di spezie, zucchero candito, miele o caramello per donare aromi ed elevare l'alcol. Vero o falso?",
+                explanationText: "È vero: nella tradizione delle Kerstbier belghe si usano spesso spezie, zuccheri canditi, miele o caramello. Questi ingredienti arricchiscono il profilo aromatico, scaldano il sorso e fanno salire la struttura e la gradazione alcolica.",
                 correctAnswer: true
             },
             {
                 id: 6,
-                slug: "sahti-ginepro",
-                shortName: "Il Sahti e il ginepro",
-                image: "sahti-ginepro.webp",
-                audioFile: "sahti-ginepro.mp3",
-                videoFile: "spiegazione-sahti-ginepro.mp4",
-                questionText: "La birra tradizionale finlandese Sahti è nata storicamente come una lager limpida e gasatissima prodotta esclusivamente in grandi impianti industriali: vero o falso?",
-                audioExtendedText: "Sesta curiosità dalla Finlandia: la birra tradizionale Sahti è nata storicamente come una lager limpida e gasatissima prodotta esclusivamente in grandi impianti industriali? Vero o falso?",
+                slug: "alta-fermentazione-obbligatoria",
+                shortName: "Per produrre birre di Natale è necessario il lievito ad alta fermentazione?",
+                image: "alta-fermentazione-obbligatoria.webp",
+                audioFile: "alta-fermentazione-obbligatoria.mp3",
+                videoFile: "spiegazione-alta-fermentazione-obbligatoria.mp4",
+                questionText: "Per produrre birre di Natale è necessario il lievito ad alta fermentazione?",
+                audioExtendedText: "Le birre di Natale sono caratterizzate da profumi intensi e complessi. Per ottenerli i mastri birrai devono ricorrere necessariamente all'impiego di lieviti ad alta fermentazione che sono responsabili della produzione di esteri fruttati e fenoli speziati. Vero o falso?",
+                explanationText: "È falso: non è una regola obbligatoria. Anche le basse fermentazioni possono dare birre invernali ricche e complesse, giocando su malti speciali, tempi di maturazione e spezie, senza bisogno di affidarsi solo ai lieviti ale.",
                 correctAnswer: false
             },
             {
                 id: 7,
-                slug: "pumpkin-ale-1771",
-                shortName: "La zucca nella birra nel Settecento",
-                image: "pumpkin-ale-1771.webp",
-                audioFile: "pumpkin-ale-1771.mp3",
-                videoFile: "spiegazione-pumpkin-ale-1771.mp4",
-                questionText: "L'uso della zucca per fare birra in Nord America è un'invenzione nata solo negli anni Novanta del Novecento: vero o falso?",
-                audioExtendedText: "Settima curiosità: l'uso della zucca per fare birra in Nord America è un'invenzione nata solo negli anni Novanta del Novecento? Vero o falso?",
-                correctAnswer: false
+                slug: "birra-calda-gluhbier",
+                shortName: "Si può bere la birra calda?",
+                image: "birra-calda-gluhbier.webp",
+                audioFile: "birra-calda-gluhbier.mp3",
+                videoFile: "spiegazione-birra-calda-gluhbier.mp4",
+                questionText: "Si può bere la birra calda?",
+                audioExtendedText: "In diverse tradizioni europee la birra può essere scaldata e bevuta nelle stagioni fredde, prende nomi come Glühbier, Heißbier o Hot Flip: vero o falso?",
+                explanationText: "È vero: scaldare la birra con spezie, miele o agrumi è un'antica usanza invernale. Che si chiami Glühbier, Heißbier o Hot Flip, è pensata proprio per scaldare nelle serate più fredde.",
+                correctAnswer: true
             },
             {
                 id: 8,
-                slug: "birra-in-polvere",
-                shortName: "La birra disidratata o in polvere",
-                image: "birra-in-polvere.webp",
-                audioFile: "birra-in-polvere.mp3",
-                videoFile: "spiegazione-birra-in-polvere.mp4",
-                questionText: "Nel corso del tempo sono stati realizzati esperimenti per ottenere birra disidratata o in polvere da ricostituire con acqua: vero o falso?",
-                audioExtendedText: "Ottava curiosità: nel corso del tempo sono stati realizzati esperimenti e brevetti per ottenere birra disidratata o in polvere da ricostituire con acqua. È vero o falso?",
+                slug: "j-dag-danimarca",
+                shortName: "In Danimarca il J-Dag è il giorno in cui si festeggia il lancio ufficiale delle birre di Natale?",
+                image: "j-dag-danimarca.webp",
+                audioFile: "j-dag-danimarca.mp3",
+                videoFile: "spiegazione-j-dag-danimarca.mp4",
+                questionText: "In Danimarca il J-Dag è il giorno in cui si festeggia il lancio ufficiale delle birre di Natale?",
+                audioExtendedText: "In Danimarca, il primo venerdì di novembre si celebra il J-Dag, una vera e propria festa nazionale in cui allo scoccare dell'ora X vengono stappate e lanciate ufficialmente le birre di Natale della stagione, come la celebre Julebryg: vero o falso?",
+                explanationText: "È vero: il J-Dag in Danimarca è una vera festa collettiva che dà il via ufficiale alla stagione delle birre natalizie, tra pub affollati, brindisi e l'arrivo atteso della Julebryg.",
                 correctAnswer: true
             },
             {
                 id: 9,
-                slug: "lattine-cime-albero",
-                shortName: "Lattine in cima agli alberi",
-                image: "lattine-cime-albero.webp",
-                audioFile: "lattine-cime-albero.mp3",
-                videoFile: "spiegazione-lattine-cime-albero.mp4",
-                questionText: "In alcune zone del Nord Europa le lattine di birra venivano lasciate appese in cima agli alberi per far maturare la birra al sole come un vino: vero o falso?",
-                audioExtendedText: "Nona curiosità: in alcune zone del Nord Europa le lattine di birra venivano lasciate appese in cima agli alberi per far maturare la birra al sole come un vino? Vero o falso?",
+                slug: "wassail-vassalli",
+                shortName: "Il Wassail era il brindisi obbligatorio dei vassalli al signore feudale per Natale?",
+                image: "wassail-vassalli.webp",
+                audioFile: "wassail-vassalli.mp3",
+                videoFile: "spiegazione-wassail-vassalli.mp4",
+                questionText: "Il Wassail era il brindisi obbligatorio dei vassalli al signore feudale per Natale?",
+                audioExtendedText: "Nel Medioevo inglese il Wassail era il brindisi fiscale con cui i vassalli pagavano una tassa in birra al signore del feudo alla vigilia di Natale: vero o falso?",
+                explanationText: "È falso: non c'entra nulla con i vassalli o con una tassa feudale. Il termine deriva dall'antico augurio anglosassone \"waes hael\", cioè \"stai in salute\", legato ai brindisi invernali e ai riti di buon augurio nei frutteti.",
                 correctAnswer: false
             },
             {
                 id: 10,
-                slug: "birra-sottomarina",
-                shortName: "Birre invecchiate sott'acqua",
-                image: "birra-sottomarina.webp",
-                audioFile: "birra-sottomarina.mp3",
-                videoFile: "spiegazione-birra-sottomarina.mp4",
-                questionText: "Alcuni produttori e appassionati hanno sperimentato l'invecchiamento di bottiglie di birra sott'acqua, sul fondale marino o in acque profonde: vero o falso?",
-                audioExtendedText: "Decima curiosità: alcuni produttori e appassionati hanno sperimentato l'invecchiamento di bottiglie di birra sott'acqua, sfruttando temperatura costante, buio e pressione. È vero o falso?",
-                correctAnswer: true
-            },
-            {
-                id: 11,
-                slug: "nome-ipa-origine",
-                shortName: "Il mito dell'origine delle IPA",
-                image: "nome-ipa-origine.webp",
-                audioFile: "nome-ipa-origine.mp3",
-                videoFile: "spiegazione-nome-ipa-origine.mp4",
-                questionText: "Le birre luppolate destinate alle rotte coloniali non esistevano affatto prima del 1980 e il nome IPA fu inventato da una catena di fast food: vero o falso?",
-                audioExtendedText: "Undicesima curiosità: le birre luppolate destinate alle rotte coloniali non esistevano affatto prima del 1980 e il nome IPA fu inventato da una catena di fast food? Vero o falso?",
-                correctAnswer: false
-            },
-            {
-                id: 12,
-                slug: "lattina-conica-birra",
-                shortName: "La lattina conica per birra",
-                image: "lattina-conica-birra.webp",
-                audioFile: "lattina-conica-birra.mp3",
-                videoFile: "spiegazione-lattina-conica-birra.mp4",
-                questionText: "In passato sono esistite anche lattine per birra dalla forma conica (a 'cono'), pensate per adattarsi a linee di imbottigliamento nate per le bottiglie: vero o falso?",
-                audioExtendedText: "Dodicesima e ultima curiosità di questa sfida: in passato sono esistite anche lattine per birra dalla forma conica, pensate per adattarsi a linee di imbottigliamento nate per le bottiglie. È vero o falso?",
+                slug: "vichinghi-yule-beer",
+                shortName: "Nell'antica Norvegia i Vichinghi rischiavano multe o l'esilio se non producevano birra per le feste d'inverno?",
+                image: "vichinghi-yule-beer.webp",
+                audioFile: "vichinghi-yule-beer.mp3",
+                videoFile: "spiegazione-vichinghi-yule-beer.mp4",
+                questionText: "Nell'antica Norvegia i Vichinghi rischiavano multe o l'esilio se non producevano birra per le feste d'inverno?",
+                audioExtendedText: "Nell'antica Norvegia, durante le feste invernali dello Yule, le leggi vichinghe obbligavano ogni fattoria a produrre birra per celebrare la stagione, prevedendo multe salate e persino la confisca dei beni per chi si rifiutava senza motivo: vero o falso?",
+                explanationText: "È vero: nelle antiche leggi norrene legate allo Yule la birra per le feste invernali non era un dettaglio facoltativo, ma un dovere comunitario regolato da norme severe per chi si sottraeva.",
                 correctAnswer: true
             }
         ];
 
-        const STORAGE_KEY = "clsb_curiosita_state_v1";
+        const STORAGE_KEY = "clsb_birre_di_natale_state_v1";
 
         let state = {
             currentIndex: 0,
@@ -878,7 +1001,7 @@
                 if (!raw) return;
                 const parsed = JSON.parse(raw);
                 if (typeof parsed.currentIndex === "number") {
-                    state.currentIndex = Math.max(0, Math.min(CURIOSITA_QUESTIONS.length - 1, parsed.currentIndex));
+                    state.currentIndex = Math.max(0, Math.min(BIRRE_DI_NATALE_QUESTIONS.length - 1, parsed.currentIndex));
                 }
                 if (parsed.answers && typeof parsed.answers === "object") {
                     state.answers = parsed.answers;
@@ -904,14 +1027,14 @@
                 const raw = localStorage.getItem("clsb_topic_scores_v1");
                 const allScores = raw ? JSON.parse(raw) : {};
                 let score = 0;
-                CURIOSITA_QUESTIONS.forEach((q) => {
+                BIRRE_DI_NATALE_QUESTIONS.forEach((q) => {
                     if (state.answers[q.id] === q.correctAnswer) {
                         score += 1;
                     }
                 });
-                allScores.curiosita = {
+                allScores.birre_di_natale = {
                     score: score,
-                    total: CURIOSITA_QUESTIONS.length,
+                    total: BIRRE_DI_NATALE_QUESTIONS.length,
                     completed: state.completed
                 };
                 localStorage.setItem("clsb_topic_scores_v1", JSON.stringify(allScores));
@@ -933,7 +1056,7 @@
         }
 
         btnAudio.addEventListener("click", () => {
-            const q = CURIOSITA_QUESTIONS[state.currentIndex];
+            const q = BIRRE_DI_NATALE_QUESTIONS[state.currentIndex];
             if (!q) return;
 
             if (!audioPlayer.paused) {
@@ -974,12 +1097,12 @@
             const summaryEl = document.getElementById("unansweredSummaryText");
             const summaryActive = document.getElementById("summarySection").classList.contains("active");
 
-            const hasUnanswered = CURIOSITA_QUESTIONS.some((q) => state.answers[q.id] === undefined);
-            const isAtLastQuestion = state.currentIndex === CURIOSITA_QUESTIONS.length - 1;
+            const hasUnanswered = BIRRE_DI_NATALE_QUESTIONS.some((q) => state.answers[q.id] === undefined);
+            const isAtLastQuestion = state.currentIndex === BIRRE_DI_NATALE_QUESTIONS.length - 1;
 
             if (!hasUnanswered) {
                 summaryEl.className = "unanswered-complete";
-                summaryEl.textContent = "Tutte le domande hanno ricevuto risposta";
+                summaryEl.textContent = "";
             } else if (isAtLastQuestion || summaryActive) {
                 summaryEl.className = "unanswered-alert";
                 summaryEl.textContent = "Attenzione alcune domande non hanno risposta";
@@ -988,12 +1111,18 @@
                 summaryEl.textContent = "Rispondere alle domande";
             }
 
-            pillsWrap.innerHTML = CURIOSITA_QUESTIONS.map((q) => {
-                const isAnswered = state.answers[q.id] !== undefined;
+            pillsWrap.innerHTML = BIRRE_DI_NATALE_QUESTIONS.map((q) => {
+                const chosen = state.answers[q.id];
+                const isAnswered = chosen !== undefined;
+                const isRight = isAnswered && chosen === q.correctAnswer;
                 const isCurrent = !summaryActive && state.currentIndex === (q.id - 1);
+                let stateCls = "unanswered";
+                if (isAnswered) {
+                    stateCls = isRight ? "pill-right" : "pill-wrong";
+                }
                 const cls = [
                     "q-pill",
-                    isAnswered ? "answered" : "unanswered",
+                    stateCls,
                     isCurrent ? "current" : ""
                 ].filter(Boolean).join(" ");
                 return `<button type="button" class="${cls}" data-goto="${q.id - 1}" title="Vai alla domanda ${q.id}">${q.id}</button>`;
@@ -1013,8 +1142,8 @@
             document.getElementById("summarySection").classList.remove("active");
             document.getElementById("questionStage").style.display = "block";
 
-            const q = CURIOSITA_QUESTIONS[state.currentIndex];
-            const total = CURIOSITA_QUESTIONS.length;
+            const q = BIRRE_DI_NATALE_QUESTIONS[state.currentIndex];
+            const total = BIRRE_DI_NATALE_QUESTIONS.length;
             const chosen = state.answers[q.id];
             const hasAnswered = chosen !== undefined;
 
@@ -1068,7 +1197,7 @@
                     if (videoEl.getAttribute("src") !== vSrc) {
                         videoEl.src = vSrc;
                     }
-                    videoNote.textContent = `File video previsto nella radice: ${vSrc}`;
+                    videoNote.textContent = q.explanationText || `File video previsto nella radice: ${vSrc}`;
                 } else {
                     videoBox.classList.remove("open");
                     videoEl.pause();
@@ -1079,7 +1208,7 @@
                 videoEl.pause();
             }
 
-            // Pulsante "Scopri il tuo risultato" alla 12esima domanda una volta risposta
+            // Pulsante "Scopri il tuo risultato" all'ultima domanda una volta risposta
             const resultCtaWrap = document.getElementById("resultCtaWrap");
             const isLastQuestion = state.currentIndex === total - 1;
             if (isLastQuestion && hasAnswered) {
@@ -1103,7 +1232,7 @@
         }
 
         function handleAnswer(selectedBool) {
-            const q = CURIOSITA_QUESTIONS[state.currentIndex];
+            const q = BIRRE_DI_NATALE_QUESTIONS[state.currentIndex];
             if (!q || state.answers[q.id] !== undefined) return;
             state.answers[q.id] = selectedBool;
             saveState();
@@ -1114,7 +1243,7 @@
         document.getElementById("btnFalse").addEventListener("click", () => handleAnswer(false));
 
         document.getElementById("btnUnlockVideo").addEventListener("click", () => {
-            const q = CURIOSITA_QUESTIONS[state.currentIndex];
+            const q = BIRRE_DI_NATALE_QUESTIONS[state.currentIndex];
             if (!q || state.answers[q.id] === undefined) return;
             state.videoOpened[q.id] = true;
             saveState();
@@ -1126,7 +1255,7 @@
 
             videoBox.classList.add("open");
             videoEl.src = vSrc;
-            videoNote.textContent = `File video previsto nella radice: ${vSrc}`;
+            videoNote.textContent = q.explanationText || `File video previsto nella radice: ${vSrc}`;
             videoEl.play().catch(() => {});
         });
 
@@ -1139,7 +1268,7 @@
         });
 
         document.getElementById("btnNext").addEventListener("click", () => {
-            if (state.currentIndex < CURIOSITA_QUESTIONS.length - 1) {
+            if (state.currentIndex < BIRRE_DI_NATALE_QUESTIONS.length - 1) {
                 state.currentIndex += 1;
                 saveState();
                 renderQuestion();
@@ -1164,7 +1293,7 @@
             const listEl = document.getElementById("summaryList");
             let score = 0;
 
-            listEl.innerHTML = CURIOSITA_QUESTIONS.map((q) => {
+            listEl.innerHTML = BIRRE_DI_NATALE_QUESTIONS.map((q) => {
                 const playerAns = state.answers[q.id];
                 const isRight = playerAns === q.correctAnswer;
                 if (isRight) {
@@ -1193,12 +1322,12 @@
                 `;
             }).join("");
 
-            document.getElementById("totalScoreValue").textContent = `${score} / ${CURIOSITA_QUESTIONS.length}`;
+            document.getElementById("totalScoreValue").textContent = `${score} / ${BIRRE_DI_NATALE_QUESTIONS.length}`;
             renderUnansweredBanner();
         }
 
         function closeSummaryToQuestion(index) {
-            state.currentIndex = Math.max(0, Math.min(CURIOSITA_QUESTIONS.length - 1, index));
+            state.currentIndex = Math.max(0, Math.min(BIRRE_DI_NATALE_QUESTIONS.length - 1, index));
             saveState();
             renderQuestion();
         }
