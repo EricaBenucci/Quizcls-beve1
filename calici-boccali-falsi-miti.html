@@ -97,6 +97,13 @@
             color: #f0be5e;
             font-weight: 700;
         }
+        .banner-controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
         .q-pills {
             display: flex;
             flex-wrap: wrap;
@@ -114,12 +121,25 @@
             font-size: 0.85em;
             font-weight: 700;
             cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
             transition: all 0.15s ease;
         }
         .q-pill.answered {
             background: rgba(224, 172, 76, 0.28);
             border-color: #e0ac4c;
             color: #f7d27c;
+        }
+        .q-pill.pill-right {
+            background: rgba(46, 125, 50, 0.36);
+            border-color: #66bb6a;
+            color: #e8f5e9;
+        }
+        .q-pill.pill-wrong {
+            background: rgba(198, 40, 40, 0.36);
+            border-color: #ef5350;
+            color: #ffebee;
         }
         .q-pill.unanswered {
             background: rgba(255, 255, 255, 0.05);
@@ -129,6 +149,25 @@
         .q-pill.current {
             outline: 2px solid #fff;
             transform: scale(1.06);
+        }
+        .banner-index-btn {
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(224, 172, 76, 0.65);
+            background: rgba(224, 172, 76, 0.14);
+            color: #f7d27c;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.82em;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+        }
+        .banner-index-btn:hover {
+            background: #e0ac4c;
+            color: #111;
         }
 
         /* --- CONTENUTO PRINCIPALE --- */
@@ -325,7 +364,7 @@
             color: rgba(255, 255, 255, 0.72);
         }
 
-        /* --- PULSANTE FINALE ALLA 12ESIMA RISPOSTA --- */
+        /* --- PULSANTE FINALE ALL'ULTIMA RISPOSTA --- */
         .result-cta-wrap {
             display: none;
             margin: 0 auto 22px;
@@ -405,7 +444,7 @@
             margin-bottom: 24px;
         }
         .summary-header h1 {
-            margin: 0 0 8px;
+            margin: 0;
             color: #e0ac4c;
             font-size: 1.9em;
         }
@@ -588,14 +627,108 @@
         }
 
         @media screen and (max-width: 800px) {
+            header {
+                padding: 10px 14px;
+                min-height: 54px;
+            }
             .logo-container img {
-                height: 65px;
+                height: 46px;
+            }
+            .unanswered-banner {
+                padding: 9px 12px;
+            }
+            .unanswered-inner {
+                gap: 6px;
+            }
+            .banner-quiz-title {
+                font-size: 1.18em;
+                letter-spacing: 1px;
+            }
+            .unanswered-status-row {
+                font-size: 0.84em;
+            }
+            .banner-controls-row {
+                gap: 6px;
+            }
+            .q-pills {
+                gap: 4px;
+            }
+            .q-pill {
+                width: 26px;
+                height: 26px;
+                border-radius: 6px;
+                font-size: 0.78em;
+            }
+            .banner-index-btn {
+                padding: 5px 10px;
+                font-size: 0.76em;
+            }
+            .content {
+                padding: 14px 12px 24px;
             }
             .quiz-card {
-                padding: 22px 16px;
+                padding: 16px 14px;
+                border-radius: 14px;
+            }
+            .top-bar-q {
+                margin-bottom: 10px;
+            }
+            .audio-btn {
+                padding: 6px 12px;
+                font-size: 0.84em;
+            }
+            .question-image-box {
+                margin: 0 auto 12px;
+                max-height: 170px;
+            }
+            .question-image-box img {
+                max-height: 170px;
             }
             .question-text {
-                font-size: 1.1em;
+                margin: 0 auto 14px;
+                font-size: 1.04em;
+                line-height: 1.4;
+            }
+            .vf-buttons {
+                gap: 10px;
+                margin: 0 auto 12px;
+            }
+            .vf-btn {
+                padding: 11px 12px;
+                font-size: 0.98em;
+            }
+            .post-answer-area {
+                margin: 0 auto 14px;
+                gap: 10px;
+            }
+            .answer-verdict-badge {
+                padding: 7px 14px;
+                font-size: 0.9em;
+            }
+            .video-unlock-btn {
+                padding: 9px 15px;
+                font-size: 0.9em;
+            }
+            .video-player-box video {
+                max-height: 200px;
+            }
+            .result-cta-wrap {
+                margin: 0 auto 14px;
+            }
+            .btn-result-cta {
+                padding: 11px 18px;
+                font-size: 0.98em;
+            }
+            .nav-controls {
+                padding-top: 12px;
+            }
+            .nav-btn {
+                padding: 8px 14px;
+                font-size: 0.9em;
+            }
+            .footer {
+                padding: 14px 12px;
+                font-size: 0.8em;
             }
         }
 
@@ -631,7 +764,10 @@
                 <div class="unanswered-status-row">
                     <span id="unansweredSummaryText" class="unanswered-complete"></span>
                 </div>
-                <div id="questionPills" class="q-pills" role="navigation" aria-label="Stato delle 12 domande"></div>
+                <div class="banner-controls-row">
+                    <div id="questionPills" class="q-pills" role="navigation" aria-label="Stato delle 10 domande"></div>
+                    <a href="index.html" class="banner-index-btn" title="Torna all'indice delle sfide">Torna all'indice delle sfide</a>
+                </div>
             </div>
         </div>
 
@@ -640,7 +776,7 @@
                 <!-- SCHERMATA DI GIOCO -->
                 <div id="questionStage">
                     <div class="top-bar-q">
-                        <span id="qCounterLabel" class="topic-label">Domanda 1 di 12</span>
+                        <span id="qCounterLabel" class="topic-label">Domanda 1 di 10</span>
                         <button type="button" id="btnAudio" class="audio-btn">
                             <i class="fas fa-volume-up"></i>
                             <span id="audioLabel">Ascolta domanda</span>
@@ -671,7 +807,7 @@
                         </div>
                     </div>
 
-                    <!-- PULSANTE FINALE ALLA 12ESIMA RISPOSTA -->
+                    <!-- PULSANTE FINALE ALL'ULTIMA RISPOSTA -->
                     <div id="resultCtaWrap" class="result-cta-wrap">
                         <button type="button" id="btnShowResult" class="btn-result-cta">Scopri il tuo risultato</button>
                     </div>
@@ -686,19 +822,18 @@
                 <div id="summarySection" class="summary-section">
                     <div class="summary-header">
                         <h1>Il tuo risultato — Calici, boccali e falsi miti</h1>
-                        <p class="summary-info-sub">Ecco il riepilogo delle 12 domande, la tua risposta e quella corretta.</p>
                     </div>
 
                     <div id="summaryList" class="summary-list"></div>
 
                     <div class="total-score-box">
                         <div class="total-score-label">Punteggio totale</div>
-                        <div id="totalScoreValue" class="total-score-value">0 / 12</div>
+                        <div id="totalScoreValue" class="total-score-value">0 / 10</div>
                     </div>
 
                     <div class="summary-actions">
                         <button type="button" id="btnBackToQuestions" class="nav-btn nav-btn-secondary">← Torna alle domande</button>
-                        <a href="index.html" class="nav-btn nav-btn-primary" style="text-decoration: none; display: inline-block;">Torna agli argomenti</a>
+                        <a href="index.html" class="nav-btn nav-btn-primary" style="text-decoration: none; display: inline-block;">Torna all'indice delle sfide</a>
                     </div>
                 </div>
             </section>
@@ -737,129 +872,117 @@
                 audioFile: "bicchiere-ghiacciato.mp3",
                 videoFile: "spiegazione-bicchiere-ghiacciato.mp4",
                 questionText: "Raffreddare il bicchiere in freezer fino a farlo brinare è il modo migliore per esaltare i profumi di qualsiasi birra: vero o falso?",
-                audioExtendedText: "Prima sfida su calici, boccali e falsi miti! Raffreddare il bicchiere in freezer fino a farlo brinare è il modo migliore per esaltare i profumi di qualsiasi birra? Ascolta bene e scegli se è vero o falso.",
+                audioExtendedText: "Raffreddare il bicchiere in freezer fino a farlo brinare è il modo migliore per esaltare i profumi di qualsiasi birra? Ascolta bene e scegli se è vero o falso.",
+                explanationText: "È falso: il vetro ghiacciato frena la volatilità degli aromi e anestetizza le papille gustative, rendendo più difficile cogliere malti, luppoli e sfumature. Un bicchiere fresco e pulito va benissimo, senza trasformarlo in un ghiacciolo.",
                 correctAnswer: false
             },
             {
                 id: 2,
-                slug: "regola-45-gradi",
-                shortName: "La regola dei 45 gradi",
-                image: "regola-45-gradi.webp",
-                audioFile: "regola-45-gradi.mp3",
-                videoFile: "spiegazione-regola-45-gradi.mp4",
-                questionText: "Quando si versa la birra, conviene inclinare il bicchiere a circa 45 gradi all'inizio e raddrizzarlo solo verso la fine: vero o falso?",
-                audioExtendedText: "Seconda domanda: quando si versa la birra, conviene inclinare il bicchiere a circa 45 gradi all'inizio e raddrizzarlo solo verso la fine? Vero o falso?",
-                correctAnswer: true
-            },
-            {
-                id: 3,
                 slug: "funzione-schiuma",
                 shortName: "A cosa serve davvero la schiuma?",
                 image: "funzione-schiuma.webp",
                 audioFile: "funzione-schiuma.mp3",
                 videoFile: "spiegazione-funzione-schiuma.mp4",
                 questionText: "La schiuma serve solo all'estetica del bicchiere e non ha alcuna funzione pratica sulla conservazione della birra: vero o falso?",
-                audioExtendedText: "Terza domanda: la schiuma serve solo all'estetica del bicchiere e non ha alcuna funzione pratica sulla conservazione della birra? Vero o falso?",
+                audioExtendedText: "La schiuma serve solo all'estetica del bicchiere e non ha alcuna funzione pratica sulla conservazione della birra? Vero o falso?",
+                explanationText: "È falso: la schiuma fa da vero scudo protettivo tra la birra e l'aria! Rallenta l'ossidazione, aiuta a trattenere parte degli aromi volatili e riduce la perdita troppo rapida di anidride carbonica, oltre a dare un bel colpo d'occhio.",
                 correctAnswer: false
             },
             {
-                id: 4,
+                id: 3,
                 slug: "tulipano-vs-diritto",
                 shortName: "Calice a tulipano vs. boccale diritto",
                 image: "tulipano-vs-diritto.webp",
                 audioFile: "tulipano-vs-diritto.mp3",
                 videoFile: "spiegazione-tulipano-vs-diritto.mp4",
                 questionText: "Un calice a tulipano con la coppa che si stringe verso l'alto aiuta a concentrare gli aromi delle birre complesse rispetto a un bicchiere a pareti diritte: vero o falso?",
-                audioExtendedText: "Quarta domanda: un calice a tulipano con la coppa che si stringe verso l'alto aiuta a concentrare gli aromi delle birre complesse rispetto a un bicchiere a pareti diritte? Vero o falso?",
+                audioExtendedText: "Un calice a tulipano con la coppa che si stringe verso l'alto aiuta a concentrare gli aromi delle birre complesse rispetto a un bicchiere a pareti diritte? Vero o falso?",
+                explanationText: "È vero: il restringimento verso l'alto convoglia i profumi verso il naso quando porti il calice alle labbra. È un alleato prezioso per birre profumate o strutturate, dove vale la pena guidare il bouquet aromatico senza disperderlo subito.",
                 correctAnswer: true
             },
             {
-                id: 5,
+                id: 4,
                 slug: "bollicine-vetro",
                 shortName: "Il nemico invisibile nel bicchiere",
                 image: "bollicine-vetro.webp",
                 audioFile: "bollicine-vetro.mp3",
                 videoFile: "spiegazione-bollicine-vetro.mp4",
                 questionText: "Se vedi tante bollicine attaccate alle pareti interne del bicchiere, significa che il vetro è perfettamente pulito e sgrassato: vero o falso?",
-                audioExtendedText: "Quinta domanda: se vedi tante bollicine attaccate alle pareti interne del bicchiere, significa che il vetro è perfettamente pulito e sgrassato? Vero o falso?",
+                audioExtendedText: "Se vedi tante bollicine attaccate alle pareti interne del bicchiere, significa che il vetro è perfettamente pulito e sgrassato? Vero o falso?",
+                explanationText: "È falso: di solito è il segnale opposto! Piccole impurità, tracce di detersivo mal risciacquato o residui grassi sulle pareti fungono da punti di nucleazione dove si attaccano le bollicine, facendo sparire più in fretta la schiuma.",
                 correctAnswer: false
             },
             {
-                id: 6,
+                id: 5,
                 slug: "merletto-lacing",
                 shortName: "Il segno del merletto (Lacing)",
                 image: "merletto-lacing.webp",
                 audioFile: "merletto-lacing.mp3",
                 videoFile: "spiegazione-merletto-lacing.mp4",
                 questionText: "I cerchi di schiuma che restano attaccati al vetro man mano che si beve, chiamati lacing, sono segno di una buona qualità della birra e di un bicchiere pulito: vero o falso?",
-                audioExtendedText: "Sesta domanda: i cerchi di schiuma che restano attaccati al vetro man mano che si beve, chiamati lacing, sono segno di una buona qualità della birra e di un bicchiere pulito? Vero o falso?",
+                audioExtendedText: "I cerchi di schiuma che restano attaccati al vetro man mano che si beve, chiamati lacing, sono segno di una buona qualità della birra e di un bicchiere pulito? Vero o falso?",
+                explanationText: "È vero: quel \"merletto\" che resta sul vetro ad ogni sorso è un ottimo indizio! Indica proteine e composti schiumogeni ben presenti nella birra e un bicchiere privo di untuosità che respingerebbe la schiuma.",
                 correctAnswer: true
             },
             {
-                id: 7,
+                id: 6,
                 slug: "pinta-britannica",
                 shortName: "La pinta britannica e la misura ufficiale",
                 image: "pinta-britannica.webp",
                 audioFile: "pinta-britannica.mp3",
                 videoFile: "spiegazione-pinta-britannica.mp4",
                 questionText: "Nel Regno Unito il bicchiere da pinta non ha una capacità fissa per legge e ogni pub può servirne una misura diversa: vero o falso?",
-                audioExtendedText: "Settima domanda: nel Regno Unito il bicchiere da pinta non ha una capacità fissa per legge e ogni pub può servirne una misura diversa? Vero o falso?",
+                audioExtendedText: "Nel Regno Unito il bicchiere da pinta non ha una capacità fissa per legge e ogni pub può servirne una misura diversa? Vero o falso?",
+                explanationText: "È falso: la pinta imperiale britannica ha una misura legale ben precisa, pari a 568 millilitri (20 once fluide imperiali). Nei pub del Regno Unito i bicchieri da spillatura devono rispettare questo standard, ben diverso dalla pinta americana da circa 473 millilitri.",
                 correctAnswer: false
             },
             {
-                id: 8,
+                id: 7,
                 slug: "calice-snifter",
                 shortName: "Lo Snifter, il calice da meditazione",
                 image: "calice-snifter.webp",
                 audioFile: "calice-snifter.mp3",
                 videoFile: "spiegazione-calice-snifter.mp4",
                 questionText: "Il calice Snifter, basso e panciuto, è ideale per birre forti e strutturate perché permette di scaldare leggermente la birra con il calore della mano: vero o falso?",
-                audioExtendedText: "Ottava domanda: il calice Snifter, basso e panciuto, è ideale per birre forti e strutturate perché permette di scaldare leggermente la birra con il calore della mano? Vero o falso?",
+                audioExtendedText: "Il calice Snifter, basso e panciuto, è ideale per birre forti e strutturate perché permette di scaldare leggermente la birra con il calore della mano? Vero o falso?",
+                explanationText: "È vero: la pancia ampia e l'apertura più stretta dello Snifter favoriscono l'ossigenazione e la concentrazione dei profumi. Tenendolo con il palmo, il leggero calore della mano aiuta ad aprire i sentori di birre corpose e alcoliche.",
                 correctAnswer: true
             },
             {
-                id: 9,
+                id: 8,
                 slug: "bicchiere-weizen",
                 shortName: "Il bicchiere alto delle Weizen",
                 image: "bicchiere-weizen.webp",
                 audioFile: "bicchiere-weizen.mp3",
                 videoFile: "spiegazione-bicchiere-weizen.mp4",
                 questionText: "Il tipico bicchiere alto e svasato delle birre di frumento (Weizen) si sciacqua con acqua fredda prima di versare per aiutare a gestire l'abbondante schiuma: vero o falso?",
-                audioExtendedText: "Nona domanda: il tipico bicchiere alto e svasato delle birre di frumento, le Weizen, si sciacqua con acqua fredda prima di versare per aiutare a gestire l'abbondante schiuma? Vero o falso?",
+                audioExtendedText: "Il tipico bicchiere alto e svasato delle birre di frumento, le Weizen, si sciacqua con acqua fredda prima di versare per aiutare a gestire l'abbondante schiuma? Vero o falso?",
+                explanationText: "È vero: bagnare l'interno del bicchiere con acqua fredda (senza lasciare pozzanghere) riduce l'attrito e aiuta a contenere le espansioni di schiuma, molto vivaci nelle Weizen ricche di proteine del frumento e anidride carbonica.",
                 correctAnswer: true
             },
             {
-                id: 10,
+                id: 9,
                 slug: "impugnare-stelo",
                 shortName: "Non tenere il calice per la coppa",
                 image: "impugnare-stelo.webp",
                 audioFile: "impugnare-stelo.mp3",
                 videoFile: "spiegazione-impugnare-stelo.mp4",
                 questionText: "Anche quando si degusta una birra leggera e rinfrescante, conviene sempre impugnare il calice direttamente dalla coppa per non farla raffreddare troppo: vero o falso?",
-                audioExtendedText: "Decima domanda: anche quando si degusta una birra leggera e rinfrescante, conviene sempre impugnare il calice direttamente dalla coppa per non farla raffreddare troppo? Vero o falso?",
+                audioExtendedText: "Anche quando si degusta una birra leggera e rinfrescante, conviene sempre impugnare il calice direttamente dalla coppa per non farla raffreddare troppo? Vero o falso?",
+                explanationText: "È falso: con una birra leggera e rinfrescante non hai bisogno di scaldarla con la mano, anzi, rischieresti di farle perdere freschezza troppo in fretta. Lo stelo serve proprio per non trasmettere il calore delle mani quando vuoi mantenere la temperatura più bassa.",
                 correctAnswer: false
             },
             {
-                id: 11,
+                id: 10,
                 slug: "fondo-inciso",
                 shortName: "Bollicine vive e incisioni sul fondo",
                 image: "fondo-inciso.webp",
                 audioFile: "fondo-inciso.mp3",
                 videoFile: "spiegazione-fondo-inciso.mp4",
                 questionText: "Alcuni bicchieri da birra hanno una piccola incisione sul fondo della coppa per mantenere vivo il flusso di bollicine e la schiuma: vero o falso?",
-                audioExtendedText: "Undicesima domanda: alcuni bicchieri da birra hanno una piccola incisione sul fondo della coppa per mantenere vivo il flusso di bollicine e la schiuma? Vero o falso?",
+                audioExtendedText: "Alcuni bicchieri da birra hanno una piccola incisione sul fondo della coppa per mantenere vivo il flusso di bollicine e la schiuma? Vero o falso?",
+                explanationText: "È vero: molti bicchieri presentano una micro-incisione o zigrinatura al centro del fondo, spesso chiamata \"nucleation point\". Da lì sale una colonnina continua di bollicine che ravviva l'effervescenza e alimenta la corona di schiuma.",
                 correctAnswer: true
-            },
-            {
-                id: 12,
-                slug: "calice-universale",
-                shortName: "Un bicchiere per ogni birra (o quasi)",
-                image: "calice-universale.webp",
-                audioFile: "calice-universale.mp3",
-                videoFile: "spiegazione-calice-universale.mp4",
-                questionText: "Senza il bicchiere originale marchiato dal birrificio, è impossibile degustare correttamente una birra artigianale: vero o falso?",
-                audioExtendedText: "Dodicesima e ultima domanda di questa sfida: senza il bicchiere originale marchiato dal birrificio, è impossibile degustare correttamente una birra artigianale? Vero o falso?",
-                correctAnswer: false
             }
         ];
 
@@ -979,7 +1102,7 @@
 
             if (!hasUnanswered) {
                 summaryEl.className = "unanswered-complete";
-                summaryEl.textContent = "Tutte le domande hanno ricevuto risposta";
+                summaryEl.textContent = "";
             } else if (isAtLastQuestion || summaryActive) {
                 summaryEl.className = "unanswered-alert";
                 summaryEl.textContent = "Attenzione alcune domande non hanno risposta";
@@ -989,11 +1112,17 @@
             }
 
             pillsWrap.innerHTML = CALICI_BOCCALI_QUESTIONS.map((q) => {
-                const isAnswered = state.answers[q.id] !== undefined;
+                const chosen = state.answers[q.id];
+                const isAnswered = chosen !== undefined;
+                const isRight = isAnswered && chosen === q.correctAnswer;
                 const isCurrent = !summaryActive && state.currentIndex === (q.id - 1);
+                let stateCls = "unanswered";
+                if (isAnswered) {
+                    stateCls = isRight ? "pill-right" : "pill-wrong";
+                }
                 const cls = [
                     "q-pill",
-                    isAnswered ? "answered" : "unanswered",
+                    stateCls,
                     isCurrent ? "current" : ""
                 ].filter(Boolean).join(" ");
                 return `<button type="button" class="${cls}" data-goto="${q.id - 1}" title="Vai alla domanda ${q.id}">${q.id}</button>`;
@@ -1068,7 +1197,7 @@
                     if (videoEl.getAttribute("src") !== vSrc) {
                         videoEl.src = vSrc;
                     }
-                    videoNote.textContent = `File video previsto nella radice: ${vSrc}`;
+                    videoNote.textContent = q.explanationText || `File video previsto nella radice: ${vSrc}`;
                 } else {
                     videoBox.classList.remove("open");
                     videoEl.pause();
@@ -1079,7 +1208,7 @@
                 videoEl.pause();
             }
 
-            // Pulsante "Scopri il tuo risultato" alla 12esima domanda una volta risposta
+            // Pulsante "Scopri il tuo risultato" all'ultima domanda una volta risposta
             const resultCtaWrap = document.getElementById("resultCtaWrap");
             const isLastQuestion = state.currentIndex === total - 1;
             if (isLastQuestion && hasAnswered) {
@@ -1126,7 +1255,7 @@
 
             videoBox.classList.add("open");
             videoEl.src = vSrc;
-            videoNote.textContent = `File video previsto nella radice: ${vSrc}`;
+            videoNote.textContent = q.explanationText || `File video previsto nella radice: ${vSrc}`;
             videoEl.play().catch(() => {});
         });
 
