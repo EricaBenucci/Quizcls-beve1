@@ -342,26 +342,26 @@
             width: 100%;
             display: none;
             flex-direction: column;
-            gap: 8px;
+            gap: 10px;
             background: rgba(0, 0, 0, 0.55);
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 12px;
-            padding: 12px;
+            padding: 14px;
             box-sizing: border-box;
+            text-align: left;
         }
         .video-player-box.open {
             display: flex;
         }
-        .video-player-box video {
+        .video-player-box audio {
             width: 100%;
-            max-height: 340px;
             border-radius: 8px;
-            background: #000;
         }
         .video-note {
             margin: 0;
-            font-size: 0.85em;
-            color: rgba(255, 255, 255, 0.72);
+            font-size: 0.92em;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.88);
         }
 
         /* --- PULSANTE FINALE ALL'ULTIMA RISPOSTA --- */
@@ -709,9 +709,6 @@
                 padding: 9px 15px;
                 font-size: 0.9em;
             }
-            .video-player-box video {
-                max-height: 200px;
-            }
             .result-cta-wrap {
                 margin: 0 auto 14px;
             }
@@ -798,11 +795,11 @@
                     <div id="postAnswerArea" class="post-answer-area">
                         <div id="answerVerdictBadge" class="answer-verdict-badge"></div>
                         <button type="button" id="btnUnlockVideo" class="video-unlock-btn">
-                            <i class="fas fa-play-circle"></i>
+                            <i class="fas fa-headphones"></i>
                             <span>Scopri la storia</span>
                         </button>
                         <div id="videoPlayerBox" class="video-player-box">
-                            <video id="explanationVideo" controls playsinline preload="metadata"></video>
+                            <audio id="explanationAudio" controls preload="metadata"></audio>
                             <p id="videoFallbackNote" class="video-note"></p>
                         </div>
                     </div>
@@ -869,8 +866,8 @@
                 slug: "space-barley",
                 shortName: "Nel 2006 alcuni semi d'orzo sono stati inviati a bordo di una Stazione Spaziale per poi tornare sulla terra e dare luogo ad una birra: vero o falso?",
                 image: "immagini/curiosita/space-barley.webp",
-                audioFile: "space-barley.mp3",
-                videoFile: "spiegazione-space-barley.mp4",
+                audioFile: "audio/curiosita/space-barley.mp3",
+                explanationAudioFile: "audio/curiosita/spiegazione-space-barley.mp3",
                 questionText: "Nel 2006 alcuni semi d'orzo sono stati inviati a bordo di una Stazione Spaziale per poi tornare sulla terra e dare luogo ad una birra: vero o falso?",
                 audioExtendedText: "Nel 2006 alcuni semi d'orzo sono stati portati a bordo della Stazione Spaziale Internazionale nell'ambito del progetto Space Barley, sono tornati poi sulla terra, seminati e hanno dato luogo ad altro orzo utilizzato in seguito per produrre una birra da Sapporo, andata in vendita a prezzi stellari! Secondo te è vero o falso?",
                 explanationText: "È vero: nel 2006 alcuni semi d'orzo trascorsero cinque mesi sulla Stazione Spaziale Internazionale. Una volta rientrati, furono seminati e coltivati per produrre una birra celebrativa in edizione limitatissima firmata Sapporo, diventata così ambita da arrivare a cifre da capogiro.",
@@ -881,8 +878,8 @@
                 slug: "birre-per-cani",
                 shortName: "Sono state inventate delle birre per cani a diversa gradazione alcolica indicate a seconda della taglia del miglior amico dell'uomo: vero o falso?",
                 image: "immagini/curiosita/birre-per-cani.webp",
-                audioFile: "birre-per-cani.mp3",
-                videoFile: "spiegazione-birre-per-cani.mp4",
+                audioFile: "audio/curiosita/birre-per-cani.mp3",
+                explanationAudioFile: "audio/curiosita/spiegazione-birre-per-cani.mp3",
                 questionText: "Sono state inventate delle birre per cani a diversa gradazione alcolica indicate a seconda della taglia del miglior amico dell'uomo: vero o falso?",
                 audioExtendedText: "Sono state inventate delle birre per cani a diversa gradazione alcolica pensate a seconda della taglia per non far ubriacare il miglior amico dell'uomo: vero o falso?",
                 explanationText: "È falso: esistono davvero delle bevande pensate per i cani che ricordano le nostre birre! Ma sono analcoliche e prive di luppolo, che per loro è tossico. Quindi birra analcolica per un brindisi con il loro umano preferito!",
@@ -893,8 +890,8 @@
                 slug: "birra-in-polvere",
                 shortName: "È stata prodotta una birra in polvere da ricostituire con acqua: vero o falso?",
                 image: "immagini/curiosita/birra-in-polvere.webp",
-                audioFile: "birra-in-polvere.mp3",
-                videoFile: "spiegazione-birra-in-polvere.mp4",
+                audioFile: "audio/curiosita/birra-in-polvere.mp3",
+                explanationAudioFile: "audio/curiosita/spiegazione-birra-in-polvere.mp3",
                 questionText: "È stata prodotta una birra in polvere da ricostituire con acqua: vero o falso?",
                 audioExtendedText: "Nel corso del tempo sono stati realizzati esperimenti per ottenere birra in polvere da ricostituire con acqua. È vero o falso?",
                 explanationText: "È vero! Sono stati sviluppati diversi esperimenti commerciali e brevetti per ottenere birra disidratata in granuli. Basta aggiungere acqua frizzante per ricostituirla, una soluzione pensata per abbattere peso, ingombro e costi di trasporto. C'è però un limite chimico importante: queste versioni sono analcoliche, perché l'etanolo è liquido a temperatura ambiente ed evapora durante il processo di essiccazione, rendendo impossibile ridurlo in polvere senza processi complessi e molto costosi.",
@@ -905,8 +902,8 @@
                 slug: "birra-scura-piu-alcolica",
                 shortName: "Una birra scura è sempre più alcolica di una chiara?",
                 image: "immagini/curiosita/birra-scura-piu-alcolica.webp",
-                audioFile: "birra-scura-piu-alcolica.mp3",
-                videoFile: "spiegazione-birra-scura-piu-alcolica.mp4",
+                audioFile: "audio/curiosita/birra-scura-piu-alcolica.mp3",
+                explanationAudioFile: "audio/curiosita/spiegazione-birra-scura-piu-alcolica.mp3",
                 questionText: "Una birra scura è sempre più alcolica di una chiara?",
                 audioExtendedText: "Se una birra ha un colore nero o molto scuro, significa che ha sempre una gradazione alcolica più alta rispetto a una birra chiara: vero o falso?",
                 explanationText: "È falso: il colore scuro non è sinonimo di alta gradazione alcolica. Il tono nero, marrone o mogano dipende dai malti tostati o torrefatti usati in ricetta, mentre l'alcol dipende dagli zuccheri fermentati dal lievito: esistono birre scurissime ma leggere, come certe Dark Mild o Dark Lager, e birre chiare molto alcoliche come le Bock.",
@@ -917,8 +914,8 @@
                 slug: "cone-top-cans",
                 shortName: "In passato esistevano lattine a forma di bottiglia di vetro: vero o falso?",
                 image: "immagini/curiosita/cone-top-cans.webp",
-                audioFile: "cone-top-cans.mp3",
-                videoFile: "spiegazione-cone-top-cans.mp4",
+                audioFile: "audio/curiosita/cone-top-cans.mp3",
+                explanationAudioFile: "audio/curiosita/spiegazione-cone-top-cans.mp3",
                 questionText: "In passato esistevano lattine a forma di bottiglia di vetro: vero o falso?",
                 audioExtendedText: "Prima che si affermassero le classiche lattine cilindriche che conosciamo oggi, alcuni birrifici vendevano la birra in lattine metalliche con il collo stretto e la forma delle tradizionali bottiglie di vetro. Vero o falso?",
                 explanationText: "È vero! Tra gli anni Trenta e Cinquanta esistevano le cosiddette cone-top cans, lattine in banda stagnata con la parte superiore a cono e chiuse da un normale tappo a corona, proprio come le bottiglie. Furono inventate perché i birrifici potessero usare le stesse linee di imbottigliamento e tappatura già presenti negli impianti, senza dover acquistare macchinari costosi per sigillare le lattine piatte. Con il tempo, il calo dei costi delle linee di inscatolamento moderne e il minore ingombro delle lattine cilindriche durante il trasporto le fecero sparire dal mercato.",
@@ -929,8 +926,8 @@
                 slug: "pane-liquido-porridge",
                 shortName: "L'espressione \"pane liquido\" indica una ricetta a base di pane inzuppato in birra?",
                 image: "immagini/curiosita/pane-liquido-porridge.webp",
-                audioFile: "pane-liquido-porridge.mp3",
-                videoFile: "spiegazione-pane-liquido-porridge.mp4",
+                audioFile: "audio/curiosita/pane-liquido-porridge.mp3",
+                explanationAudioFile: "audio/curiosita/spiegazione-pane-liquido-porridge.mp3",
                 questionText: "L'espressione \"pane liquido\" indica una ricetta a base di pane inzuppato in birra?",
                 audioExtendedText: "Il cosiddetto 'pane liquido', preparato con birra e pane raffermo, era una specie di porridge e costituiva la colazione dei monaci in molte abbazie: vero o falso?",
                 explanationText: "È falso: non è un porridge con il pane raffermo. L'espressione \"pane liquido\" è una metafora storica nata per descrivere birre ricche e nutrienti, capaci di sostenere chi beveva anche nei periodi di digiuno.",
@@ -941,8 +938,8 @@
                 slug: "bagni-di-birra",
                 shortName: "Esistono spa in Europa dove ci si immerge in vasche di birra?",
                 image: "immagini/curiosita/bagni-di-birra.webp",
-                audioFile: "bagni-di-birra.mp3",
-                videoFile: "spiegazione-bagni-di-birra.mp4",
+                audioFile: "audio/curiosita/bagni-di-birra.mp3",
+                explanationAudioFile: "audio/curiosita/spiegazione-bagni-di-birra.mp3",
                 questionText: "Esistono spa in Europa dove ci si immerge in vasche di birra?",
                 audioExtendedText: "In Europa esistono vere e proprie spa e centri benessere in cui ci si immerge in vasche calde piene di birra, luppolo e lievito: vero o falso?",
                 explanationText: "È vero: in diversi centri termali, soprattutto tra Repubblica Ceca e Austria, esistono i bagni di birra. Si sta immersi in acqua calda arricchita con ingredienti birrai come luppolo, lievito o malto, spesso con un boccale di birra a portata di mano, per un'esperienza rilassante e curiosa che punta sul benessere della pelle più che su miracoli medici.",
@@ -953,8 +950,8 @@
                 slug: "luppolo-cannabis",
                 shortName: "Il luppolo è parente della cannabis?",
                 image: "immagini/curiosita/luppolo-cannabis.webp",
-                audioFile: "luppolo-cannabis.mp3",
-                videoFile: "spiegazione-luppolo-cannabis.mp4",
+                audioFile: "audio/curiosita/luppolo-cannabis.mp3",
+                explanationAudioFile: "audio/curiosita/spiegazione-luppolo-cannabis.mp3",
                 questionText: "Il luppolo è parente della cannabis?",
                 audioExtendedText: "Il luppolo che dà aroma e amaro alla birra appartiene davvero alla stessa famiglia botanica della cannabis: vero o falso?",
                 explanationText: "È vero: luppolo (Humulus lupulus) e cannabis fanno parte della stessa famiglia botanica, le Cannabaceae. Condividono anche alcuni composti aromatici, come certi terpeni, che possono regalare note erbacee o resinose in birra, pur trattandosi di piante distinte con effetti e usi completamente diversi.",
@@ -965,8 +962,8 @@
                 slug: "lattine-anni-settanta",
                 shortName: "Le prime lattine di birra nacquero negli anni Settanta?",
                 image: "immagini/curiosita/lattine-anni-settanta.webp",
-                audioFile: "lattine-anni-settanta.mp3",
-                videoFile: "spiegazione-lattine-anni-settanta.mp4",
+                audioFile: "audio/curiosita/lattine-anni-settanta.mp3",
+                explanationAudioFile: "audio/curiosita/spiegazione-lattine-anni-settanta.mp3",
                 questionText: "Le prime lattine di birra nacquero negli anni Settanta?",
                 audioExtendedText: "La prima birra in lattina della storia arrivò sugli scaffali soltanto negli anni Settanta del Novecento: vero o falso?",
                 explanationText: "È falso: le prime lattine di birra fecero la loro comparsa ben prima, negli anni Trenta del Novecento. Il debutto commerciale storico avvenne nel gennaio 1935 negli Stati Uniti con la Krueger's Finest Beer, seguita a ruota da altri birrifici, e da lì iniziò una rivoluzione legata a praticità e trasporto.",
@@ -977,8 +974,8 @@
                 slug: "birre-fondale-marino",
                 shortName: "Esistono birre invecchiate sul fondale marino: vero o falso?",
                 image: "immagini/curiosita/birre-fondale-marino.webp",
-                audioFile: "birre-fondale-marino.mp3",
-                videoFile: "spiegazione-birre-fondale-marino.mp4",
+                audioFile: "audio/curiosita/birre-fondale-marino.mp3",
+                explanationAudioFile: "audio/curiosita/spiegazione-birre-fondale-marino.mp3",
                 questionText: "Esistono birre invecchiate sul fondale marino: vero o falso?",
                 audioExtendedText: "Alcuni produttori hanno invecchiato bottiglie di birra nelle profondità marine per poi metterle in vendita. Vero o falso?",
                 explanationText: "È vero! Diversi birrifici hanno sperimentato l'affinamento sul fondale marino o in laghi profondi. L'assenza totale di luce, le temperature basse e costanti, la pressione esterna e il leggero cullare delle correnti creano un microclima unico, capace di favorire un'evoluzione lenta e molto particolare della birra.",
@@ -1045,10 +1042,13 @@
         const btnAudio = document.getElementById("btnAudio");
         const audioLabel = document.getElementById("audioLabel");
         const audioPlayer = document.getElementById("questionAudio");
+        const explanationAudioEl = document.getElementById("explanationAudio");
 
         function stopAudio() {
             audioPlayer.pause();
             audioPlayer.currentTime = 0;
+            explanationAudioEl.pause();
+            explanationAudioEl.currentTime = 0;
             if ("speechSynthesis" in window) {
                 window.speechSynthesis.cancel();
             }
@@ -1081,14 +1081,11 @@
                 }
             };
 
-            if (q.audioFile) {
-                audioPlayer.src = q.audioFile;
-                audioPlayer.onended = () => { audioLabel.textContent = "Ascolta domanda"; };
-                audioPlayer.onerror = fallbackSpeak;
-                audioPlayer.play().catch(fallbackSpeak);
-            } else {
-                fallbackSpeak();
-            }
+            const qAudioSrc = q.audioFile || `audio/curiosita/${q.slug}.mp3`;
+            audioPlayer.src = qAudioSrc;
+            audioPlayer.onended = () => { audioLabel.textContent = "Ascolta domanda"; };
+            audioPlayer.onerror = fallbackSpeak;
+            audioPlayer.play().catch(fallbackSpeak);
         });
 
         // Banda alta automatica
@@ -1179,7 +1176,6 @@
             const postArea = document.getElementById("postAnswerArea");
             const verdictBadge = document.getElementById("answerVerdictBadge");
             const videoBox = document.getElementById("videoPlayerBox");
-            const videoEl = document.getElementById("explanationVideo");
             const videoNote = document.getElementById("videoFallbackNote");
 
             verdictBadge.classList.remove("verdict-right", "verdict-wrong");
@@ -1193,19 +1189,19 @@
 
                 if (state.videoOpened[q.id]) {
                     videoBox.classList.add("open");
-                    const vSrc = q.videoFile || `spiegazione-${q.slug}.mp4`;
-                    if (videoEl.getAttribute("src") !== vSrc) {
-                        videoEl.src = vSrc;
+                    const expSrc = q.explanationAudioFile || `audio/curiosita/spiegazione-${q.slug}.mp3`;
+                    if (explanationAudioEl.getAttribute("src") !== expSrc) {
+                        explanationAudioEl.src = expSrc;
                     }
-                    videoNote.textContent = q.explanationText || `File video previsto nella radice: ${vSrc}`;
+                    videoNote.textContent = q.explanationText || "";
                 } else {
                     videoBox.classList.remove("open");
-                    videoEl.pause();
+                    explanationAudioEl.pause();
                 }
             } else {
                 postArea.classList.remove("visible");
                 videoBox.classList.remove("open");
-                videoEl.pause();
+                explanationAudioEl.pause();
             }
 
             // Pulsante "Scopri il tuo risultato" all'ultima domanda una volta risposta
@@ -1245,18 +1241,18 @@
         document.getElementById("btnUnlockVideo").addEventListener("click", () => {
             const q = CURIOSITA_QUESTIONS[state.currentIndex];
             if (!q || state.answers[q.id] === undefined) return;
+            stopAudio();
             state.videoOpened[q.id] = true;
             saveState();
 
             const videoBox = document.getElementById("videoPlayerBox");
-            const videoEl = document.getElementById("explanationVideo");
             const videoNote = document.getElementById("videoFallbackNote");
-            const vSrc = q.videoFile || `spiegazione-${q.slug}.mp4`;
+            const expSrc = q.explanationAudioFile || `audio/curiosita/spiegazione-${q.slug}.mp3`;
 
             videoBox.classList.add("open");
-            videoEl.src = vSrc;
-            videoNote.textContent = q.explanationText || `File video previsto nella radice: ${vSrc}`;
-            videoEl.play().catch(() => {});
+            explanationAudioEl.src = expSrc;
+            videoNote.textContent = q.explanationText || "";
+            explanationAudioEl.play().catch(() => {});
         });
 
         document.getElementById("btnPrev").addEventListener("click", () => {
