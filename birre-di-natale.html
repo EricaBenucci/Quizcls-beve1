@@ -342,26 +342,26 @@
             width: 100%;
             display: none;
             flex-direction: column;
-            gap: 8px;
+            gap: 10px;
             background: rgba(0, 0, 0, 0.55);
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 12px;
-            padding: 12px;
+            padding: 14px;
             box-sizing: border-box;
+            text-align: left;
         }
         .video-player-box.open {
             display: flex;
         }
-        .video-player-box video {
+        .video-player-box audio {
             width: 100%;
-            max-height: 340px;
             border-radius: 8px;
-            background: #000;
         }
         .video-note {
             margin: 0;
-            font-size: 0.85em;
-            color: rgba(255, 255, 255, 0.72);
+            font-size: 0.92em;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.88);
         }
 
         /* --- PULSANTE FINALE ALL'ULTIMA RISPOSTA --- */
@@ -709,9 +709,6 @@
                 padding: 9px 15px;
                 font-size: 0.9em;
             }
-            .video-player-box video {
-                max-height: 200px;
-            }
             .result-cta-wrap {
                 margin: 0 auto 14px;
             }
@@ -784,7 +781,7 @@
                     </div>
 
                     <div class="question-image-box">
-                        <img id="qImage" src="immagini/birre-di-natale/stile-birra-di-natale.webp" alt="" />
+                        <img id="qImage" src="immagini/birre-di-natale/colore-birre-natale.webp" alt="" />
                     </div>
 
                     <p id="qText" class="question-text"></p>
@@ -798,11 +795,11 @@
                     <div id="postAnswerArea" class="post-answer-area">
                         <div id="answerVerdictBadge" class="answer-verdict-badge"></div>
                         <button type="button" id="btnUnlockVideo" class="video-unlock-btn">
-                            <i class="fas fa-play-circle"></i>
+                            <i class="fas fa-headphones"></i>
                             <span>Scopri la storia</span>
                         </button>
                         <div id="videoPlayerBox" class="video-player-box">
-                            <video id="explanationVideo" controls playsinline preload="metadata"></video>
+                            <audio id="explanationAudio" controls preload="metadata"></audio>
                             <p id="videoFallbackNote" class="video-note"></p>
                         </div>
                     </div>
@@ -866,26 +863,26 @@
         const BIRRE_DI_NATALE_QUESTIONS = [
             {
                 id: 1,
-                slug: "stile-birra-di-natale",
-                shortName: "Esiste uno stile chiamato \"Birra di Natale\"?",
-                image: "immagini/birre-di-natale/stile-birra-di-natale.webp",
-                audioFile: "stile-birra-di-natale.mp3",
-                videoFile: "spiegazione-stile-birra-di-natale.mp4",
-                questionText: "Esiste uno stile chiamato \"Birra di Natale\"?",
-                audioExtendedText: "Si sente spesso parlare di 'Birre di Natale': con questa espressione si fa riferimento a uno stile ben preciso, con caratteristiche e una ricetta codificata? Vero o falso?",
-                explanationText: "È falso: non esiste un unico stile codificato con una ricetta fissa. Con \"birra di Natale\" si indica una categoria stagionale molto ampia, che cambia a seconda dei paesi, delle tradizioni e della fantasia del birraio.",
+                slug: "colore-birre-natale",
+                shortName: "Le vere «Birre di Natale» sono sempre ambrate o scure: vero o falso?",
+                image: "immagini/birre-di-natale/colore-birre-natale.webp",
+                audioFile: "audio/birre-di-natale/colore-birre-natale.mp3",
+                explanationAudioFile: "audio/birre-di-natale/spiegazione-colore-birre-natale.mp3",
+                questionText: "Le vere «Birre di Natale» sono sempre ambrate o scure: vero o falso?",
+                audioExtendedText: "Una vera birra di Natale deve essere per forza ambrata o scura, perché non esistono versioni chiare o bionde di questo stile festivo: vero o falso?",
+                explanationText: "È falso: le birre di Natale non hanno un colore fisso e non devono essere per forza scure o ambrate! Anche se la tradizione belga o britannica predilige toni caldi, ramati, bruni o speziati, esistono storiche e apprezzatissime birre natalizie chiare o bionde, come la celebre Delirium Noël / Christmas o la Bush de Noël Blonde, oltre a molte interpretazioni artigianali bionde e corpose brassate proprio per le feste.",
                 correctAnswer: false
             },
             {
                 id: 2,
-                slug: "rivolte-natale-cromwell",
-                shortName: "Nel Seicento in Inghilterra il Natale venne abolito per legge, portando a vere \"rivolte della birra\"?",
-                image: "immagini/birre-di-natale/rivolte-natale-cromwell.webp",
-                audioFile: "rivolte-natale-cromwell.mp3",
-                videoFile: "spiegazione-rivolte-natale-cromwell.mp4",
-                questionText: "Nel Seicento in Inghilterra il Natale venne abolito per legge, portando a vere \"rivolte della birra\"?",
-                audioExtendedText: "Nell'Inghilterra puritana del Seicento, Oliver Cromwell arrivò a vietare per legge i festeggiamenti del Natale considerandoli troppo pagani e licenziosi, scatenando vere e proprie proteste popolari a base di birra e taverne prese d'assalto: vero o falso?",
-                explanationText: "È vero: durante il periodo puritano del Seicento le restrizioni sul Natale scatenarono forti malumori, con proteste di piazza e taverne riaperte a forza dove si brindava proprio in segno di sfida.",
+                slug: "lambs-wool",
+                shortName: "Nell'Inghilterra storica si festeggiava il Natale con il Lamb's Wool (\"lana d'agnello\"), una bevanda calda preparata con birra, mele arrostite e spezie: vero o falso?",
+                image: "immagini/birre-di-natale/lambs-wool.webp",
+                audioFile: "audio/birre-di-natale/lambs-wool.mp3",
+                explanationAudioFile: "audio/birre-di-natale/spiegazione-lambs-wool.mp3",
+                questionText: "Nell'Inghilterra storica si festeggiava il Natale con il Lamb's Wool (\"lana d'agnello\"), una bevanda calda preparata con birra, mele arrostite e spezie: vero o falso?",
+                audioExtendedText: "Nell'Inghilterra storica uno dei drink simbolo delle feste invernali e del Natale era il Lamb's Wool, letteralmente \"lana d'agnello\", una bevanda calda a base di birra, mele arrostite e spezie: vero o falso?",
+                explanationText: "È vero! Tra il Cinquecento e l'Ottocento, in Inghilterra uno dei brindisi tradizionali delle feste natalizie e di fine anno era il Lamb's Wool. Si preparava scaldando della ale con zucchero, noce moscata, zenzero e polpa di mele arrostite: salendo in superficie, la polpa delle mele formava una schiuma bianca, densa e soffice che ricordava proprio il vello di un agnello, dando così il nome alla bevanda.",
                 correctAnswer: true
             },
             {
@@ -893,23 +890,23 @@
                 slug: "festival-birre-di-natale",
                 shortName: "Esiste un festival interamente dedicato alle birre di Natale?",
                 image: "immagini/birre-di-natale/festival-birre-di-natale.webp",
-                audioFile: "festival-birre-di-natale.mp3",
-                videoFile: "spiegazione-festival-birre-di-natale.mp4",
+                audioFile: "audio/birre-di-natale/festival-birre-di-natale.mp3",
+                explanationAudioFile: "audio/birre-di-natale/spiegazione-festival-birre-di-natale.mp3",
                 questionText: "Esiste un festival interamente dedicato alle birre di Natale?",
-                audioExtendedText: "Esiste una manifestazione dedicata a queste birre dove si possono trovare oltre 200 etichette e va prenotata addirittura mesi prima? Vero o falso?",
-                explanationText: "È vero: ci sono manifestazioni dedicate proprio alle birre invernali e natalizie, come il celebre festival di Essen in Belgio, dove si assaggiano centinaia di etichette stagionali e conviene muoversi in anticipo per il posto.",
+                audioExtendedText: "Esiste una manifestazione interamente dedicata alle birre di Natale e invernali, dove si possono assaggiare circa 200 etichette in un solo fine settimana. Vero o falso?",
+                explanationText: "È vero: il Kerstbierfestival di Essen, in Belgio (provincia di Anversa), si tiene dal 1994 a dicembre, in due giorni, e propone circa 200 birre di Natale e invernali, soprattutto belghe. Conviene informarsi per tempo sui biglietti.",
                 correctAnswer: true
             },
             {
                 id: 4,
                 slug: "botte-heidelberg-natale",
-                shortName: "In Germania esiste una botte di birra da 220.000 litri costruita per offrire birra gratis a Natale?",
+                shortName: "Nel castello di Heidelberg si trova una botte gigantesca da circa 220.000 litri usata ogni Natale per distribuire birra gratis in città. Vero o falso?",
                 image: "immagini/birre-di-natale/botte-heidelberg-natale.webp",
-                audioFile: "botte-heidelberg-natale.mp3",
-                videoFile: "spiegazione-botte-heidelberg-natale.mp4",
-                questionText: "In Germania esiste una botte di birra da 220.000 litri costruita per offrire birra gratis a Natale?",
-                audioExtendedText: "Nel castello tedesco di Heidelberg è custodita una botte colossale da oltre 220.000 litri che veniva riempita ogni anno dai birrai della città per offrire birra gratuita ai cittadini la notte di Natale: vero o falso?",
-                explanationText: "È falso: la botte gigante di Heidelberg esiste davvero ed è enorme, ma serviva per il vino raccolto come tributo dai vignaioli del Palatinato, non per distribuire birra gratis a Natale.",
+                audioFile: "audio/birre-di-natale/botte-heidelberg-natale.mp3",
+                explanationAudioFile: "audio/birre-di-natale/spiegazione-botte-heidelberg-natale.mp3",
+                questionText: "Nel castello di Heidelberg si trova una botte gigantesca da circa 220.000 litri usata ogni Natale per distribuire birra gratis in città. Vero o falso?",
+                audioExtendedText: "Nel castello di Heidelberg, in Germania, è custodita una botte colossale da oltre 220.000 litri, riempita ogni anno dai birrai della città per offrire birra gratuita ai cittadini la notte di Natale: vero o falso?",
+                explanationText: "È falso: la grande botte di Heidelberg esiste davvero. Fu costruita nel 1751 per l'elettore Carlo Teodoro e conteneva circa 220.000 litri (oggi circa 219.000), ma serviva per il vino, quello versato come tributo (la decima) dai vignaioli del Palatinato, non per la birra.",
                 correctAnswer: false
             },
             {
@@ -917,8 +914,8 @@
                 slug: "kerstbier-spezie-miele",
                 shortName: "È possibile usare spezie e miele nelle birre di Natale belghe?",
                 image: "immagini/birre-di-natale/kerstbier-spezie-miele.webp",
-                audioFile: "kerstbier-spezie-miele.mp3",
-                videoFile: "spiegazione-kerstbier-spezie-miele.mp4",
+                audioFile: "audio/birre-di-natale/kerstbier-spezie-miele.mp3",
+                explanationAudioFile: "audio/birre-di-natale/spiegazione-kerstbier-spezie-miele.mp3",
                 questionText: "È possibile usare spezie e miele nelle birre di Natale belghe?",
                 audioExtendedText: "Nelle Kerstbier belghe, birre del periodo di Natale, è frequente l'uso di spezie, zucchero candito, miele o caramello per donare aromi ed elevare l'alcol. Vero o falso?",
                 explanationText: "È vero: nella tradizione delle Kerstbier belghe si usano spesso spezie, zuccheri canditi, miele o caramello. Questi ingredienti arricchiscono il profilo aromatico, scaldano il sorso e fanno salire la struttura e la gradazione alcolica.",
@@ -929,8 +926,8 @@
                 slug: "alta-fermentazione-obbligatoria",
                 shortName: "Per produrre birre di Natale è necessario il lievito ad alta fermentazione?",
                 image: "immagini/birre-di-natale/alta-fermentazione-obbligatoria.webp",
-                audioFile: "alta-fermentazione-obbligatoria.mp3",
-                videoFile: "spiegazione-alta-fermentazione-obbligatoria.mp4",
+                audioFile: "audio/birre-di-natale/alta-fermentazione-obbligatoria.mp3",
+                explanationAudioFile: "audio/birre-di-natale/spiegazione-alta-fermentazione-obbligatoria.mp3",
                 questionText: "Per produrre birre di Natale è necessario il lievito ad alta fermentazione?",
                 audioExtendedText: "Le birre di Natale sono caratterizzate da profumi intensi e complessi. Per ottenerli i mastri birrai devono ricorrere necessariamente all'impiego di lieviti ad alta fermentazione che sono responsabili della produzione di esteri fruttati e fenoli speziati. Vero o falso?",
                 explanationText: "È falso: non è una regola obbligatoria. Anche le basse fermentazioni possono dare birre invernali ricche e complesse, giocando su malti speciali, tempi di maturazione e spezie, senza bisogno di affidarsi solo ai lieviti ale.",
@@ -941,23 +938,23 @@
                 slug: "birra-calda-gluhbier",
                 shortName: "Si può bere la birra calda?",
                 image: "immagini/birre-di-natale/birra-calda-gluhbier.webp",
-                audioFile: "birra-calda-gluhbier.mp3",
-                videoFile: "spiegazione-birra-calda-gluhbier.mp4",
+                audioFile: "audio/birre-di-natale/birra-calda-gluhbier.mp3",
+                explanationAudioFile: "audio/birre-di-natale/spiegazione-birra-calda-gluhbier.mp3",
                 questionText: "Si può bere la birra calda?",
-                audioExtendedText: "In diverse tradizioni europee la birra può essere scaldata e bevuta nelle stagioni fredde, prende nomi come Glühbier, Heißbier o Hot Flip: vero o falso?",
-                explanationText: "È vero: scaldare la birra con spezie, miele o agrumi è un'antica usanza invernale. Che si chiami Glühbier, Heißbier o Hot Flip, è pensata proprio per scaldare nelle serate più fredde.",
+                audioExtendedText: "In alcune tradizioni europee la birra viene scaldata e speziata per essere bevuta nelle stagioni fredde, come nel Glühbier. Vero o falso?",
+                explanationText: "È vero: scaldare e speziare la birra è un'abitudine antica, dalle bevande calde a base di ale, come il wassail inglese, fino al Glühbier, la «birra brulé» che oggi si trova in alcuni mercatini di Natale tedeschi, nata più di recente sull'esempio della Glühkriek belga degli anni Novanta.",
                 correctAnswer: true
             },
             {
                 id: 8,
                 slug: "j-dag-danimarca",
-                shortName: "In Danimarca il J-Dag è il giorno in cui si festeggia il lancio ufficiale delle birre di Natale?",
+                shortName: "In Danimarca il J-dag è il giorno in cui esce la birra di Natale Tuborg Julebryg. Vero o falso?",
                 image: "immagini/birre-di-natale/j-dag-danimarca.webp",
-                audioFile: "j-dag-danimarca.mp3",
-                videoFile: "spiegazione-j-dag-danimarca.mp4",
-                questionText: "In Danimarca il J-Dag è il giorno in cui si festeggia il lancio ufficiale delle birre di Natale?",
-                audioExtendedText: "In Danimarca, il primo venerdì di novembre si celebra il J-Dag, una vera e propria festa nazionale in cui allo scoccare dell'ora X vengono stappate e lanciate ufficialmente le birre di Natale della stagione, come la celebre Julebryg: vero o falso?",
-                explanationText: "È vero: il J-Dag in Danimarca è una vera festa collettiva che dà il via ufficiale alla stagione delle birre natalizie, tra pub affollati, brindisi e l'arrivo atteso della Julebryg.",
+                audioFile: "audio/birre-di-natale/j-dag-danimarca.mp3",
+                explanationAudioFile: "audio/birre-di-natale/spiegazione-j-dag-danimarca.mp3",
+                questionText: "In Danimarca il J-dag è il giorno in cui esce la birra di Natale Tuborg Julebryg. Vero o falso?",
+                audioExtendedText: "In Danimarca, il primo venerdì di novembre alle 20:59, esce la Tuborg Julebryg, la birra di Natale di Tuborg: il momento è chiamato J-dag. Vero o falso?",
+                explanationText: "È vero: il J-dag («J-day») è stato ideato da Tuborg nel 1990 per lanciare la sua birra di Natale, la Julebryg. Oggi si celebra il primo venerdì di novembre alle 20:59, con feste in locali e per le strade, ed è diventato un appuntamento molto sentito in Danimarca.",
                 correctAnswer: true
             },
             {
@@ -965,23 +962,23 @@
                 slug: "wassail-vassalli",
                 shortName: "Il Wassail era il brindisi obbligatorio dei vassalli al signore feudale per Natale?",
                 image: "immagini/birre-di-natale/wassail-vassalli.webp",
-                audioFile: "wassail-vassalli.mp3",
-                videoFile: "spiegazione-wassail-vassalli.mp4",
+                audioFile: "audio/birre-di-natale/wassail-vassalli.mp3",
+                explanationAudioFile: "audio/birre-di-natale/spiegazione-wassail-vassalli.mp3",
                 questionText: "Il Wassail era il brindisi obbligatorio dei vassalli al signore feudale per Natale?",
                 audioExtendedText: "Nel Medioevo inglese il Wassail era il brindisi fiscale con cui i vassalli pagavano una tassa in birra al signore del feudo alla vigilia di Natale: vero o falso?",
-                explanationText: "È falso: non c'entra nulla con i vassalli o con una tassa feudale. Il termine deriva dall'antico augurio anglosassone \"waes hael\", cioè \"stai in salute\", legato ai brindisi invernali e ai riti di buon augurio nei frutteti.",
+                explanationText: "È falso: il wassail non c'entra con vassalli o tasse feudali. Il termine viene dall'augurio anglosassone «wæs hæl», «stai in salute», e indica sia il brindisi di buon augurio del periodo di Yule sia la bevanda calda e speziata a base di ale o sidro, condivisa in una grande coppa. Con il wassailing si brindava anche ai frutteti, per augurare un buon raccolto di mele.",
                 correctAnswer: false
             },
             {
                 id: 10,
                 slug: "norvegia-yule-beer",
-                shortName: "Nell'antica Norvegia si  rischiavano multe o l'esilio se non producevano birra per le feste d'inverno?",
+                shortName: "Nella Norvegia medievale chi non produceva birra per Natale rischiava multe e, se ripeteva l'omissione, perfino l'esilio. Vero o falso?",
                 image: "immagini/birre-di-natale/norvegia-yule-beer.webp",
-                audioFile: "norvegia-yule-beer.mp3",
-                videoFile: "spiegazione-norvegia-yule-beer.mp4",
-                questionText: "Nell'antica Norvegia si rischiavano multe o l'esilio se non producevano birra per le feste d'inverno?",
-                audioExtendedText: "Nell'antica Norvegia, durante le feste invernali dello Yule, le leggi vichinghe obbligavano ogni fattoria a produrre birra per celebrare la stagione, prevedendo multe salate e persino la confisca dei beni per chi si rifiutava senza motivo: vero o falso?",
-                explanationText: "È vero: nelle antiche leggi norrene legate allo Yule la birra per le feste invernali non era un dettaglio facoltativo, ma un dovere comunitario regolato da norme severe per chi si sottraeva.",
+                audioFile: "audio/birre-di-natale/norvegia-yule-beer.mp3",
+                explanationAudioFile: "audio/birre-di-natale/spiegazione-norvegia-yule-beer.mp3",
+                questionText: "Nella Norvegia medievale chi non produceva birra per Natale rischiava multe e, se ripeteva l'omissione, perfino l'esilio. Vero o falso?",
+                audioExtendedText: "Nella Norvegia medievale, secondo la legge del Gulating, ogni contadino doveva produrre birra per celebrare il Natale. Chi non lo faceva rischiava una multa e, dopo tre anni di inadempienza, la perdita dei beni e l'esilio: vero o falso?",
+                explanationText: "È vero: la Gulatingslov, la legge medievale della Norvegia occidentale, imponeva ai contadini di produrre birra per le feste di Natale. Chi non lo faceva rischiava una multa di tre marchi d'argento e, dopo tre anni consecutivi di inadempienza, poteva perdere i beni e finire in esilio.",
                 correctAnswer: true
             }
         ];
@@ -1045,10 +1042,13 @@
         const btnAudio = document.getElementById("btnAudio");
         const audioLabel = document.getElementById("audioLabel");
         const audioPlayer = document.getElementById("questionAudio");
+        const explanationAudioEl = document.getElementById("explanationAudio");
 
         function stopAudio() {
             audioPlayer.pause();
             audioPlayer.currentTime = 0;
+            explanationAudioEl.pause();
+            explanationAudioEl.currentTime = 0;
             if ("speechSynthesis" in window) {
                 window.speechSynthesis.cancel();
             }
@@ -1081,14 +1081,11 @@
                 }
             };
 
-            if (q.audioFile) {
-                audioPlayer.src = q.audioFile;
-                audioPlayer.onended = () => { audioLabel.textContent = "Ascolta domanda"; };
-                audioPlayer.onerror = fallbackSpeak;
-                audioPlayer.play().catch(fallbackSpeak);
-            } else {
-                fallbackSpeak();
-            }
+            const qAudioSrc = q.audioFile || `audio/birre-di-natale/${q.slug}.mp3`;
+            audioPlayer.src = qAudioSrc;
+            audioPlayer.onended = () => { audioLabel.textContent = "Ascolta domanda"; };
+            audioPlayer.onerror = fallbackSpeak;
+            audioPlayer.play().catch(fallbackSpeak);
         });
 
         // Banda alta automatica
@@ -1179,7 +1176,6 @@
             const postArea = document.getElementById("postAnswerArea");
             const verdictBadge = document.getElementById("answerVerdictBadge");
             const videoBox = document.getElementById("videoPlayerBox");
-            const videoEl = document.getElementById("explanationVideo");
             const videoNote = document.getElementById("videoFallbackNote");
 
             verdictBadge.classList.remove("verdict-right", "verdict-wrong");
@@ -1193,19 +1189,19 @@
 
                 if (state.videoOpened[q.id]) {
                     videoBox.classList.add("open");
-                    const vSrc = q.videoFile || `spiegazione-${q.slug}.mp4`;
-                    if (videoEl.getAttribute("src") !== vSrc) {
-                        videoEl.src = vSrc;
+                    const expSrc = q.explanationAudioFile || `audio/birre-di-natale/spiegazione-${q.slug}.mp3`;
+                    if (explanationAudioEl.getAttribute("src") !== expSrc) {
+                        explanationAudioEl.src = expSrc;
                     }
-                    videoNote.textContent = q.explanationText || `File video previsto nella radice: ${vSrc}`;
+                    videoNote.textContent = q.explanationText || "";
                 } else {
                     videoBox.classList.remove("open");
-                    videoEl.pause();
+                    explanationAudioEl.pause();
                 }
             } else {
                 postArea.classList.remove("visible");
                 videoBox.classList.remove("open");
-                videoEl.pause();
+                explanationAudioEl.pause();
             }
 
             // Pulsante "Scopri il tuo risultato" all'ultima domanda una volta risposta
@@ -1245,18 +1241,18 @@
         document.getElementById("btnUnlockVideo").addEventListener("click", () => {
             const q = BIRRE_DI_NATALE_QUESTIONS[state.currentIndex];
             if (!q || state.answers[q.id] === undefined) return;
+            stopAudio();
             state.videoOpened[q.id] = true;
             saveState();
 
             const videoBox = document.getElementById("videoPlayerBox");
-            const videoEl = document.getElementById("explanationVideo");
             const videoNote = document.getElementById("videoFallbackNote");
-            const vSrc = q.videoFile || `spiegazione-${q.slug}.mp4`;
+            const expSrc = q.explanationAudioFile || `audio/birre-di-natale/spiegazione-${q.slug}.mp3`;
 
             videoBox.classList.add("open");
-            videoEl.src = vSrc;
-            videoNote.textContent = q.explanationText || `File video previsto nella radice: ${vSrc}`;
-            videoEl.play().catch(() => {});
+            explanationAudioEl.src = expSrc;
+            videoNote.textContent = q.explanationText || "";
+            explanationAudioEl.play().catch(() => {});
         });
 
         document.getElementById("btnPrev").addEventListener("click", () => {
