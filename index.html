@@ -37,15 +37,15 @@
         .topic::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.58), rgba(0,0,0,.78)); z-index: 0; transition: background .25s ease; }
         .topic:hover { border-color: #f7d27c; }
         .topic:hover::before { background: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.7)); }
-        .topic > a { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 68px; padding: 8px 12px; text-align: left; color: #fff; text-decoration: none; font-weight: 700; font-size: .92rem; text-shadow: 0 2px 6px rgba(0,0,0,.9); }
+        .topic > a { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 82px; padding: 8px 12px; text-align: left; color: #fff; text-decoration: none; font-weight: 700; font-size: .92rem; text-shadow: 0 2px 6px rgba(0,0,0,.9); }
         .topic > a span:first-child { color: #f7d27c; }
         .status { font-size: .78rem; font-weight: 600; color: #f3ece0; }
         .topic button { position: relative; z-index: 1; border: 0; border-left: 1px solid rgba(224,172,76,.35); border-radius: 0; background: rgba(0,0,0,.55); color: #f7d27c; font-size: .75rem; padding: 0 12px; }
         .topic button:hover { background: rgba(224,172,76,.22); }
 
         .topic[data-topic="curiosita"] { background-image: url('birre-fondale-marino.webp'); }
-        .topic[data-topic="birre_di_natale"] { background-image: url('colore-birre-natale.webp'); }
-        .topic[data-topic="birre_dal_mondo"] { background-image: url('oktoberfest-ottobre-inverno.webp'); }
+        .topic[data-topic="birre_di_natale"] { background-image: url('colore-birra-natale.webp'); }
+        .topic[data-topic="birre_dal_mondo"] { background-image: url('oktoberfest-ottobre-inverno.webp'); background-position: center 20%; }
         .topic[data-topic="calici_boccali_falsi_miti"] { background-image: url('tulipano-vs-diritto.webp'); }
         .topic[data-topic="livello_conoscitore"] { background-image: url('ipa-americane-vs-inglesi.webp'); }
 
@@ -81,6 +81,7 @@
             .topic { flex-direction: column; min-height: 135px; }
             .topic > a { align-items: center; text-align: center; font-size: 1rem; }
             .topic button { min-height: 36px; border-left: 0; border-top: 1px solid rgba(224,172,76,.35); }
+            .topic[data-topic="birre_dal_mondo"] { background-position: center; }
         }
     </style>
 </head>
