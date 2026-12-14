@@ -33,11 +33,21 @@
         h2 { margin: 0 0 8px; font-size: 1rem; color: #e0ac4c; text-transform: uppercase; letter-spacing: .8px; }
 
         .grid { display: grid; gap: 7px; }
-        .topic { display: flex; align-items: stretch; background: #e0ac4c; color: #111; border-radius: 10px; overflow: hidden; }
-        .topic > a { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 56px; padding: 7px 12px; text-align: left; color: #111; text-decoration: none; font-weight: 700; font-size: .92rem; }
-        .topic > a:hover { background: #f0be5e; }
-        .status { font-size: .78rem; font-weight: 600; }
-        .topic button { border: 0; border-left: 1px solid rgba(0,0,0,.25); border-radius: 0; color: #111; font-size: .75rem; padding: 0 12px; }
+        .topic { position: relative; display: flex; align-items: stretch; border: 1px solid rgba(224,172,76,.65); color: #fff; border-radius: 10px; overflow: hidden; background-color: #1c1712; background-size: cover; background-position: center; }
+        .topic::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.58), rgba(0,0,0,.78)); z-index: 0; transition: background .25s ease; }
+        .topic:hover { border-color: #f7d27c; }
+        .topic:hover::before { background: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.7)); }
+        .topic > a { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 68px; padding: 8px 12px; text-align: left; color: #fff; text-decoration: none; font-weight: 700; font-size: .92rem; text-shadow: 0 2px 6px rgba(0,0,0,.9); }
+        .topic > a span:first-child { color: #f7d27c; }
+        .status { font-size: .78rem; font-weight: 600; color: #f3ece0; }
+        .topic button { position: relative; z-index: 1; border: 0; border-left: 1px solid rgba(224,172,76,.35); border-radius: 0; background: rgba(0,0,0,.55); color: #f7d27c; font-size: .75rem; padding: 0 12px; }
+        .topic button:hover { background: rgba(224,172,76,.22); }
+
+        .topic[data-topic="curiosita"] { background-image: url('birre-fondale-marino.webp'); }
+        .topic[data-topic="birre_di_natale"] { background-image: url('colore-birra-natale.webp'); }
+        .topic[data-topic="birre_dal_mondo"] { background-image: url('oktoberfest-ottobre-inverno.webp'); }
+        .topic[data-topic="calici_boccali_falsi_miti"] { background-image: url('tulipano-vs-diritto.webp'); }
+        .topic[data-topic="livello_conoscitore"] { background-image: url('ipa-americane-vs-inglesi.webp'); }
 
         .total { border: 1px solid #e0ac4c; border-radius: 10px; padding: 10px; background: rgba(224,172,76,.14); display: flex; flex-direction: column; justify-content: center; }
         .total strong { font-size: 1.35rem; }
@@ -68,9 +78,9 @@
             h1 { font-size: 2.1rem; }
             .tagline { font-size: 1rem; margin-bottom: 18px; }
             .grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
-            .topic { flex-direction: column; min-height: 130px; }
+            .topic { flex-direction: column; min-height: 135px; }
             .topic > a { align-items: center; text-align: center; font-size: 1rem; }
-            .topic button { min-height: 36px; border-left: 0; border-top: 1px solid rgba(0,0,0,.25); }
+            .topic button { min-height: 36px; border-left: 0; border-top: 1px solid rgba(224,172,76,.35); }
         }
     </style>
 </head>
