@@ -9,863 +9,164 @@
       gtag('js', new Date());
       gtag('config', 'G-1Z1LYHFBGN');
     </script>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Livello conoscitore — Chi la sa la beve! | Italian Beer School</title>
     <link rel="icon" type="image/png" href="favicon.png">
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        /* --- STILE BASE --- */
-        html, body {
-            margin: 0;
-            padding: 0;
-            min-height: 100%;
-            font-family: 'Quicksand', sans-serif;
-            background: url('sfondo-birra-scuola.webp') no-repeat center center fixed;
-            background-size: cover;
-            color: #fff;
-            overflow-x: hidden;
-        }
-        .overlay {
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-            background-color: rgba(0, 0, 0, 0.65);
-            position: relative;
-            z-index: 1;
+        *, *::before, *::after { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        html, body { margin: 0; padding: 0; font-family: 'Quicksand', sans-serif; color: #fff; }
+        body { min-height: 100vh; background: linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.65)), url('sfondo-birra-scuola.webp') center / cover fixed, #15110d; display: flex; flex-direction: column; }
+        button, .btn { font-family: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; border-radius: 10px; min-height: 44px; padding: 10px 16px; border: 1px solid rgba(224,172,76,.7); background: transparent; color: #f7d27c; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+        button:disabled { opacity: .35; cursor: default; }
+        .primary { background: #e0ac4c; border-color: #e0ac4c; color: #111; }
+
+        header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 5px 10px; background: rgba(0,0,0,.88); }
+        header .btn { grid-column: 2; white-space: nowrap; font-size: .95rem; padding: 8px 18px; min-height: 42px; }
+        header img { grid-column: 3; justify-self: end; height: 32px; display: block; cursor: pointer; }
+
+        main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 12px; }
+        .card { background: rgba(15,15,15,.92); border: 1px solid rgba(224,172,76,.45); border-radius: 16px; padding: 14px; }
+        .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; color: #e0ac4c; }
+        h1 { margin: 0; font-size: 1.15rem; text-transform: uppercase; letter-spacing: 1px; }
+        .pills { display: flex; gap: 4px; margin-bottom: 12px; }
+        .pill { flex: 1; min-width: 0; min-height: 34px; padding: 0; border-radius: 7px; font-size: .85rem; color: #fff; border-color: rgba(255,255,255,.28); }
+        .pill.answered { background: rgba(224,172,76,.3); border-color: #e0ac4c; }
+        .pill.right { background: rgba(46,125,50,.55); border-color: #66bb6a; }
+        .pill.wrong { background: rgba(198,40,40,.55); border-color: #ef5350; }
+        .pill.current { outline: 2px solid #fff; outline-offset: 1px; }
+
+        .photo { width: 100%; height: clamp(120px, 22vh, 240px); object-fit: cover; border-radius: 12px; display: block; }
+        .question { font-size: 1.12rem; line-height: 1.45; text-align: center; margin: 10px 0; font-weight: 700; scroll-margin-top: 10px; }
+        .listen { display: flex; margin: 0 auto 12px; border-radius: 999px; }
+        .verdict { border-radius: 10px; padding: 12px; text-align: center; font-weight: 700; margin-bottom: 12px; }
+        .verdict.right { background: #2e7d32; }
+        .verdict.wrong, .verdict.none { background: #a52a2a; }
+        .explain { margin: 0 0 4px; line-height: 1.55; background: rgba(255,255,255,.07); border-left: 4px solid #e0ac4c; border-radius: 6px; padding: 12px 14px; }
+
+        .actions { position: sticky; bottom: 0; background: #0f0f0f; margin: 12px -14px -14px; padding: 10px 14px 14px; border-top: 1px solid rgba(255,255,255,.14); border-radius: 0 0 16px 16px; }
+        .vf { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+        .vf button { min-height: 56px; font-size: 1.15rem; color: #fff; border-width: 2px; }
+        .nav { display: flex; justify-content: space-between; gap: 10px; }
+        .nav button { flex: 1; }
+        #btnResult { width: 100%; margin-bottom: 10px; }
+
+        .row { width: 100%; display: grid; grid-template-columns: 64px 1fr; gap: 10px; text-align: left; margin-bottom: 8px; padding: 10px; color: #fff; border-color: rgba(255,255,255,.18); font-weight: 600; font-size: .92rem; }
+        .row img { width: 64px; height: 48px; object-fit: cover; border-radius: 6px; }
+        .row small { display: block; margin-top: 4px; font-weight: 700; }
+        .ok { color: #7fd483; } .ko { color: #ff8080; }
+        .score { text-align: center; font-size: 2rem; font-weight: 700; margin: 6px 0 14px; }
+        .end { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+
+        .modal { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.8); display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .modal > div { background: #181818; border: 1px solid #e0ac4c; border-radius: 14px; padding: 22px; max-width: 400px; width: 100%; text-align: center; }
+        .modal p { line-height: 1.5; margin-top: 0; }
+        .modal .end { margin-top: 0; }
+        #cookieBanner { background: #000; padding: 6px 12px; display: flex; justify-content: center; align-items: center; gap: 12px; font-size: .85rem; }
+        #cookieBanner a, footer a { color: #e0ac4c; }
+        footer { background: rgba(0,0,0,.88); text-align: center; padding: 14px; font-size: .8rem; }
+
+        /* Telefono, domanda senza risposta: tutto in una schermata, la foto si adatta */
+        @media (max-width: 899px) {
+            body.playing { height: 100vh; height: 100dvh; min-height: 0; }
+            body.playing footer { display: none; }
+            body.playing main { display: flex; padding: 8px; }
+            body.playing .card { flex: 1; display: flex; flex-direction: column; padding: 10px; }
+            body.playing .head { margin-bottom: 6px; }
+            body.playing .pills { margin-bottom: 8px; }
+            body.playing #stage { flex: 1; display: flex; flex-direction: column; }
+            body.playing .photo { flex: 1 1 0; height: 0; min-height: 80px; object-fit: contain; }
+            body.playing .question { margin: 8px 0; line-height: 1.35; }
+            body.playing .listen { margin-bottom: 0; }
+            body.playing .actions { position: static; margin: 8px -10px -10px; padding: 8px 10px 10px; }
         }
 
-        /* --- HEADER (SENZA MENU LATERALE E SENZA SOCIAL) --- */
-        header {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background-color: rgba(0, 0, 0, 0.85);
-            padding: 25px 20px;
-            position: relative;
-            z-index: 10;
-            min-height: 80px;
-        }
-        .logo-container {
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-        }
-        .logo-container img {
-            height: 90px;
-            display: block;
-            cursor: pointer;
-        }
-
-        /* --- BANDA ALTA AUTOMATICA --- */
-        .unanswered-banner {
-            background: rgba(18, 18, 18, 0.92);
-            border-bottom: 1px solid rgba(224, 172, 76, 0.35);
-            padding: 14px 18px;
-            box-sizing: border-box;
-        }
-        .unanswered-inner {
-            max-width: 820px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            text-align: center;
-        }
-        .banner-quiz-title {
-            margin: 0;
-            font-size: 1.55em;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1.4px;
-            color: #e0ac4c;
-        }
-        .unanswered-status-row {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 0.95em;
-        }
-        .unanswered-alert {
-            color: #ff6b6b;
-            font-weight: 700;
-        }
-        .unanswered-complete {
-            color: #f0be5e;
-            font-weight: 700;
-        }
-        .banner-controls-row {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-        }
-        .q-pills {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 6px;
-        }
-        .q-pill {
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            background: rgba(255, 255, 255, 0.06);
-            color: #fff;
-            font-family: 'Quicksand', sans-serif;
-            font-size: 0.85em;
-            font-weight: 700;
-            cursor: pointer;
-            user-select: none;
-            -webkit-user-select: none;
-            -webkit-touch-callout: none;
-            transition: all 0.15s ease;
-        }
-        .q-pill.answered {
-            background: rgba(224, 172, 76, 0.28);
-            border-color: #e0ac4c;
-            color: #f7d27c;
-        }
-        .q-pill.pill-right {
-            background: rgba(46, 125, 50, 0.36);
-            border-color: #66bb6a;
-            color: #e8f5e9;
-        }
-        .q-pill.pill-wrong {
-            background: rgba(198, 40, 40, 0.36);
-            border-color: #ef5350;
-            color: #ffebee;
-        }
-        .q-pill.unanswered {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(255, 255, 255, 0.28);
-            color: rgba(255, 255, 255, 0.82);
-        }
-        .q-pill.current {
-            outline: 2px solid #fff;
-            transform: scale(1.06);
-        }
-        .banner-index-btn {
-            padding: 6px 12px;
-            border-radius: 8px;
-            border: 1px solid rgba(224, 172, 76, 0.65);
-            background: rgba(224, 172, 76, 0.14);
-            color: #f7d27c;
-            font-family: 'Quicksand', sans-serif;
-            font-size: 0.82em;
-            font-weight: 700;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.15s ease;
-        }
-        .banner-index-btn:hover {
-            background: #e0ac4c;
-            color: #111;
-        }
-
-        /* --- CONTENUTO PRINCIPALE --- */
-        .content {
-            flex: 1;
-            display: flex;
-            align-items: flex-start;
-            justify-content: center;
-            padding: 28px 20px 40px;
-        }
-        .quiz-card {
-            width: 100%;
-            max-width: 820px;
-            background: rgba(15, 15, 15, 0.86);
-            border: 1px solid rgba(224, 172, 76, 0.45);
-            border-radius: 18px;
-            padding: 28px 24px;
-            box-sizing: border-box;
-            text-align: center;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-        }
-        .top-bar-q {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 18px;
-        }
-        .topic-label {
-            font-size: 0.92em;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: #e0ac4c;
-        }
-        .audio-btn {
-            background: #e0ac4c;
-            color: #111;
-            border: none;
-            border-radius: 999px;
-            padding: 9px 16px;
-            font-family: 'Quicksand', sans-serif;
-            font-size: 0.92em;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: transform 0.15s ease, background-color 0.2s ease;
-        }
-        .audio-btn:hover {
-            background: #f0be5e;
-            transform: translateY(-1px);
-        }
-        .question-image-box {
-            margin: 0 auto 22px;
-            max-width: 520px;
-            border-radius: 14px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            background: rgba(0, 0, 0, 0.4);
-        }
-        .question-image-box img {
-            width: 100%;
-            max-height: 340px;
-            object-fit: cover;
-            display: block;
-        }
-        .question-text {
-            margin: 0 auto 24px;
-            max-width: 680px;
-            font-size: 1.22em;
-            line-height: 1.5;
-            font-weight: 700;
-            color: #fff;
-        }
-
-        /* --- RISPOSTA VERO / FALSO --- */
-        .vf-buttons {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-            max-width: 460px;
-            margin: 0 auto 16px;
-        }
-        .vf-btn {
-            padding: 14px 18px;
-            border-radius: 10px;
-            border: 2px solid rgba(224, 172, 76, 0.6);
-            background: rgba(255, 255, 255, 0.06);
-            color: #fff;
-            font-family: 'Quicksand', sans-serif;
-            font-size: 1.05em;
-            font-weight: 700;
-            cursor: pointer;
-            user-select: none;
-            -webkit-user-select: none;
-            -webkit-touch-callout: none;
-            transition: all 0.15s ease;
-        }
-        .vf-btn:hover:not(:disabled) {
-            background: rgba(224, 172, 76, 0.25);
-        }
-        .vf-btn.selected {
-            background: #e0ac4c;
-            color: #111;
-            border-color: #e0ac4c;
-        }
-        .vf-btn:disabled {
-            cursor: default;
-            opacity: 0.95;
-        }
-        .vf-btn.locked-other {
-            opacity: 0.4;
-        }
-
-        /* --- ESITO IMMEDIATO (RISPOSTA VERDE/ROSSO VELATO + SCOPRI LA STORIA) --- */
-        .post-answer-area {
-            max-width: 600px;
-            margin: 0 auto 24px;
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            gap: 14px;
-        }
-        .post-answer-area.visible {
-            display: flex;
-        }
-        .answer-verdict-badge {
-            padding: 10px 20px;
-            border-radius: 999px;
-            font-weight: 700;
-            font-size: 1em;
-            background: rgba(224, 172, 76, 0.18);
-            border: 1px solid #e0ac4c;
-            color: #f0be5e;
-            user-select: none;
-            -webkit-user-select: none;
-            -webkit-touch-callout: none;
-        }
-        .answer-verdict-badge.verdict-right {
-            background: rgba(46, 125, 50, 0.42);
-            border: 1px solid #66bb6a;
-            color: #e8f5e9;
-        }
-        .answer-verdict-badge.verdict-wrong {
-            background: rgba(198, 40, 40, 0.42);
-            border: 1px solid #ef5350;
-            color: #ffebee;
-        }
-        .story-unlock-btn {
-            background: #e0ac4c;
-            color: #111;
-            border: none;
-            border-radius: 10px;
-            padding: 12px 20px;
-            font-family: 'Quicksand', sans-serif;
-            font-size: 0.98em;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.15s ease;
-        }
-        .story-unlock-btn:hover {
-            background: #f0be5e;
-            transform: translateY(-1px);
-        }
-        .story-box {
-            width: 100%;
-            display: none;
-            background: rgba(0, 0, 0, 0.55);
-            border: 1px solid rgba(224, 172, 76, 0.35);
-            border-radius: 12px;
-            padding: 16px 18px;
-            box-sizing: border-box;
-            text-align: left;
-        }
-        .story-box.open {
-            display: block;
-        }
-        .story-text {
-            margin: 0;
-            font-size: 0.98em;
-            line-height: 1.55;
-            color: rgba(255, 255, 255, 0.92);
-        }
-
-        /* --- PULSANTE FINALE ALL'ULTIMA RISPOSTA --- */
-        .result-cta-wrap {
-            display: none;
-            margin: 0 auto 22px;
-        }
-        .result-cta-wrap.visible {
-            display: block;
-        }
-        .btn-result-cta {
-            background: #e0ac4c;
-            color: #111;
-            border: none;
-            border-radius: 12px;
-            padding: 15px 26px;
-            font-family: 'Quicksand', sans-serif;
-            font-size: 1.08em;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 6px 20px rgba(224, 172, 76, 0.35);
-            transition: transform 0.15s ease, background-color 0.2s ease;
-        }
-        .btn-result-cta:hover {
-            background: #f0be5e;
-            transform: translateY(-2px);
-        }
-
-        /* --- NAVIGAZIONE --- */
-        .nav-controls {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            padding-top: 18px;
-            border-top: 1px solid rgba(255, 255, 255, 0.14);
-        }
-        .nav-btn {
-            padding: 11px 18px;
-            border-radius: 9px;
-            font-family: 'Quicksand', sans-serif;
-            font-size: 0.98em;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-        .nav-btn-secondary {
-            background: transparent;
-            color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.35);
-        }
-        .nav-btn-secondary:hover:not(:disabled) {
-            border-color: #e0ac4c;
-            color: #e0ac4c;
-        }
-        .nav-btn-primary {
-            background: #e0ac4c;
-            color: #111;
-            border: none;
-        }
-        .nav-btn-primary:hover:not(:disabled) {
-            background: #f0be5e;
-            transform: translateY(-1px);
-        }
-        .nav-btn:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-
-        /* --- SCHERMATA RIEPILOGO FINALE --- */
-        .summary-section {
-            display: none;
-            text-align: left;
-        }
-        .summary-section.active {
-            display: block;
-        }
-        .summary-header {
-            text-align: center;
-            margin-bottom: 24px;
-        }
-        .summary-header h1 {
-            margin: 0;
-            color: #e0ac4c;
-            font-size: 1.9em;
-        }
-        .summary-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-bottom: 26px;
-        }
-        .summary-row {
-            display: grid;
-            grid-template-columns: 44px 76px 1fr auto;
-            gap: 14px;
-            align-items: center;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 12px;
-            padding: 10px 14px;
-        }
-        .summary-num {
-            font-weight: 700;
-            color: #e0ac4c;
-            font-size: 1.05em;
-            text-align: center;
-        }
-        .summary-thumb {
-            width: 76px;
-            height: 54px;
-            object-fit: cover;
-            border-radius: 8px;
-            display: block;
-            background: rgba(0, 0, 0, 0.4);
-        }
-        .summary-info-title {
-            margin: 0 0 4px;
-            font-weight: 700;
-            font-size: 1em;
-        }
-        .summary-info-sub {
-            margin: 0;
-            font-size: 0.86em;
-            color: rgba(255, 255, 255, 0.75);
-        }
-        .summary-answers {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            text-align: right;
-            font-size: 0.9em;
-            font-weight: 700;
-        }
-        .tag-player-right {
-            color: #66bb6a;
-        }
-        .tag-player-wrong {
-            color: #ff6b6b;
-        }
-        .tag-correct {
-            color: #f0be5e;
-            font-weight: 700;
-        }
-        .tag-missing {
-            color: #ff6b6b;
-        }
-        .total-score-box {
-            background: rgba(224, 172, 76, 0.14);
-            border: 1px solid rgba(224, 172, 76, 0.55);
-            border-radius: 14px;
-            padding: 20px;
-            text-align: center;
-            margin-bottom: 22px;
-        }
-        .total-score-label {
-            font-size: 0.95em;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: #e0ac4c;
-            margin-bottom: 6px;
-        }
-        .total-score-value {
-            font-size: 2em;
-            font-weight: 700;
-            color: #fff;
-        }
-        .summary-actions {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        /* --- MODALE CONFERMA USCITA LOGO --- */
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.78);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            z-index: 2000;
-        }
-        .modal-backdrop.active {
-            display: flex;
-        }
-        .modal-card {
-            background: #181818;
-            border: 1px solid rgba(224, 172, 76, 0.5);
-            border-radius: 14px;
-            padding: 24px;
-            max-width: 400px;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
-        }
-        .modal-card p {
-            margin: 0 0 20px;
-            font-size: 1.1em;
-            line-height: 1.45;
-        }
-        .modal-actions {
-            display: flex;
-            gap: 12px;
-            justify-content: center;
-        }
-        .btn-confirm {
-            background: #e0ac4c;
-            color: #111;
-            border: none;
-            border-radius: 8px;
-            padding: 10px 18px;
-            font-family: 'Quicksand', sans-serif;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .btn-cancel {
-            background: transparent;
-            color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            border-radius: 8px;
-            padding: 10px 18px;
-            font-family: 'Quicksand', sans-serif;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        /* --- FOOTER --- */
-        .footer {
-            background-color: rgba(0, 0, 0, 0.85);
-            text-align: center;
-            padding: 25px;
-            font-size: 0.9em;
-            margin-top: auto;
-        }
-
-        /* --- COOKIE BANNER --- */
-        #cookieBanner {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background: rgba(0, 0, 0, 0.95);
-            color: #fff;
-            padding: 15px;
-            display: none;
-            justify-content: center;
-            align-items: center;
-            gap: 20px;
-            z-index: 1000;
-            box-sizing: border-box;
-        }
-        #cookieBanner button {
-            background: #e0ac4c;
-            color: #111;
-            border: none;
-            padding: 8px 20px;
-            font-weight: bold;
-            cursor: pointer;
-            border-radius: 5px;
-        }
-
-        @media screen and (max-width: 800px) {
-            header {
-                padding: 10px 14px;
-                min-height: 54px;
-            }
-            .logo-container img {
-                height: 46px;
-            }
-            .unanswered-banner {
-                padding: 9px 12px;
-            }
-            .unanswered-inner {
-                gap: 6px;
-            }
-            .banner-quiz-title {
-                font-size: 1.18em;
-                letter-spacing: 1px;
-            }
-            .unanswered-status-row {
-                font-size: 0.84em;
-            }
-            .banner-controls-row {
-                gap: 6px;
-            }
-            .q-pills {
-                gap: 4px;
-            }
-            .q-pill {
-                width: 26px;
-                height: 26px;
-                border-radius: 6px;
-                font-size: 0.78em;
-            }
-            .banner-index-btn {
-                padding: 5px 10px;
-                font-size: 0.76em;
-            }
-            .content {
-                padding: 14px 12px 24px;
-            }
-            .quiz-card {
-                padding: 16px 14px;
-                border-radius: 14px;
-            }
-            .top-bar-q {
-                margin-bottom: 10px;
-            }
-            .audio-btn {
-                padding: 6px 12px;
-                font-size: 0.84em;
-            }
-            .question-image-box {
-                margin: 0 auto 12px;
-                max-height: 170px;
-            }
-            .question-image-box img {
-                max-height: 170px;
-            }
-            .question-text {
-                margin: 0 auto 14px;
-                font-size: 1.04em;
-                line-height: 1.4;
-            }
-            .vf-buttons {
-                gap: 10px;
-                margin: 0 auto 12px;
-            }
-            .vf-btn {
-                padding: 11px 12px;
-                font-size: 0.98em;
-            }
-            .post-answer-area {
-                margin: 0 auto 14px;
-                gap: 10px;
-            }
-            .answer-verdict-badge {
-                padding: 7px 14px;
-                font-size: 0.9em;
-            }
-            .story-unlock-btn {
-                padding: 9px 15px;
-                font-size: 0.9em;
-            }
-            .story-box {
-                padding: 12px 14px;
-            }
-            .story-text {
-                font-size: 0.92em;
-            }
-            .result-cta-wrap {
-                margin: 0 auto 14px;
-            }
-            .btn-result-cta {
-                padding: 11px 18px;
-                font-size: 0.98em;
-            }
-            .nav-controls {
-                padding-top: 12px;
-            }
-            .nav-btn {
-                padding: 8px 14px;
-                font-size: 0.9em;
-            }
-            .footer {
-                padding: 14px 12px;
-                font-size: 0.8em;
-            }
-        }
-
-        @media screen and (max-width: 600px) {
-            .summary-row {
-                grid-template-columns: 34px 64px 1fr;
-            }
-            .summary-answers {
-                grid-column: 1 / -1;
-                flex-direction: row;
-                justify-content: space-between;
-                text-align: left;
-                padding-top: 6px;
-                border-top: 1px solid rgba(255, 255, 255, 0.1);
-            }
+        @media (min-width: 900px) {
+            header { padding: 8px 12px; }
+            header .btn { font-size: 1.05rem; padding: 10px 26px; }
+            header img { height: 42px; }
+            .card { padding: 20px; }
+            #stage { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; align-items: start; }
+            .photo { height: auto; aspect-ratio: 4 / 3; max-height: max(260px, calc(100vh - 250px)); }
+            .question { font-size: 1.3rem; margin-top: 0; }
+            .actions { position: static; margin: 14px 0 0; padding: 14px 0 0; background: none; border-radius: 0; }
+            #summary { max-width: 760px; margin: 0 auto; }
         }
     </style>
 </head>
 <body>
-    <div class="overlay">
-        <header>
-            <div class="logo-container">
-                <a href="https://italianbeerschool.it" id="logo-leave-link" data-url="https://italianbeerschool.it" title="Torna a Italian Beer School">
-                    <img src="Logo-IBS-italian-beer-school-firenze.png" alt="Logo IBS" />
-                </a>
-            </div>
-        </header>
+    <div id="cookieBanner" hidden>
+        <span>Utilizziamo i cookie per migliorare la tua esperienza. <a href="privacy.html">Privacy Policy</a></span>
+        <button type="button" id="acceptBtn" class="primary">Accetta</button>
+    </div>
+    <header>
+        <span></span>
+        <a href="index.html" class="btn primary">Indice delle sfide</a>
+        <img id="logo" src="Logo-IBS-italian-beer-school-firenze.png" alt="Italian Beer School">
+    </header>
 
-        <!-- BANDA ALTA AUTOMATICA -->
-        <div class="unanswered-banner" aria-live="polite">
-            <div class="unanswered-inner">
-                <h2 class="banner-quiz-title">LIVELLO CONOSCITORE</h2>
-                <div class="unanswered-status-row">
-                    <span id="unansweredSummaryText" class="unanswered-complete"></span>
-                </div>
-                <div class="banner-controls-row">
-                    <div id="questionPills" class="q-pills" role="navigation" aria-label="Stato delle 10 domande"></div>
-                    <a href="index.html" class="banner-index-btn" title="Torna all'indice delle sfide">Torna all'indice delle sfide</a>
-                </div>
-            </div>
-        </div>
+    <main>
+        <section class="card">
+            <div class="head"><h1>Livello conoscitore</h1><strong id="counter"></strong></div>
+            <nav id="pills" class="pills" aria-label="Domande"></nav>
 
-        <main class="content">
-            <section class="quiz-card">
-                <!-- SCHERMATA DI GIOCO -->
-                <div id="questionStage">
-                    <div class="top-bar-q">
-                        <span id="qCounterLabel" class="topic-label">Domanda 1 di 10</span>
-                        <button type="button" id="btnAudio" class="audio-btn">
-                            <i class="fas fa-volume-up"></i>
-                            <span id="audioLabel">Ascolta domanda</span>
-                        </button>
+            <div id="stage">
+                <img id="photo" class="photo" src="" alt="">
+                <div>
+                    <p id="question" class="question"></p>
+                    <button type="button" id="btnQuestionAudio" class="listen"></button>
+                    <div id="answerArea" aria-live="polite">
+                        <div id="verdict" class="verdict"></div>
+                        <button type="button" id="btnExplainAudio" class="listen"></button>
+                        <p id="explain" class="explain"></p>
                     </div>
-
-                    <div class="question-image-box">
-                        <img id="qImage" src="immagini/livello-conoscitore/ipa-americane-vs-inglesi.webp" alt="" />
-                    </div>
-
-                    <p id="qText" class="question-text"></p>
-
-                    <div class="vf-buttons">
-                        <button type="button" id="btnTrue" class="vf-btn" data-answer="true">VERO</button>
-                        <button type="button" id="btnFalse" class="vf-btn" data-answer="false">FALSO</button>
-                    </div>
-
-                    <!-- APPARE SOLO DOPO AVER RISPOSTO (VERDE/ROSSO VELATO SULLA RISPOSTA + SCOPRI LA STORIA) -->
-                    <div id="postAnswerArea" class="post-answer-area">
-                        <div id="answerVerdictBadge" class="answer-verdict-badge"></div>
-                        <button type="button" id="btnUnlockStory" class="story-unlock-btn">
-                            <i class="fas fa-book-open"></i>
-                            <span>Scopri la storia</span>
-                        </button>
-                        <div id="storyBox" class="story-box">
-                            <p id="storyText" class="story-text"></p>
+                    <div class="actions">
+                        <div id="vf" class="vf">
+                            <button type="button" id="btnTrue">VERO</button>
+                            <button type="button" id="btnFalse">FALSO</button>
+                        </div>
+                        <button type="button" id="btnResult" class="primary">Scopri il tuo risultato</button>
+                        <div class="nav">
+                            <button type="button" id="btnPrev">← Indietro</button>
+                            <button type="button" id="btnNext">Avanti →</button>
                         </div>
                     </div>
-
-                    <!-- PULSANTE FINALE ALL'ULTIMA RISPOSTA -->
-                    <div id="resultCtaWrap" class="result-cta-wrap">
-                        <button type="button" id="btnShowResult" class="btn-result-cta">Scopri il tuo risultato</button>
-                    </div>
-
-                    <div class="nav-controls">
-                        <button type="button" id="btnPrev" class="nav-btn nav-btn-secondary">← Indietro</button>
-                        <button type="button" id="btnNext" class="nav-btn nav-btn-primary">Avanti →</button>
-                    </div>
                 </div>
+            </div>
 
-                <!-- SCHERMATA RIEPILOGO FINALE -->
-                <div id="summarySection" class="summary-section">
-                    <div class="summary-header">
-                        <h1>Il tuo risultato — Livello conoscitore</h1>
-                    </div>
-
-                    <div id="summaryList" class="summary-list"></div>
-
-                    <div class="total-score-box">
-                        <div class="total-score-label">Punteggio totale</div>
-                        <div id="totalScoreValue" class="total-score-value">0 / 10</div>
-                    </div>
-
-                    <div class="summary-actions">
-                        <button type="button" id="btnBackToQuestions" class="nav-btn nav-btn-secondary">← Torna alle domande</button>
-                        <a href="index.html" class="nav-btn nav-btn-primary" style="text-decoration: none; display: inline-block;">Torna all'indice delle sfide</a>
-                    </div>
+            <div id="summary">
+                <div class="score" id="score"></div>
+                <div id="list"></div>
+                <div class="end">
+                    <button type="button" id="btnReview">Rivedi le domande</button>
+                    <a href="index.html" class="btn primary">Indice delle sfide</a>
                 </div>
-            </section>
-        </main>
+            </div>
+        </section>
+    </main>
 
-        <footer class="footer">
-            2026 IBS ITALIAN BEER SCHOOL – P.IVA: IT07436420488 | <a href="privacy.html" style="color:#e0ac4c">Privacy</a>
-        </footer>
-    </div>
+    <footer>2026 IBS ITALIAN BEER SCHOOL – P.IVA: IT07436420488 | <a href="privacy.html">Privacy</a></footer>
 
-    <!-- MODALE CONFERMA USCITA LOGO -->
-    <div id="leaveModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="leaveModalText">
-        <div class="modal-card">
-            <p id="leaveModalText">Vuoi davvero abbandonare il gioco?</p>
-            <div class="modal-actions">
-                <button type="button" id="btnCancelLeave" class="btn-cancel">Resta nel gioco</button>
-                <button type="button" id="btnConfirmLeave" class="btn-confirm">Esci al sito</button>
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalText" hidden>
+        <div>
+            <p id="modalText"></p>
+            <div class="end">
+                <button type="button" id="modalNo"></button>
+                <button type="button" id="modalYes" class="primary"></button>
             </div>
         </div>
     </div>
-
-    <div id="cookieBanner">
-        <p>Utilizziamo i cookie per migliorare la tua esperienza. <a href="privacy.html" style="color:#e0ac4c">Privacy Policy</a></p>
-        <button id="acceptBtn">Accetta</button>
-    </div>
-
-    <audio id="questionAudio"></audio>
 
     <script>
         const LIVELLO_CONOSCITORE_QUESTIONS = [
             {
                 id: 1,
                 slug: "ipa-americane-vs-inglesi",
-                shortName: "Le IPA americane sono come quelle inglesi ma più alcoliche?",
                 image: "immagini/livello-conoscitore/ipa-americane-vs-inglesi.webp",
                 audioFile: "audio/livello-conoscitore/ipa-americane-vs-inglesi.mp3",
+                explanationAudioFile: "audio/livello-conoscitore/spiegazione-ipa-americane-vs-inglesi.mp3",
                 questionText: "Le IPA americane sono come quelle inglesi ma più alcoliche?",
                 audioExtendedText: "Le IPA americane sono realizzate come le tradizionali IPA inglesi ma con un grado alcolico decisamente più alto: vero o falso?",
                 explanationText: "È falso: oltre ad avere spesso una gradazione alcolica maggiore, le IPA americane cambiano carattere grazie ai luppoli statunitensi, che offrono più amaro e sprigionano intense note agrumate, resinose e di frutta tropicale al posto dei toni erbacei, terrosi e floreali tipici delle IPA inglesi.",
@@ -874,9 +175,9 @@
             {
                 id: 2,
                 slug: "belgian-witbier-spezie-agrumi",
-                shortName: "Nelle Belgian Witbier, la nota speziata e agrumata nasce solo dall'aggiunta di scorze d'arancia amara e coriandolo: vero o falso?",
                 image: "immagini/livello-conoscitore/belgian-witbier-spezie-agrumi.webp",
                 audioFile: "audio/livello-conoscitore/belgian-witbier-spezie-agrumi.mp3",
+                explanationAudioFile: "audio/livello-conoscitore/spiegazione-belgian-witbier-spezie-agrumi.mp3",
                 questionText: "Nelle Belgian Witbier, la nota speziata e agrumata nasce solo dall'aggiunta di scorze d'arancia amara e coriandolo: vero o falso?",
                 audioExtendedText: "Nelle birre di frumento in stile Belgian Witbier, i caratteristici profumi speziati e agrumati derivano esclusivamente dall'impiego di scorze d'arancia amara e semi di coriandolo in ricetta: vero o falso?",
                 explanationText: "È falso: scorze d'arancia amara (Curaçao) e coriandolo sono ingredienti tipici dello stile, ma una parte fondamentale del profilo speziato e fruttato nasce proprio dai composti aromatici prodotti dal ceppo di lievito belga durante la fermentazione.",
@@ -885,9 +186,9 @@
             {
                 id: 3,
                 slug: "acqua-solfati-amaro-luppolo",
-                shortName: "Nell'acqua di birrificazione, un maggior tenore di solfati tende ad asciugare il finale e a valorizzare l'amaro del luppolo: vero o falso?",
                 image: "immagini/livello-conoscitore/acqua-solfati-amaro-luppolo.webp",
                 audioFile: "audio/livello-conoscitore/acqua-solfati-amaro-luppolo.mp3",
+                explanationAudioFile: "audio/livello-conoscitore/spiegazione-acqua-solfati-amaro-luppolo.mp3",
                 questionText: "Nell'acqua di birrificazione, un maggior tenore di solfati tende ad asciugare il finale e a valorizzare l'amaro del luppolo: vero o falso?",
                 audioExtendedText: "Nell'acqua usata per fare la birra, una maggiore presenza di solfati tende a rendere il finale più asciutto e a esaltare la percezione dell'amaro del luppolo: vero o falso?",
                 explanationText: "È vero: i solfati accentuano la sensazione di amaro secco e pulito, mentre i cloruri tendono ad arrotondare il sorso e a valorizzare la morbidezza e la pienezza del malto.",
@@ -896,9 +197,9 @@
             {
                 id: 4,
                 slug: "weizen-vs-witbier-frumento",
-                shortName: "Nelle birre di frumento tedesche (Weizen) si usa sempre il frumento non maltato, mentre il malto di frumento è tipico delle birre belghe?",
                 image: "immagini/livello-conoscitore/weizen-vs-witbier-frumento.webp",
                 audioFile: "audio/livello-conoscitore/weizen-vs-witbier-frumento.mp3",
+                explanationAudioFile: "audio/livello-conoscitore/spiegazione-weizen-vs-witbier-frumento.mp3",
                 questionText: "Nelle birre di frumento tedesche (Weizen) si usa sempre il frumento non maltato, mentre il malto di frumento è tipico delle birre belghe?",
                 audioExtendedText: "Nelle birre di frumento tedesche, le Weizen, viene impiegato esclusivamente frumento non maltato, mentre il malto di frumento è caratteristico delle birre belghe: vero o falso?",
                 explanationText: "È falso: avviene esattamente il contrario! Nelle Weizen tedesche la base è fatta con un'alta percentuale di frumento maltato (spesso intorno al 50% o più), mentre in Belgio, nelle Witbier, si usa tipicamente frumento crudo non maltato.",
@@ -907,9 +208,9 @@
             {
                 id: 5,
                 slug: "stout-porter-vs-tripel-bock",
-                shortName: "Stout e Porter sono più alcoliche e strutturate di birre chiare come Belgian Tripel o Helles Bock: vero o falso?",
                 image: "immagini/livello-conoscitore/stout-porter-vs-tripel-bock.webp",
                 audioFile: "audio/livello-conoscitore/stout-porter-vs-tripel-bock.mp3",
+                explanationAudioFile: "audio/livello-conoscitore/spiegazione-stout-porter-vs-tripel-bock.mp3",
                 questionText: "Stout e Porter sono più alcoliche e strutturate di birre chiare come Belgian Tripel o Helles Bock: vero o falso?",
                 audioExtendedText: "Stili scuri come una Stout o una Porter sono necessariamente più alcolici e corposi rispetto a birre dal colore chiaro o dorato come una Belgian Tripel o una Helles Bock: vero o falso?",
                 explanationText: "È falso: il colore scuro dipende da piccole percentuali di malti tostati o torrefatti, non dalla quantità di zuccheri fermentabili. Una Dry Stout può fermarsi intorno al 4,2% di alcol con corpo snello, mentre una Belgian Tripel o una Helles Bock viaggiano facilmente tra il 6,5% e il 9,5% con grande struttura.",
@@ -918,9 +219,9 @@
             {
                 id: 6,
                 slug: "ammostamento-decozione-step",
-                shortName: "Nella decozione si bolle a parte una porzione di mosto denso per alzare la temperatura a step e arricchire le note maltate: vero o falso?",
                 image: "immagini/livello-conoscitore/ammostamento-decozione-step.webp",
                 audioFile: "audio/livello-conoscitore/ammostamento-decozione-step.mp3",
+                explanationAudioFile: "audio/livello-conoscitore/spiegazione-ammostamento-decozione-step.mp3",
                 questionText: "Nella decozione si bolle a parte una porzione di mosto denso per alzare la temperatura a step e arricchire le note maltate: vero o falso?",
                 audioExtendedText: "Nell'ammostamento a decozione si preleva una parte densa dell'impasto di malto e acqua, la si porta a bollitura a parte e la si reimmette nel tino per innalzare la temperatura a gradini, sviluppando anche note maltate più intense: vero o falso?",
                 explanationText: "È vero: nata storicamente prima dell'invenzione dei termometri affidabili per controllare con precisione le soste enzimatiche, la decozione favorisce anche reazioni di Maillard che donano al mosto sfumature ricche di crosta di pane e malto.",
@@ -929,9 +230,9 @@
             {
                 id: 7,
                 slug: "diacetile-pilsner-vs-bitter",
-                shortName: "Il diacetile (sentore di burro fuso) è un difetto in una Pilsner tedesca, ma una leggera traccia è tollerata in Bitter o Scottish Ale: vero o falso?",
                 image: "immagini/livello-conoscitore/diacetile-pilsner-vs-bitter.webp",
                 audioFile: "audio/livello-conoscitore/diacetile-pilsner-vs-bitter.mp3",
+                explanationAudioFile: "audio/livello-conoscitore/spiegazione-diacetile-pilsner-vs-bitter.mp3",
                 questionText: "Il diacetile (sentore di burro fuso) è un difetto in una Pilsner tedesca, ma una leggera traccia è tollerata in Bitter o Scottish Ale: vero o falso?",
                 audioExtendedText: "Il diacetile, responsabile di un aroma che ricorda il burro fuso o le caramelle mou, è considerato un difetto netto in una Pilsner tedesca, mentre una sua leggera sfumatura può essere ammessa in stili tradizionali britannici come Bitter o Scottish Ale: vero o falso?",
                 explanationText: "È vero: il diacetile è un sottoprodotto della fermentazione che il lievito riassorbe durante la maturazione. In una Lager pulita come la German Pils è un difetto evidente, mentre in alcune Ale britanniche una traccia molto lieve rientra nel carattere tradizionale dello stile.",
@@ -940,9 +241,9 @@
             {
                 id: 8,
                 slug: "eisbock-crioconcentrazione",
-                shortName: "Nelle Eisbock tradizionali l'alto grado alcolico si ottiene raffreddando la birra sotto zero e rimuovendo parte del ghiaccio d'acqua: vero o falso?",
                 image: "immagini/livello-conoscitore/eisbock-crioconcentrazione.webp",
                 audioFile: "audio/livello-conoscitore/eisbock-crioconcentrazione.mp3",
+                explanationAudioFile: "audio/livello-conoscitore/spiegazione-eisbock-crioconcentrazione.mp3",
                 questionText: "Nelle Eisbock tradizionali l'alto grado alcolico si ottiene raffreddando la birra sotto zero e rimuovendo parte del ghiaccio d'acqua: vero o falso?",
                 audioExtendedText: "Nelle Eisbock tradizionali, l'elevata gradazione alcolica si ottiene portando la birra sotto lo zero e rimuovendo una parte del ghiaccio d'acqua che si forma, concentrando così alcol, struttura e profumi: vero o falso?",
                 explanationText: "È vero: questo processo si chiama crioconcentrazione. Poiché l'acqua congela a una temperatura più alta rispetto all'etanolo, rimuovendo i cristalli di ghiaccio si riduce il volume d'acqua e si ottiene una birra più intensa, corposa e alcolica senza aggiungere zuccheri.",
@@ -951,9 +252,9 @@
             {
                 id: 9,
                 slug: "astringenza-ph-sparging",
-                shortName: "L'astringenza nella birra è causata da uno sparging condotto con un pH troppo basso, sotto il 5,5: vero o falso?",
                 image: "immagini/livello-conoscitore/astringenza-ph-sparging.webp",
                 audioFile: "audio/livello-conoscitore/astringenza-ph-sparging.mp3",
+                explanationAudioFile: "audio/livello-conoscitore/spiegazione-astringenza-ph-sparging.mp3",
                 questionText: "L'astringenza nella birra è causata da uno sparging condotto con un pH troppo basso, sotto il 5,5: vero o falso?",
                 audioExtendedText: "Quella sensazione ruvida e allappante sulle gengive chiamata astringenza è provocata da una fase di lavaggio delle trebbie, lo sparging, condotta con un pH troppo basso, inferiore a 5,5: vero o falso?",
                 explanationText: "È falso: l'estrazione dei tannini dalle glumelle dell'orzo, responsabile dell'astringenza, avviene al contrario quando il pH sale troppo (in genere sopra 5,8–6,0) durante lo sparging, soprattutto se abbinato a temperature dell'acqua eccessive.",
@@ -962,9 +263,9 @@
             {
                 id: 10,
                 slug: "fermentazioni-miste-botte-microrganismi",
-                shortName: "Nelle fermentazioni miste o spontanea, l'acidità lattica e acetica può crescere in botte grazie a Lactobacillus, Pediococcus o Acetobacter: vero o falso?",
                 image: "immagini/livello-conoscitore/fermentazioni-miste-botte-microrganismi.webp",
                 audioFile: "audio/livello-conoscitore/fermentazioni-miste-botte-microrganismi.mp3",
+                explanationAudioFile: "audio/livello-conoscitore/spiegazione-fermentazioni-miste-botte-microrganismi.mp3",
                 questionText: "Nelle fermentazioni miste o spontanea, l'acidità lattica e acetica può crescere in botte grazie a Lactobacillus, Pediococcus o Acetobacter: vero o falso?",
                 audioExtendedText: "Nelle birre a fermentazione mista o spontanea, l'acidità lattica e acetica può svilupparsi e crescere anche durante il lungo affinamento in botte grazie all'azione di microrganismi come Lactobacillus, Pediococcus o Acetobacter: vero o falso?",
                 explanationText: "È vero: il legno poroso delle botti permette una micro-ossigenazione lenta e ospita una microflora complessa. Mentre Lactobacillus e Pediococcus producono acido lattico, piccole quantità di ossigeno consentono ad Acetobacter di trasformare parte dell'etanolo in acido acetico, aggiungendo profondità all'acidità.",
@@ -972,381 +273,229 @@
             }
         ];
 
-        const STORAGE_KEY = "clsb_livello_conoscitore_state_v1";
+        const QUESTIONS = LIVELLO_CONOSCITORE_QUESTIONS;
+        const STATE_KEY = "clsb_livello_conoscitore_state_v2";
+        const SCORES_KEY = "clsb_topic_scores_v1";   // la stessa chiave letta da index.html
+        const TOPIC_KEY = "livello_conoscitore";
+        const TOTAL = QUESTIONS.length;
+        const $ = (id) => document.getElementById(id);
+        let state, showSummary;
 
-        let state = {
-            currentIndex: 0,
-            answers: {}, // { [id]: true | false }
-            storyOpened: {}, // { [id]: true }
-            completed: false
-        };
-
+        // ---------- SALVATAGGIO ----------
+        // Le risposte restano anche chiudendo il browser, finché in index.html non si preme "Azzera".
         function loadState() {
+            state = { currentIndex: 0, answers: {}, completed: false };
             try {
-                const raw = sessionStorage.getItem(STORAGE_KEY);
-                if (!raw) return;
-                const parsed = JSON.parse(raw);
-                if (typeof parsed.currentIndex === "number") {
-                    state.currentIndex = Math.max(0, Math.min(LIVELLO_CONOSCITORE_QUESTIONS.length - 1, parsed.currentIndex));
-                }
-                if (parsed.answers && typeof parsed.answers === "object") {
-                    state.answers = parsed.answers;
-                }
-                if (parsed.storyOpened && typeof parsed.storyOpened === "object") {
-                    state.storyOpened = parsed.storyOpened;
-                }
-                if (typeof parsed.completed === "boolean") {
-                    state.completed = parsed.completed;
-                }
+                const scores = JSON.parse(localStorage.getItem(SCORES_KEY)) || {};
+                // Se "Azzera" ha cancellato il punteggio, si ricomincia da zero
+                if (!scores[TOPIC_KEY]) localStorage.removeItem(STATE_KEY);
+                Object.assign(state, JSON.parse(localStorage.getItem(STATE_KEY)) || {});
             } catch (e) {}
+            showSummary = state.completed;
+        }
+
+        function score() {
+            return QUESTIONS.filter((q) => state.answers[q.id] === q.correctAnswer).length;
         }
 
         function saveState() {
             try {
-                sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            } catch (e) {}
-            saveTopicScoreForHome();
-        }
-
-        function saveTopicScoreForHome() {
-            try {
-                const raw = localStorage.getItem("clsb_topic_scores_v1");
-                const allScores = raw ? JSON.parse(raw) : {};
-                let score = 0;
-                LIVELLO_CONOSCITORE_QUESTIONS.forEach((q) => {
-                    if (state.answers[q.id] === q.correctAnswer) {
-                        score += 1;
-                    }
-                });
-                allScores.livello_conoscitore = {
-                    score: score,
-                    total: LIVELLO_CONOSCITORE_QUESTIONS.length,
-                    completed: state.completed
-                };
-                localStorage.setItem("clsb_topic_scores_v1", JSON.stringify(allScores));
+                localStorage.setItem(STATE_KEY, JSON.stringify(state));
+                const scores = JSON.parse(localStorage.getItem(SCORES_KEY)) || {};
+                scores[TOPIC_KEY] = { score: score(), total: TOTAL, completed: state.completed };
+                localStorage.setItem(SCORES_KEY, JSON.stringify(scores));
             } catch (e) {}
         }
 
-        // Audio
-        const btnAudio = document.getElementById("btnAudio");
-        const audioLabel = document.getElementById("audioLabel");
-        const audioPlayer = document.getElementById("questionAudio");
+        // ---------- AUDIO ----------
+        const player = new Audio();
+        let playing = null;
 
         function stopAudio() {
-            audioPlayer.pause();
-            audioPlayer.currentTime = 0;
-            if ("speechSynthesis" in window) {
-                window.speechSynthesis.cancel();
-            }
-            audioLabel.textContent = "Ascolta domanda";
+            playing = null;
+            player.pause();
+            if ("speechSynthesis" in window) speechSynthesis.cancel();
+            $("btnQuestionAudio").textContent = "▶ Ascolta la domanda";
+            $("btnExplainAudio").textContent = "▶ Ascolta la spiegazione";
         }
 
-        btnAudio.addEventListener("click", () => {
-            const q = LIVELLO_CONOSCITORE_QUESTIONS[state.currentIndex];
-            if (!q) return;
-
-            if (!audioPlayer.paused) {
-                stopAudio();
-                return;
-            }
-
+        function toggleAudio(button, file, text) {
+            const wasPlaying = playing && playing.button === button;
             stopAudio();
-            audioLabel.textContent = "In riproduzione...";
-
-            const fallbackSpeak = () => {
-                if ("speechSynthesis" in window) {
-                    window.speechSynthesis.cancel();
-                    const utter = new SpeechSynthesisUtterance(q.audioExtendedText || q.questionText);
-                    utter.lang = "it-IT";
-                    utter.rate = 0.98;
-                    utter.onend = () => { audioLabel.textContent = "Ascolta domanda"; };
-                    utter.onerror = () => { audioLabel.textContent = "Ascolta domanda"; };
-                    window.speechSynthesis.speak(utter);
-                } else {
-                    audioLabel.textContent = "Ascolta domanda";
-                }
+            if (wasPlaying) return;
+            const current = playing = { button };
+            button.textContent = "■ Ferma l'audio";
+            const done = () => { if (playing === current) stopAudio(); };
+            let fallbackStarted = false;
+            // Se il file MP3 non si trova, legge il testo con la voce del browser
+            const speak = () => {
+                if (playing !== current || fallbackStarted) return;
+                fallbackStarted = true;
+                if (!("speechSynthesis" in window)) return done();
+                const voice = new SpeechSynthesisUtterance(text);
+                voice.lang = "it-IT";
+                voice.onend = voice.onerror = done;
+                speechSynthesis.speak(voice);
             };
-
-            if (q.audioFile) {
-                audioPlayer.src = q.audioFile;
-                audioPlayer.onended = () => { audioLabel.textContent = "Ascolta domanda"; };
-                audioPlayer.onerror = fallbackSpeak;
-                audioPlayer.play().catch(fallbackSpeak);
-            } else {
-                fallbackSpeak();
-            }
-        });
-
-        // Banda alta automatica
-        function renderUnansweredBanner() {
-            const pillsWrap = document.getElementById("questionPills");
-            const summaryEl = document.getElementById("unansweredSummaryText");
-            const summaryActive = document.getElementById("summarySection").classList.contains("active");
-
-            const hasUnanswered = LIVELLO_CONOSCITORE_QUESTIONS.some((q) => state.answers[q.id] === undefined);
-            const isAtLastQuestion = state.currentIndex === LIVELLO_CONOSCITORE_QUESTIONS.length - 1;
-
-            if (!hasUnanswered) {
-                summaryEl.className = "unanswered-complete";
-                summaryEl.textContent = "";
-            } else if (isAtLastQuestion || summaryActive) {
-                summaryEl.className = "unanswered-alert";
-                summaryEl.textContent = "Attenzione alcune domande non hanno risposta";
-            } else {
-                summaryEl.className = "unanswered-complete";
-                summaryEl.textContent = "Rispondere alle domande";
-            }
-
-            pillsWrap.innerHTML = LIVELLO_CONOSCITORE_QUESTIONS.map((q) => {
-                const chosen = state.answers[q.id];
-                const isAnswered = chosen !== undefined;
-                const isRight = isAnswered && chosen === q.correctAnswer;
-                const isCurrent = !summaryActive && state.currentIndex === (q.id - 1);
-                let stateCls = "unanswered";
-                if (isAnswered) {
-                    stateCls = isRight ? "pill-right" : "pill-wrong";
-                }
-                const cls = [
-                    "q-pill",
-                    stateCls,
-                    isCurrent ? "current" : ""
-                ].filter(Boolean).join(" ");
-                return `<button type="button" class="${cls}" data-goto="${q.id - 1}" title="Vai alla domanda ${q.id}">${q.id}</button>`;
-            }).join("");
-
-            pillsWrap.querySelectorAll(".q-pill").forEach((pill) => {
-                pill.addEventListener("click", () => {
-                    const targetIdx = Number(pill.dataset.goto);
-                    closeSummaryToQuestion(targetIdx);
-                });
-            });
+            player.onended = done;
+            player.onerror = speak;
+            player.src = file;
+            player.play().catch(speak);
         }
 
-        // Render domanda corrente
-        function renderQuestion() {
+        // ---------- SCHERMATE ----------
+        const word = (value) => value ? "VERO" : "FALSO";
+
+        function goTo(index) {
+            state.currentIndex = Math.max(0, Math.min(TOTAL - 1, index));
+            showSummary = false;
+            saveState();
+            render();
+            window.scrollTo(0, 0);
+        }
+
+        function render() {
             stopAudio();
-            document.getElementById("summarySection").classList.remove("active");
-            document.getElementById("questionStage").style.display = "block";
-
-            const q = LIVELLO_CONOSCITORE_QUESTIONS[state.currentIndex];
-            const total = LIVELLO_CONOSCITORE_QUESTIONS.length;
+            const q = QUESTIONS[state.currentIndex];
             const chosen = state.answers[q.id];
-            const hasAnswered = chosen !== undefined;
+            const answered = chosen !== undefined;
+            const revealed = answered || state.completed;
+            const allAnswered = QUESTIONS.every((x) => state.answers[x.id] !== undefined);
 
-            document.getElementById("qCounterLabel").textContent = `Domanda ${q.id} di ${total}`;
-            document.getElementById("qText").textContent = q.questionText;
+            document.body.classList.toggle("playing", !showSummary && !state.completed && state.answers[q.id] === undefined);
+            $("stage").hidden = showSummary;
+            $("summary").hidden = !showSummary;
+            $("counter").textContent = showSummary ? "Risultato" : `Domanda ${state.currentIndex + 1} di ${TOTAL}`;
 
-            const qImg = document.getElementById("qImage");
-            qImg.src = q.image || `immagini/livello-conoscitore/${q.slug}.webp`;
-            qImg.alt = q.shortName;
+            $("pills").replaceChildren(...QUESTIONS.map((x, i) => {
+                const b = document.createElement("button");
+                const a = state.answers[x.id];
+                b.type = "button";
+                b.textContent = i + 1;
+                b.className = "pill";
+                if (a !== undefined) b.classList.add(a === x.correctAnswer ? "right" : "wrong");
+                if (!showSummary && i === state.currentIndex) b.classList.add("current");
+                b.onclick = () => goTo(i);
+                return b;
+            }));
 
-            const btnTrue = document.getElementById("btnTrue");
-            const btnFalse = document.getElementById("btnFalse");
+            if (showSummary) return renderSummary();
 
-            btnTrue.classList.remove("selected", "locked-other");
-            btnFalse.classList.remove("selected", "locked-other");
-
-            if (hasAnswered) {
-                btnTrue.disabled = true;
-                btnFalse.disabled = true;
-                if (chosen === true) {
-                    btnTrue.classList.add("selected");
-                    btnFalse.classList.add("locked-other");
+            $("photo").src = q.image;
+            $("photo").alt = "";
+            $("question").textContent = q.questionText;
+            $("vf").hidden = revealed;
+            $("btnQuestionAudio").hidden = revealed;
+            $("answerArea").hidden = !revealed;
+            if (revealed) {
+                const v = $("verdict");
+                if (!answered) {
+                    v.className = "verdict none";
+                    v.textContent = `Non hai risposto. La risposta è ${word(q.correctAnswer)}`;
+                } else if (chosen === q.correctAnswer) {
+                    v.className = "verdict right";
+                    v.textContent = `✓ Esatto: è ${word(q.correctAnswer)}`;
                 } else {
-                    btnFalse.classList.add("selected");
-                    btnTrue.classList.add("locked-other");
+                    v.className = "verdict wrong";
+                    v.textContent = `✗ Hai risposto ${word(chosen)}: la risposta è ${word(q.correctAnswer)}`;
                 }
-            } else {
-                btnTrue.disabled = false;
-                btnFalse.disabled = false;
+                $("explain").textContent = q.explanationText;
             }
 
-            // Area post-risposta: verde velato se corretta, rosso velato se errata + Scopri la storia
-            const postArea = document.getElementById("postAnswerArea");
-            const verdictBadge = document.getElementById("answerVerdictBadge");
-            const storyBox = document.getElementById("storyBox");
-            const storyText = document.getElementById("storyText");
-
-            verdictBadge.classList.remove("verdict-right", "verdict-wrong");
-
-            if (hasAnswered) {
-                postArea.classList.add("visible");
-                const isRight = chosen === q.correctAnswer;
-                const answerWord = q.correctAnswer ? "VERO" : "FALSO";
-                verdictBadge.textContent = `Risposta: ${answerWord}`;
-                verdictBadge.classList.add(isRight ? "verdict-right" : "verdict-wrong");
-
-                if (state.storyOpened[q.id]) {
-                    storyBox.classList.add("open");
-                    storyText.textContent = q.explanationText || "";
-                } else {
-                    storyBox.classList.remove("open");
-                }
-            } else {
-                postArea.classList.remove("visible");
-                storyBox.classList.remove("open");
-            }
-
-            // Pulsante "Scopri il tuo risultato" all'ultima domanda una volta risposta
-            const resultCtaWrap = document.getElementById("resultCtaWrap");
-            const isLastQuestion = state.currentIndex === total - 1;
-            if (isLastQuestion && hasAnswered) {
-                resultCtaWrap.classList.add("visible");
-            } else {
-                resultCtaWrap.classList.remove("visible");
-            }
-
-            // Navigazione libera Indietro / Avanti anche senza aver risposto
-            document.getElementById("btnPrev").disabled = state.currentIndex === 0;
-            const btnNext = document.getElementById("btnNext");
-            if (isLastQuestion) {
-                btnNext.disabled = true;
-                btnNext.textContent = "Fine argomento";
-            } else {
-                btnNext.disabled = false;
-                btnNext.textContent = "Avanti →";
-            }
-
-            renderUnansweredBanner();
-        }
-
-        function handleAnswer(selectedBool) {
-            const q = LIVELLO_CONOSCITORE_QUESTIONS[state.currentIndex];
-            if (!q || state.answers[q.id] !== undefined) return;
-            state.answers[q.id] = selectedBool;
-            saveState();
-            renderQuestion();
-        }
-
-        document.getElementById("btnTrue").addEventListener("click", () => handleAnswer(true));
-        document.getElementById("btnFalse").addEventListener("click", () => handleAnswer(false));
-
-        document.getElementById("btnUnlockStory").addEventListener("click", () => {
-            const q = LIVELLO_CONOSCITORE_QUESTIONS[state.currentIndex];
-            if (!q || state.answers[q.id] === undefined) return;
-            state.storyOpened[q.id] = true;
-            saveState();
-
-            const storyBox = document.getElementById("storyBox");
-            const storyText = document.getElementById("storyText");
-            storyBox.classList.add("open");
-            storyText.textContent = q.explanationText || "";
-        });
-
-        document.getElementById("btnPrev").addEventListener("click", () => {
-            if (state.currentIndex > 0) {
-                state.currentIndex -= 1;
-                saveState();
-                renderQuestion();
-            }
-        });
-
-        document.getElementById("btnNext").addEventListener("click", () => {
-            if (state.currentIndex < LIVELLO_CONOSCITORE_QUESTIONS.length - 1) {
-                state.currentIndex += 1;
-                saveState();
-                renderQuestion();
-            }
-        });
-
-        // Riepilogo finale
-        function formatBoolAnswer(val) {
-            if (val === true) return "VERO";
-            if (val === false) return "FALSO";
-            return "Non data";
+            const last = state.currentIndex === TOTAL - 1;
+            $("btnPrev").disabled = state.currentIndex === 0;
+            $("btnNext").disabled = last;
+            $("btnNext").className = revealed && !last ? "primary" : "";
+            $("btnResult").hidden = !(state.completed || allAnswered || last);
         }
 
         function renderSummary() {
-            stopAudio();
+            $("score").textContent = `${score()} / ${TOTAL}`;
+            $("list").replaceChildren(...QUESTIONS.map((q, i) => {
+                const a = state.answers[q.id];
+                const row = document.createElement("button");
+                row.type = "button";
+                row.className = "row";
+                row.innerHTML = `<img src="${q.image}" alt=""><span></span>`;
+                const info = row.querySelector("span");
+                info.textContent = `${i + 1}. ${q.questionText}`;
+                const result = document.createElement("small");
+                result.className = a === q.correctAnswer ? "ok" : "ko";
+                result.textContent = `Tua risposta: ${a === undefined ? "non data" : word(a)} · Corretta: ${word(q.correctAnswer)}`;
+                info.appendChild(result);
+                row.onclick = () => goTo(i);
+                return row;
+            }));
+        }
+
+        function answer(value) {
+            const q = QUESTIONS[state.currentIndex];
+            if (state.completed || state.answers[q.id] !== undefined) return;
+            state.answers[q.id] = value;
+            saveState();
+            render();
+            // Sul telefono porta in vista domanda, esito e spiegazione
+            if (window.innerWidth < 900) $("question").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function openSummary() {
             state.completed = true;
+            showSummary = true;
             saveState();
-            document.getElementById("questionStage").style.display = "none";
-            const summarySection = document.getElementById("summarySection");
-            summarySection.classList.add("active");
-
-            const listEl = document.getElementById("summaryList");
-            let score = 0;
-
-            listEl.innerHTML = LIVELLO_CONOSCITORE_QUESTIONS.map((q) => {
-                const playerAns = state.answers[q.id];
-                const isRight = playerAns === q.correctAnswer;
-                if (isRight) {
-                    score += 1;
-                }
-                const playerText = formatBoolAnswer(playerAns);
-                const correctText = formatBoolAnswer(q.correctAnswer);
-                let playerCls = "tag-missing";
-                if (playerAns !== undefined) {
-                    playerCls = isRight ? "tag-player-right" : "tag-player-wrong";
-                }
-
-                return `
-                    <div class="summary-row">
-                        <div class="summary-num">#${q.id}</div>
-                        <img src="${q.image || 'immagini/livello-conoscitore/' + q.slug + '.webp'}" alt="${q.shortName}" class="summary-thumb" />
-                        <div>
-                            <p class="summary-info-title">${q.shortName}</p>
-                            <p class="summary-info-sub">${q.questionText}</p>
-                        </div>
-                        <div class="summary-answers">
-                            <span class="${playerCls}">Tua risposta: ${playerText}</span>
-                            <span class="tag-correct">Corretta: ${correctText}</span>
-                        </div>
-                    </div>
-                `;
-            }).join("");
-
-            document.getElementById("totalScoreValue").textContent = `${score} / ${LIVELLO_CONOSCITORE_QUESTIONS.length}`;
-            renderUnansweredBanner();
+            render();
+            window.scrollTo(0, 0);
         }
 
-        function closeSummaryToQuestion(index) {
-            state.currentIndex = Math.max(0, Math.min(LIVELLO_CONOSCITORE_QUESTIONS.length - 1, index));
-            saveState();
-            renderQuestion();
+        function ask(text, noLabel, yesLabel, onNo, onYes) {
+            stopAudio();
+            $("modalText").textContent = text;
+            $("modalNo").textContent = noLabel;
+            $("modalYes").textContent = yesLabel;
+            $("modalNo").onclick = () => { $("modal").hidden = true; onNo(); };
+            $("modalYes").onclick = () => { $("modal").hidden = true; onYes(); };
+            $("modal").hidden = false;
         }
 
-        document.getElementById("btnShowResult").addEventListener("click", renderSummary);
+        $("btnTrue").onclick = () => answer(true);
+        $("btnFalse").onclick = () => answer(false);
+        $("btnPrev").onclick = () => goTo(state.currentIndex - 1);
+        $("btnNext").onclick = () => goTo(state.currentIndex + 1);
+        $("btnReview").onclick = () => goTo(0);
 
-        document.getElementById("btnBackToQuestions").addEventListener("click", () => {
-            closeSummaryToQuestion(state.currentIndex);
-        });
-
-        // Modale conferma uscita dal logo centrale
-        const logoLink = document.getElementById("logo-leave-link");
-        const leaveModal = document.getElementById("leaveModal");
-        const btnCancelLeave = document.getElementById("btnCancelLeave");
-        const btnConfirmLeave = document.getElementById("btnConfirmLeave");
-        let targetSiteUrl = logoLink ? (logoLink.dataset.url || logoLink.href) : "https://italianbeerschool.it";
-
-        if (logoLink && leaveModal) {
-            logoLink.addEventListener("click", (e) => {
-                e.preventDefault();
-                stopAudio();
-                targetSiteUrl = logoLink.dataset.url || logoLink.href;
-                leaveModal.classList.add("active");
-            });
-            btnCancelLeave.addEventListener("click", () => leaveModal.classList.remove("active"));
-            btnConfirmLeave.addEventListener("click", () => { window.location.href = targetSiteUrl; });
-            leaveModal.addEventListener("click", (e) => {
-                if (e.target === leaveModal) leaveModal.classList.remove("active");
-            });
-        }
-
-        // Cookie banner
-        const banner = document.getElementById("cookieBanner");
-        const btnCookie = document.getElementById("acceptBtn");
-        if (!localStorage.getItem("cookiesAccepted")) {
-            banner.style.display = "flex";
-        }
-        btnCookie.onclick = () => {
-            localStorage.setItem("cookiesAccepted", "true");
-            banner.style.display = "none";
+        $("btnResult").onclick = () => {
+            const missing = QUESTIONS.filter((q) => state.answers[q.id] === undefined);
+            if (state.completed || missing.length === 0) return openSummary();
+            const text = (missing.length === 1 ? "Ti manca 1 domanda." : `Ti mancano ${missing.length} domande.`)
+                + " Se vedi il risultato ora, non potrai più rispondere.";
+            ask(text, "Vedi il risultato", "Completa le domande",
+                openSummary, () => goTo(QUESTIONS.indexOf(missing[0])));
         };
 
-        // Avvio
+        $("btnQuestionAudio").onclick = () => {
+            const q = QUESTIONS[state.currentIndex];
+            toggleAudio($("btnQuestionAudio"), q.audioFile, q.audioExtendedText || q.questionText);
+        };
+        $("btnExplainAudio").onclick = () => {
+            const q = QUESTIONS[state.currentIndex];
+            toggleAudio($("btnExplainAudio"), q.explanationAudioFile, q.explanationText);
+        };
+
+        $("logo").onclick = () => ask("Vuoi davvero abbandonare il gioco?", "Resta nel gioco", "Esci al sito",
+            () => {}, () => { location.href = "https://italianbeerschool.it"; });
+
+        try {
+            if (!localStorage.getItem("cookiesAccepted")) $("cookieBanner").hidden = false;
+        } catch (e) {}
+        $("acceptBtn").onclick = () => {
+            try { localStorage.setItem("cookiesAccepted", "true"); } catch (e) {}
+            $("cookieBanner").hidden = true;
+        };
+
+        // Rilegge i dati anche tornando con il tasto "indietro" del browser
+        window.addEventListener("pageshow", (e) => { if (e.persisted) { loadState(); render(); } });
+
         loadState();
-        renderQuestion();
+        render();
     </script>
 </body>
 </html>
