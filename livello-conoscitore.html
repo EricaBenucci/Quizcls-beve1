@@ -287,7 +287,7 @@
 
         /* --- ESITO IMMEDIATO (RISPOSTA VERDE/ROSSO VELATO + SCOPRI LA STORIA) --- */
         .post-answer-area {
-            max-width: 560px;
+            max-width: 600px;
             margin: 0 auto 24px;
             display: none;
             flex-direction: column;
@@ -319,7 +319,7 @@
             border: 1px solid #ef5350;
             color: #ffebee;
         }
-        .video-unlock-btn {
+        .story-unlock-btn {
             background: #e0ac4c;
             color: #111;
             border: none;
@@ -334,34 +334,28 @@
             gap: 8px;
             transition: all 0.15s ease;
         }
-        .video-unlock-btn:hover {
+        .story-unlock-btn:hover {
             background: #f0be5e;
             transform: translateY(-1px);
         }
-        .video-player-box {
+        .story-box {
             width: 100%;
             display: none;
-            flex-direction: column;
-            gap: 8px;
             background: rgba(0, 0, 0, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(224, 172, 76, 0.35);
             border-radius: 12px;
-            padding: 12px;
+            padding: 16px 18px;
             box-sizing: border-box;
+            text-align: left;
         }
-        .video-player-box.open {
-            display: flex;
+        .story-box.open {
+            display: block;
         }
-        .video-player-box video {
-            width: 100%;
-            max-height: 340px;
-            border-radius: 8px;
-            background: #000;
-        }
-        .video-note {
+        .story-text {
             margin: 0;
-            font-size: 0.85em;
-            color: rgba(255, 255, 255, 0.72);
+            font-size: 0.98em;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.92);
         }
 
         /* --- PULSANTE FINALE ALL'ULTIMA RISPOSTA --- */
@@ -705,12 +699,15 @@
                 padding: 7px 14px;
                 font-size: 0.9em;
             }
-            .video-unlock-btn {
+            .story-unlock-btn {
                 padding: 9px 15px;
                 font-size: 0.9em;
             }
-            .video-player-box video {
-                max-height: 200px;
+            .story-box {
+                padding: 12px 14px;
+            }
+            .story-text {
+                font-size: 0.92em;
             }
             .result-cta-wrap {
                 margin: 0 auto 14px;
@@ -797,13 +794,12 @@
                     <!-- APPARE SOLO DOPO AVER RISPOSTO (VERDE/ROSSO VELATO SULLA RISPOSTA + SCOPRI LA STORIA) -->
                     <div id="postAnswerArea" class="post-answer-area">
                         <div id="answerVerdictBadge" class="answer-verdict-badge"></div>
-                        <button type="button" id="btnUnlockVideo" class="video-unlock-btn">
-                            <i class="fas fa-play-circle"></i>
+                        <button type="button" id="btnUnlockStory" class="story-unlock-btn">
+                            <i class="fas fa-book-open"></i>
                             <span>Scopri la storia</span>
                         </button>
-                        <div id="videoPlayerBox" class="video-player-box">
-                            <video id="explanationVideo" controls playsinline preload="metadata"></video>
-                            <p id="videoFallbackNote" class="video-note"></p>
+                        <div id="storyBox" class="story-box">
+                            <p id="storyText" class="story-text"></p>
                         </div>
                     </div>
 
@@ -869,8 +865,7 @@
                 slug: "ipa-americane-vs-inglesi",
                 shortName: "Le IPA americane sono come quelle inglesi ma più alcoliche?",
                 image: "immagini/livello-conoscitore/ipa-americane-vs-inglesi.webp",
-                audioFile: "ipa-americane-vs-inglesi.mp3",
-                videoFile: "spiegazione-ipa-americane-vs-inglesi.mp4",
+                audioFile: "audio/livello-conoscitore/ipa-americane-vs-inglesi.mp3",
                 questionText: "Le IPA americane sono come quelle inglesi ma più alcoliche?",
                 audioExtendedText: "Le IPA americane sono realizzate come le tradizionali IPA inglesi ma con un grado alcolico decisamente più alto: vero o falso?",
                 explanationText: "È falso: oltre ad avere spesso una gradazione alcolica maggiore, le IPA americane cambiano carattere grazie ai luppoli statunitensi, che offrono più amaro e sprigionano intense note agrumate, resinose e di frutta tropicale al posto dei toni erbacei, terrosi e floreali tipici delle IPA inglesi.",
@@ -881,8 +876,7 @@
                 slug: "belgian-witbier-spezie-agrumi",
                 shortName: "Nelle Belgian Witbier, la nota speziata e agrumata nasce solo dall'aggiunta di scorze d'arancia amara e coriandolo: vero o falso?",
                 image: "immagini/livello-conoscitore/belgian-witbier-spezie-agrumi.webp",
-                audioFile: "belgian-witbier-spezie-agrumi.mp3",
-                videoFile: "spiegazione-belgian-witbier-spezie-agrumi.mp4",
+                audioFile: "audio/livello-conoscitore/belgian-witbier-spezie-agrumi.mp3",
                 questionText: "Nelle Belgian Witbier, la nota speziata e agrumata nasce solo dall'aggiunta di scorze d'arancia amara e coriandolo: vero o falso?",
                 audioExtendedText: "Nelle birre di frumento in stile Belgian Witbier, i caratteristici profumi speziati e agrumati derivano esclusivamente dall'impiego di scorze d'arancia amara e semi di coriandolo in ricetta: vero o falso?",
                 explanationText: "È falso: scorze d'arancia amara (Curaçao) e coriandolo sono ingredienti tipici dello stile, ma una parte fondamentale del profilo speziato e fruttato nasce proprio dai composti aromatici prodotti dal ceppo di lievito belga durante la fermentazione.",
@@ -893,8 +887,7 @@
                 slug: "acqua-solfati-amaro-luppolo",
                 shortName: "Nell'acqua di birrificazione, un maggior tenore di solfati tende ad asciugare il finale e a valorizzare l'amaro del luppolo: vero o falso?",
                 image: "immagini/livello-conoscitore/acqua-solfati-amaro-luppolo.webp",
-                audioFile: "acqua-solfati-amaro-luppolo.mp3",
-                videoFile: "spiegazione-acqua-solfati-amaro-luppolo.mp4",
+                audioFile: "audio/livello-conoscitore/acqua-solfati-amaro-luppolo.mp3",
                 questionText: "Nell'acqua di birrificazione, un maggior tenore di solfati tende ad asciugare il finale e a valorizzare l'amaro del luppolo: vero o falso?",
                 audioExtendedText: "Nell'acqua usata per fare la birra, una maggiore presenza di solfati tende a rendere il finale più asciutto e a esaltare la percezione dell'amaro del luppolo: vero o falso?",
                 explanationText: "È vero: i solfati accentuano la sensazione di amaro secco e pulito, mentre i cloruri tendono ad arrotondare il sorso e a valorizzare la morbidezza e la pienezza del malto.",
@@ -905,8 +898,7 @@
                 slug: "weizen-vs-witbier-frumento",
                 shortName: "Nelle birre di frumento tedesche (Weizen) si usa sempre il frumento non maltato, mentre il malto di frumento è tipico delle birre belghe?",
                 image: "immagini/livello-conoscitore/weizen-vs-witbier-frumento.webp",
-                audioFile: "weizen-vs-witbier-frumento.mp3",
-                videoFile: "spiegazione-weizen-vs-witbier-frumento.mp4",
+                audioFile: "audio/livello-conoscitore/weizen-vs-witbier-frumento.mp3",
                 questionText: "Nelle birre di frumento tedesche (Weizen) si usa sempre il frumento non maltato, mentre il malto di frumento è tipico delle birre belghe?",
                 audioExtendedText: "Nelle birre di frumento tedesche, le Weizen, viene impiegato esclusivamente frumento non maltato, mentre il malto di frumento è caratteristico delle birre belghe: vero o falso?",
                 explanationText: "È falso: avviene esattamente il contrario! Nelle Weizen tedesche la base è fatta con un'alta percentuale di frumento maltato (spesso intorno al 50% o più), mentre in Belgio, nelle Witbier, si usa tipicamente frumento crudo non maltato.",
@@ -917,8 +909,7 @@
                 slug: "stout-porter-vs-tripel-bock",
                 shortName: "Stout e Porter sono più alcoliche e strutturate di birre chiare come Belgian Tripel o Helles Bock: vero o falso?",
                 image: "immagini/livello-conoscitore/stout-porter-vs-tripel-bock.webp",
-                audioFile: "stout-porter-vs-tripel-bock.mp3",
-                videoFile: "spiegazione-stout-porter-vs-tripel-bock.mp4",
+                audioFile: "audio/livello-conoscitore/stout-porter-vs-tripel-bock.mp3",
                 questionText: "Stout e Porter sono più alcoliche e strutturate di birre chiare come Belgian Tripel o Helles Bock: vero o falso?",
                 audioExtendedText: "Stili scuri come una Stout o una Porter sono necessariamente più alcolici e corposi rispetto a birre dal colore chiaro o dorato come una Belgian Tripel o una Helles Bock: vero o falso?",
                 explanationText: "È falso: il colore scuro dipende da piccole percentuali di malti tostati o torrefatti, non dalla quantità di zuccheri fermentabili. Una Dry Stout può fermarsi intorno al 4,2% di alcol con corpo snello, mentre una Belgian Tripel o una Helles Bock viaggiano facilmente tra il 6,5% e il 9,5% con grande struttura.",
@@ -929,8 +920,7 @@
                 slug: "ammostamento-decozione-step",
                 shortName: "Nella decozione si bolle a parte una porzione di mosto denso per alzare la temperatura a step e arricchire le note maltate: vero o falso?",
                 image: "immagini/livello-conoscitore/ammostamento-decozione-step.webp",
-                audioFile: "ammostamento-decozione-step.mp3",
-                videoFile: "spiegazione-ammostamento-decozione-step.mp4",
+                audioFile: "audio/livello-conoscitore/ammostamento-decozione-step.mp3",
                 questionText: "Nella decozione si bolle a parte una porzione di mosto denso per alzare la temperatura a step e arricchire le note maltate: vero o falso?",
                 audioExtendedText: "Nell'ammostamento a decozione si preleva una parte densa dell'impasto di malto e acqua, la si porta a bollitura a parte e la si reimmette nel tino per innalzare la temperatura a gradini, sviluppando anche note maltate più intense: vero o falso?",
                 explanationText: "È vero: nata storicamente prima dell'invenzione dei termometri affidabili per controllare con precisione le soste enzimatiche, la decozione favorisce anche reazioni di Maillard che donano al mosto sfumature ricche di crosta di pane e malto.",
@@ -941,8 +931,7 @@
                 slug: "diacetile-pilsner-vs-bitter",
                 shortName: "Il diacetile (sentore di burro fuso) è un difetto in una Pilsner tedesca, ma una leggera traccia è tollerata in Bitter o Scottish Ale: vero o falso?",
                 image: "immagini/livello-conoscitore/diacetile-pilsner-vs-bitter.webp",
-                audioFile: "diacetile-pilsner-vs-bitter.mp3",
-                videoFile: "spiegazione-diacetile-pilsner-vs-bitter.mp4",
+                audioFile: "audio/livello-conoscitore/diacetile-pilsner-vs-bitter.mp3",
                 questionText: "Il diacetile (sentore di burro fuso) è un difetto in una Pilsner tedesca, ma una leggera traccia è tollerata in Bitter o Scottish Ale: vero o falso?",
                 audioExtendedText: "Il diacetile, responsabile di un aroma che ricorda il burro fuso o le caramelle mou, è considerato un difetto netto in una Pilsner tedesca, mentre una sua leggera sfumatura può essere ammessa in stili tradizionali britannici come Bitter o Scottish Ale: vero o falso?",
                 explanationText: "È vero: il diacetile è un sottoprodotto della fermentazione che il lievito riassorbe durante la maturazione. In una Lager pulita come la German Pils è un difetto evidente, mentre in alcune Ale britanniche una traccia molto lieve rientra nel carattere tradizionale dello stile.",
@@ -953,8 +942,7 @@
                 slug: "eisbock-crioconcentrazione",
                 shortName: "Nelle Eisbock tradizionali l'alto grado alcolico si ottiene raffreddando la birra sotto zero e rimuovendo parte del ghiaccio d'acqua: vero o falso?",
                 image: "immagini/livello-conoscitore/eisbock-crioconcentrazione.webp",
-                audioFile: "eisbock-crioconcentrazione.mp3",
-                videoFile: "spiegazione-eisbock-crioconcentrazione.mp4",
+                audioFile: "audio/livello-conoscitore/eisbock-crioconcentrazione.mp3",
                 questionText: "Nelle Eisbock tradizionali l'alto grado alcolico si ottiene raffreddando la birra sotto zero e rimuovendo parte del ghiaccio d'acqua: vero o falso?",
                 audioExtendedText: "Nelle Eisbock tradizionali, l'elevata gradazione alcolica si ottiene portando la birra sotto lo zero e rimuovendo una parte del ghiaccio d'acqua che si forma, concentrando così alcol, struttura e profumi: vero o falso?",
                 explanationText: "È vero: questo processo si chiama crioconcentrazione. Poiché l'acqua congela a una temperatura più alta rispetto all'etanolo, rimuovendo i cristalli di ghiaccio si riduce il volume d'acqua e si ottiene una birra più intensa, corposa e alcolica senza aggiungere zuccheri.",
@@ -965,8 +953,7 @@
                 slug: "astringenza-ph-sparging",
                 shortName: "L'astringenza nella birra è causata da uno sparging condotto con un pH troppo basso, sotto il 5,5: vero o falso?",
                 image: "immagini/livello-conoscitore/astringenza-ph-sparging.webp",
-                audioFile: "astringenza-ph-sparging.mp3",
-                videoFile: "spiegazione-astringenza-ph-sparging.mp4",
+                audioFile: "audio/livello-conoscitore/astringenza-ph-sparging.mp3",
                 questionText: "L'astringenza nella birra è causata da uno sparging condotto con un pH troppo basso, sotto il 5,5: vero o falso?",
                 audioExtendedText: "Quella sensazione ruvida e allappante sulle gengive chiamata astringenza è provocata da una fase di lavaggio delle trebbie, lo sparging, condotta con un pH troppo basso, inferiore a 5,5: vero o falso?",
                 explanationText: "È falso: l'estrazione dei tannini dalle glumelle dell'orzo, responsabile dell'astringenza, avviene al contrario quando il pH sale troppo (in genere sopra 5,8–6,0) durante lo sparging, soprattutto se abbinato a temperature dell'acqua eccessive.",
@@ -977,8 +964,7 @@
                 slug: "fermentazioni-miste-botte-microrganismi",
                 shortName: "Nelle fermentazioni miste o spontanea, l'acidità lattica e acetica può crescere in botte grazie a Lactobacillus, Pediococcus o Acetobacter: vero o falso?",
                 image: "immagini/livello-conoscitore/fermentazioni-miste-botte-microrganismi.webp",
-                audioFile: "fermentazioni-miste-botte-microrganismi.mp3",
-                videoFile: "spiegazione-fermentazioni-miste-botte-microrganismi.mp4",
+                audioFile: "audio/livello-conoscitore/fermentazioni-miste-botte-microrganismi.mp3",
                 questionText: "Nelle fermentazioni miste o spontanea, l'acidità lattica e acetica può crescere in botte grazie a Lactobacillus, Pediococcus o Acetobacter: vero o falso?",
                 audioExtendedText: "Nelle birre a fermentazione mista o spontanea, l'acidità lattica e acetica può svilupparsi e crescere anche durante il lungo affinamento in botte grazie all'azione di microrganismi come Lactobacillus, Pediococcus o Acetobacter: vero o falso?",
                 explanationText: "È vero: il legno poroso delle botti permette una micro-ossigenazione lenta e ospita una microflora complessa. Mentre Lactobacillus e Pediococcus producono acido lattico, piccole quantità di ossigeno consentono ad Acetobacter di trasformare parte dell'etanolo in acido acetico, aggiungendo profondità all'acidità.",
@@ -991,7 +977,7 @@
         let state = {
             currentIndex: 0,
             answers: {}, // { [id]: true | false }
-            videoOpened: {}, // { [id]: true }
+            storyOpened: {}, // { [id]: true }
             completed: false
         };
 
@@ -1006,8 +992,8 @@
                 if (parsed.answers && typeof parsed.answers === "object") {
                     state.answers = parsed.answers;
                 }
-                if (parsed.videoOpened && typeof parsed.videoOpened === "object") {
-                    state.videoOpened = parsed.videoOpened;
+                if (parsed.storyOpened && typeof parsed.storyOpened === "object") {
+                    state.storyOpened = parsed.storyOpened;
                 }
                 if (typeof parsed.completed === "boolean") {
                     state.completed = parsed.completed;
@@ -1178,9 +1164,8 @@
             // Area post-risposta: verde velato se corretta, rosso velato se errata + Scopri la storia
             const postArea = document.getElementById("postAnswerArea");
             const verdictBadge = document.getElementById("answerVerdictBadge");
-            const videoBox = document.getElementById("videoPlayerBox");
-            const videoEl = document.getElementById("explanationVideo");
-            const videoNote = document.getElementById("videoFallbackNote");
+            const storyBox = document.getElementById("storyBox");
+            const storyText = document.getElementById("storyText");
 
             verdictBadge.classList.remove("verdict-right", "verdict-wrong");
 
@@ -1191,21 +1176,15 @@
                 verdictBadge.textContent = `Risposta: ${answerWord}`;
                 verdictBadge.classList.add(isRight ? "verdict-right" : "verdict-wrong");
 
-                if (state.videoOpened[q.id]) {
-                    videoBox.classList.add("open");
-                    const vSrc = q.videoFile || `spiegazione-${q.slug}.mp4`;
-                    if (videoEl.getAttribute("src") !== vSrc) {
-                        videoEl.src = vSrc;
-                    }
-                    videoNote.textContent = q.explanationText || `File video previsto nella radice: ${vSrc}`;
+                if (state.storyOpened[q.id]) {
+                    storyBox.classList.add("open");
+                    storyText.textContent = q.explanationText || "";
                 } else {
-                    videoBox.classList.remove("open");
-                    videoEl.pause();
+                    storyBox.classList.remove("open");
                 }
             } else {
                 postArea.classList.remove("visible");
-                videoBox.classList.remove("open");
-                videoEl.pause();
+                storyBox.classList.remove("open");
             }
 
             // Pulsante "Scopri il tuo risultato" all'ultima domanda una volta risposta
@@ -1242,21 +1221,16 @@
         document.getElementById("btnTrue").addEventListener("click", () => handleAnswer(true));
         document.getElementById("btnFalse").addEventListener("click", () => handleAnswer(false));
 
-        document.getElementById("btnUnlockVideo").addEventListener("click", () => {
+        document.getElementById("btnUnlockStory").addEventListener("click", () => {
             const q = LIVELLO_CONOSCITORE_QUESTIONS[state.currentIndex];
             if (!q || state.answers[q.id] === undefined) return;
-            state.videoOpened[q.id] = true;
+            state.storyOpened[q.id] = true;
             saveState();
 
-            const videoBox = document.getElementById("videoPlayerBox");
-            const videoEl = document.getElementById("explanationVideo");
-            const videoNote = document.getElementById("videoFallbackNote");
-            const vSrc = q.videoFile || `spiegazione-${q.slug}.mp4`;
-
-            videoBox.classList.add("open");
-            videoEl.src = vSrc;
-            videoNote.textContent = q.explanationText || `File video previsto nella radice: ${vSrc}`;
-            videoEl.play().catch(() => {});
+            const storyBox = document.getElementById("storyBox");
+            const storyText = document.getElementById("storyText");
+            storyBox.classList.add("open");
+            storyText.textContent = q.explanationText || "";
         });
 
         document.getElementById("btnPrev").addEventListener("click", () => {
