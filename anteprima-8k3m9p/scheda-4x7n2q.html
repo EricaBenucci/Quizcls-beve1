@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1Z1LYHFBGN"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-1Z1LYHFBGN');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birre di Natale — Anteprima | Italian Beer School</title>
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        html, body { margin: 0; padding: 0; font-family: 'Quicksand', sans-serif; color: #fff; }
+        body { min-height: 100vh; background: linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.65)), url('../sfondo-birra-scuola.webp') center / cover fixed, #15110d; display: flex; flex-direction: column; }
+        button, .btn { font-family: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; border-radius: 10px; min-height: 44px; padding: 10px 16px; border: 1px solid rgba(224,172,76,.7); background: transparent; color: #f7d27c; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+        button:disabled { opacity: .35; cursor: default; }
+        .primary { background: #e0ac4c; border-color: #e0ac4c; color: #111; }
+
+        header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 5px 10px; background: rgba(0,0,0,.88); }
+        header .btn { grid-column: 2; white-space: nowrap; font-size: .95rem; padding: 8px 18px; min-height: 42px; }
+        header img { grid-column: 3; justify-self: end; height: 32px; display: block; cursor: pointer; }
+
+        main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 12px; }
+        .card { background: rgba(15,15,15,.92); border: 1px solid rgba(224,172,76,.45); border-radius: 16px; padding: 14px; }
+        .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; color: #e0ac4c; gap: 8px; flex-wrap: wrap; }
+        h1 { margin: 0; font-size: 1.15rem; text-transform: uppercase; letter-spacing: 1px; }
+        .pills { display: flex; gap: 4px; margin-bottom: 12px; }
+        .pill { flex: 1; min-width: 0; min-height: 34px; padding: 0; border-radius: 7px; font-size: .85rem; color: #fff; border-color: rgba(255,255,255,.28); }
+        .pill.answered { background: rgba(224,172,76,.3); border-color: #e0ac4c; }
+        .pill.right { background: rgba(46,125,50,.55); border-color: #66bb6a; }
+        .pill.wrong { background: rgba(198,40,40,.55); border-color: #ef5350; }
+        .pill.current { outline: 2px solid #fff; outline-offset: 1px; }
+
+        .photo { width: 100%; height: clamp(120px, 22vh, 240px); object-fit: cover; border-radius: 12px; display: block; }
+        .question { font-size: 1.12rem; line-height: 1.45; text-align: center; margin: 10px 0; font-weight: 700; scroll-margin-top: 10px; }
+        .listen { display: flex; margin: 0 auto 12px; border-radius: 999px; }
+        .verdict { border-radius: 10px; padding: 12px; text-align: center; font-weight: 700; margin-bottom: 12px; }
+        .verdict.right { background: #2e7d32; }
+        .verdict.wrong, .verdict.none { background: #a52a2a; }
+        .explain { margin: 0 0 4px; line-height: 1.55; background: rgba(255,255,255,.07); border-left: 4px solid #e0ac4c; border-radius: 6px; padding: 12px 14px; }
+
+        .actions { position: sticky; bottom: 0; background: #0f0f0f; margin: 12px -14px -14px; padding: 10px 14px 14px; border-top: 1px solid rgba(255,255,255,.14); border-radius: 0 0 16px 16px; }
+        .vf { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+        .vf button { min-height: 56px; font-size: 1.15rem; color: #fff; border-width: 2px; }
+        .nav { display: flex; justify-content: space-between; gap: 10px; }
+        .nav button { flex: 1; }
+        #btnResult { width: 100%; margin-bottom: 10px; }
+
+        .row { width: 100%; display: grid; grid-template-columns: 64px 1fr; gap: 10px; text-align: left; margin-bottom: 8px; padding: 10px; color: #fff; border-color: rgba(255,255,255,.18); font-weight: 600; font-size: .92rem; }
+        .row img { width: 64px; height: 48px; object-fit: cover; border-radius: 6px; }
+        .row small { display: block; margin-top: 4px; font-weight: 700; }
+        .ok { color: #7fd483; } .ko { color: #ff8080; }
+        .score { text-align: center; font-size: 2rem; font-weight: 700; margin: 6px 0 14px; }
+        .end { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+
+        .modal { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.8); display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .modal > div { background: #181818; border: 1px solid #e0ac4c; border-radius: 14px; padding: 22px; max-width: 400px; width: 100%; text-align: center; }
+        .modal p { line-height: 1.5; margin-top: 0; }
+        .modal .end { margin-top: 0; }
+        #cookieBanner { background: #000; padding: 6px 12px; display: flex; justify-content: center; align-items: center; gap: 12px; font-size: .85rem; }
+        #cookieBanner a, footer a { color: #e0ac4c; }
+        footer { background: rgba(0,0,0,.88); text-align: center; padding: 14px; font-size: .8rem; }
+
+        /* Telefono, domanda senza risposta: tutto in una schermata, la foto si adatta */
+        @media (max-width: 899px) {
+            body.playing { height: 100vh; height: 100dvh; min-height: 0; }
+            body.playing footer { display: none; }
+            body.playing main { display: flex; padding: 8px; }
+            body.playing .card { flex: 1; display: flex; flex-direction: column; padding: 10px; }
+            body.playing .head { margin-bottom: 6px; }
+            body.playing .pills { margin-bottom: 8px; }
+            body.playing #stage { flex: 1; display: flex; flex-direction: column; }
+            body.playing .photo { flex: 1 1 0; height: 0; min-height: 80px; object-fit: contain; }
+            body.playing .question { margin: 8px 0; line-height: 1.35; }
+            body.playing .listen { margin-bottom: 0; }
+            body.playing .actions { position: static; margin: 8px -10px -10px; padding: 8px 10px 10px; }
+        }
+
+        @media (min-width: 900px) {
+            header { padding: 8px 12px; }
+            header .btn { font-size: 1.05rem; padding: 10px 26px; }
+            header img { height: 42px; }
+            .card { padding: 20px; }
+            #stage { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; align-items: start; }
+            .photo { height: auto; aspect-ratio: 4 / 3; max-height: max(260px, calc(100vh - 250px)); }
+            .question { font-size: 1.3rem; margin-top: 0; }
+            .actions { position: static; margin: 14px 0 0; padding: 14px 0 0; background: none; border-radius: 0; }
+            #summary { max-width: 760px; margin: 0 auto; }
+        }
+    </style>
+</head>
+<body>
+    <div id="cookieBanner" hidden>
+        <span>Utilizziamo i cookie per migliorare la tua esperienza. <a href="../privacy.html">Privacy Policy</a></span>
+        <button type="button" id="acceptBtn" class="primary">Accetta</button>
+    </div>
+    <header>
+        <span></span>
+        <span class="btn primary" aria-hidden="true">Anteprima Quiz</span>
+        <img id="logo" src="../Logo-IBS-italian-beer-school-firenze.png" alt="Italian Beer School">
+    </header>
+
+    <main>
+        <section class="card">
+            <div class="head"><h1>Birre di Natale — Anteprima</h1><strong id="counter"></strong></div>
+            <nav id="pills" class="pills" aria-label="Domande"></nav>
+
+            <div id="stage">
+                <img id="photo" class="photo" src="" alt="">
+                <div>
+                    <p id="question" class="question"></p>
+                    <button type="button" id="btnQuestionAudio" class="listen"></button>
+                    <div id="answerArea" aria-live="polite">
+                        <div id="verdict" class="verdict"></div>
+                        <button type="button" id="btnExplainAudio" class="listen"></button>
+                        <p id="explain" class="explain"></p>
+                    </div>
+                    <div class="actions">
+                        <div id="vf" class="vf">
+                            <button type="button" id="btnTrue">VERO</button>
+                            <button type="button" id="btnFalse">FALSO</button>
+                        </div>
+                        <button type="button" id="btnResult" class="primary">Scopri il tuo risultato</button>
+                        <div class="nav">
+                            <button type="button" id="btnPrev">← Indietro</button>
+                            <button type="button" id="btnNext">Avanti →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="summary">
+                <div class="score" id="score"></div>
+                <div id="list"></div>
+                <div class="end">
+                    <button type="button" id="btnReview">Rivedi le domande</button>
+                    <button type="button" id="btnRestart" class="primary">Ricomincia</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>2026 IBS ITALIAN BEER SCHOOL – P.IVA: IT07436420488 | <a href="../privacy.html">Privacy</a></footer>
+
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalText" hidden>
+        <div>
+            <p id="modalText"></p>
+            <div class="end">
+                <button type="button" id="modalNo"></button>
+                <button type="button" id="modalYes" class="primary"></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DEMO_QUESTIONS = [
+            {
+                id: 1,
+                sourceId: 1,
+                slug: "colore-birre-natale",
+                shortName: "Le «Birre di Natale» sono sempre ambrate o scure: vero o falso?",
+                image: "colore-birre-natale.webp",
+                audioFile: "colore-birre-natale.mp3",
+                explanationAudioFile: "spiegazione-colore-birre-natale.mp3",
+                questionText: "Le vere «Birre di Natale» sono ambrate o scure: vero o falso?",
+                audioExtendedText: "Una vera birra di Natale deve essere ambrata o scura, perché non esistono versioni chiare o bionde di questo stile festivo: vero o falso?",
+                explanationText: "È falso: le birre di Natale non hanno un colore ben preciso e non devono essere per forza scure o ambrate! Anche se molte presentano toni ramati o ambrati esistono storiche e apprezzatissime birre natalizie chiare e dorate.",
+                correctAnswer: false
+            },
+            {
+                id: 2,
+                sourceId: 2,
+                slug: "lambs-wool",
+                shortName: "Nell'Inghilterra storica si festeggiava il Natale con il Lamb's Wool (\"lana d'agnello\"), una bevanda calda preparata con birra, mele arrostite e spezie: vero o falso?",
+                image: "lambs-wool.webp",
+                audioFile: "lambs-wool.mp3",
+                explanationAudioFile: "spiegazione-lambs-wool.mp3",
+                questionText: "Nell'Inghilterra storica si festeggiava il Natale con il Lamb's Wool (\"lana d'agnello\"), una bevanda calda preparata con birra: vero o falso?",
+                audioExtendedText: "Nell'Inghilterra storica uno dei drink simbolo delle feste invernali e del Natale una bevanda calda a base di birra chiamata Lamb's Wool, letteralmente \"lana d'agnello\": vero o falso?",
+                explanationText: "È vero! Tra il Cinquecento e l'Ottocento, in Inghilterra uno dei brindisi tradizionali delle feste natalizie e di fine anno era il Lamb's Wool. Si preparava scaldando della ale con zucchero, noce moscata, zenzero e polpa di mele arrostite: salendo in superficie, la polpa delle mele formava una schiuma bianca, densa e soffice che ricordava proprio il vello di un agnello, dando così, secondo alcune teorie, il nome alla bevanda.",
+                correctAnswer: true
+            },
+            {
+                id: 3,
+                sourceId: 4,
+                slug: "botte-heidelberg-natale",
+                shortName: "Nel castello di Heidelberg si trova una botte gigantesca da circa 220.000 litri usata ogni Natale per distribuire birra gratis in città. Vero o falso?",
+                image: "botte-heidelberg-natale.webp",
+                audioFile: "botte-heidelberg-natale.mp3",
+                explanationAudioFile: "spiegazione-botte-heidelberg-natale.mp3",
+                questionText: "Nel castello di Heidelberg si trova una botte gigantesca da circa 220.000 litri usata ogni Natale per distribuire birra gratis la notte di Natale. Vero o falso?",
+                audioExtendedText: "Nel castello di Heidelberg, in Germania, è custodita una botte colossale da circa 220.000 litri, riempita ogni anno dai birrai della città per offrire birra gratuita ai cittadini la notte di Natale. Vero o falso?",
+                explanationText: "È falso: la grande botte di Heidelberg esiste davvero. Fu costruita nel 1751 e conteneva circa 220.000 litri, ma serviva per il vino non per la birra.",
+                correctAnswer: false
+            },
+            {
+                id: 4,
+                sourceId: 7,
+                slug: "birra-calda-gluhbier",
+                shortName: "Si può bere la birra calda?",
+                image: "birra-calda-gluhbier.webp",
+                audioFile: "birra-calda-gluhbier.mp3",
+                explanationAudioFile: "spiegazione-birra-calda-gluhbier.mp3",
+                questionText: "Si può bere la birra calda?",
+                audioExtendedText: "In alcune tradizioni europee la birra viene scaldata e servita ad alta temperatura. Vero o falso?",
+                explanationText: "È vero! Bere birra calda è una tradizione invernale molto antica. Già nei secoli passati, in Paesi come l'Inghilterra, si scaldava per combattere il freddo, e tutt'oggi nei mercatini di Natale del Nord Europa si trova facilmente la Glühbier, una sorta di «birra brulé» servita fumante e aromatizzata con cannella e altre spezie!",
+                correctAnswer: true
+            },
+            {
+                id: 5,
+                sourceId: 8,
+                slug: "nisseol-folletti-natale",
+                shortName: "Esiste una tradizione natalizia che prevede una birra dolce legata ai folletti di casa dispettosi? Vero o falso?",
+                image: "nisseol-folletti-natale.webp",
+                audioFile: "nisseol-folletti-natale.mp3",
+                explanationAudioFile: "spiegazione-nisseol-folletti-natale.mp3",
+                questionText: "Esiste una tradizione natalizia che prevede una birra dolce lasciata ai folletti di casa dispettosi. Vero o falso?",
+                audioExtendedText: "Esiste davvero una tradizione natalizia legata a una birra dolce pensata per i folletti di casa, spiritelli dispettosi da ingraziarsi durante le feste? Vero o falso?",
+                explanationText: "È vero!! In Danimarca esiste la Nisseøl, letteralmente la «birra dei nisser», i folletti domestici del folklore nordico. Secondo la tradizione, questi spiritelli aiutano in casa o nella fattoria ma possono diventare dispettosi se vengono trascurati, così a Natale si usa lasciare per loro una ciotola insieme al budino di riso! E poi si beve questa birra scura, dolce e a bassissima gradazione alcolica durante le feste!",
+                correctAnswer: true
+            },
+            {
+                id: 6,
+                sourceId: 10,
+                slug: "norvegia-yule-beer",
+                shortName: "Nella Norvegia medievale chi non produceva birra per Natale rischiava multe e, se ripeteva l'omissione, perfino l'esilio. Vero o falso?",
+                image: "norvegia-yule-beer.webp",
+                audioFile: "norvegia-yule-beer.mp3",
+                explanationAudioFile: "spiegazione-norvegia-yule-beer.mp3",
+                questionText: "Nella Norvegia medievale chi non produceva birra per Natale rischiava multe e l'esilio. Vero o falso?",
+                audioExtendedText: "Nella Norvegia medievale, secondo la legge del Gulating, era vietato non produrre birra! Ogni contadino era obbligato per celebrare il Natale. Chi non lo faceva rischiava una multa e l'esilio: vero o falso?",
+                explanationText: "È vero: la legge medievale del Gulating in Norvegia, imponeva ai contadini di produrre birra per le feste di Natale. Chi non lo faceva rischiava una multa e, dopo tre anni consecutivi di inadempienza, poteva perdere i beni e finire in esilio.",
+                correctAnswer: true
+            }
+        ];
+
+        const STATE_KEY = "clsb_preview_birre_natale_v1";
+        const TOTAL = DEMO_QUESTIONS.length;
+        const $ = (id) => document.getElementById(id);
+        let state, showSummary;
+
+        function freshState() {
+            return { currentIndex: 0, answers: {}, completed: false };
+        }
+
+        function loadState() {
+            state = freshState();
+            try {
+                Object.assign(state, JSON.parse(sessionStorage.getItem(STATE_KEY)) || {});
+            } catch (e) {}
+            state.currentIndex = Math.max(0, Math.min(TOTAL - 1, Number(state.currentIndex) || 0));
+            showSummary = Boolean(state.completed);
+        }
+
+        function score() {
+            return DEMO_QUESTIONS.filter((q) => state.answers[q.id] === q.correctAnswer).length;
+        }
+
+        function saveState() {
+            try {
+                sessionStorage.setItem(STATE_KEY, JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        const player = new Audio();
+        let playing = null;
+
+        function stopAudio() {
+            playing = null;
+            player.pause();
+            if ("speechSynthesis" in window) speechSynthesis.cancel();
+            $("btnQuestionAudio").textContent = "▶ Ascolta la domanda";
+            $("btnExplainAudio").textContent = "▶ Ascolta la spiegazione";
+        }
+
+        function toggleAudio(button, file, text) {
+            const wasPlaying = playing && playing.button === button;
+            stopAudio();
+            if (wasPlaying) return;
+            const current = playing = { button };
+            button.textContent = "■ Ferma l'audio";
+            const done = () => { if (playing === current) stopAudio(); };
+            let fallbackStarted = false;
+            const speak = () => {
+                if (playing !== current || fallbackStarted) return;
+                fallbackStarted = true;
+                if (!("speechSynthesis" in window)) return done();
+                const voice = new SpeechSynthesisUtterance(text);
+                voice.lang = "it-IT";
+                voice.onend = voice.onerror = done;
+                speechSynthesis.speak(voice);
+            };
+            player.onended = done;
+            player.onerror = speak;
+            player.src = file;
+            player.play().catch(speak);
+        }
+
+        const word = (value) => value ? "VERO" : "FALSO";
+
+        function goTo(index) {
+            state.currentIndex = Math.max(0, Math.min(TOTAL - 1, index));
+            showSummary = false;
+            saveState();
+            render();
+            window.scrollTo(0, 0);
+        }
+
+        function render() {
+            stopAudio();
+            const q = DEMO_QUESTIONS[state.currentIndex];
+            const chosen = state.answers[q.id];
+            const answered = chosen !== undefined;
+            const revealed = answered || state.completed;
+            const allAnswered = DEMO_QUESTIONS.every((x) => state.answers[x.id] !== undefined);
+
+            document.body.classList.toggle("playing", !showSummary && !state.completed && state.answers[q.id] === undefined);
+            $("stage").hidden = showSummary;
+            $("summary").hidden = !showSummary;
+            $("counter").textContent = showSummary ? "Risultato" : `Domanda ${state.currentIndex + 1} di ${TOTAL}`;
+
+            $("pills").replaceChildren(...DEMO_QUESTIONS.map((x, i) => {
+                const b = document.createElement("button");
+                const a = state.answers[x.id];
+                b.type = "button";
+                b.textContent = i + 1;
+                b.className = "pill";
+                if (a !== undefined) b.classList.add(a === x.correctAnswer ? "right" : "wrong");
+                if (!showSummary && i === state.currentIndex) b.classList.add("current");
+                b.onclick = () => goTo(i);
+                return b;
+            }));
+
+            if (showSummary) return renderSummary();
+
+            $("photo").src = q.image;
+            $("photo").alt = "";
+            $("question").textContent = q.questionText;
+            $("vf").hidden = revealed;
+            $("btnQuestionAudio").hidden = revealed;
+            $("answerArea").hidden = !revealed;
+            if (revealed) {
+                const v = $("verdict");
+                if (!answered) {
+                    v.className = "verdict none";
+                    v.textContent = `Non hai risposto. La risposta è ${word(q.correctAnswer)}`;
+                } else if (chosen === q.correctAnswer) {
+                    v.className = "verdict right";
+                    v.textContent = `✓ Esatto: è ${word(q.correctAnswer)}`;
+                } else {
+                    v.className = "verdict wrong";
+                    v.textContent = `✗ Hai risposto ${word(chosen)}: la risposta è ${word(q.correctAnswer)}`;
+                }
+                $("explain").textContent = q.explanationText;
+            }
+
+            const last = state.currentIndex === TOTAL - 1;
+            $("btnPrev").disabled = state.currentIndex === 0;
+            $("btnNext").disabled = last;
+            $("btnNext").className = revealed && !last ? "primary" : "";
+            $("btnResult").hidden = !(state.completed || allAnswered || last);
+        }
+
+        function renderSummary() {
+            $("score").textContent = `${score()} / ${TOTAL}`;
+            $("list").replaceChildren(...DEMO_QUESTIONS.map((q, i) => {
+                const a = state.answers[q.id];
+                const row = document.createElement("button");
+                row.type = "button";
+                row.className = "row";
+                row.innerHTML = `<img src="${q.image}" alt=""><span></span>`;
+                const info = row.querySelector("span");
+                info.textContent = `${i + 1}. ${q.questionText}`;
+                const result = document.createElement("small");
+                result.className = a === q.correctAnswer ? "ok" : "ko";
+                result.textContent = `Tua risposta: ${a === undefined ? "non data" : word(a)} · Corretta: ${word(q.correctAnswer)}`;
+                info.appendChild(result);
+                row.onclick = () => goTo(i);
+                return row;
+            }));
+        }
+
+        function answer(value) {
+            const q = DEMO_QUESTIONS[state.currentIndex];
+            if (state.completed || state.answers[q.id] !== undefined) return;
+            state.answers[q.id] = value;
+            saveState();
+            render();
+            if (window.innerWidth < 900) $("question").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function openSummary() {
+            state.completed = true;
+            showSummary = true;
+            saveState();
+            render();
+            window.scrollTo(0, 0);
+        }
+
+        function ask(text, noLabel, yesLabel, onNo, onYes) {
+            stopAudio();
+            $("modalText").textContent = text;
+            $("modalNo").textContent = noLabel;
+            $("modalYes").textContent = yesLabel;
+            $("modalNo").onclick = () => { $("modal").hidden = true; onNo(); };
+            $("modalYes").onclick = () => { $("modal").hidden = true; onYes(); };
+            $("modal").hidden = false;
+        }
+
+        $("btnTrue").onclick = () => answer(true);
+        $("btnFalse").onclick = () => answer(false);
+        $("btnPrev").onclick = () => goTo(state.currentIndex - 1);
+        $("btnNext").onclick = () => goTo(state.currentIndex + 1);
+        $("btnReview").onclick = () => goTo(0);
+        $("btnRestart").onclick = () => {
+            state = freshState();
+            showSummary = false;
+            try { sessionStorage.removeItem(STATE_KEY); } catch (e) {}
+            render();
+            window.scrollTo(0, 0);
+        };
+
+        $("btnResult").onclick = () => {
+            const missing = DEMO_QUESTIONS.filter((q) => state.answers[q.id] === undefined);
+            if (state.completed || missing.length === 0) return openSummary();
+            const text = (missing.length === 1 ? "Ti manca 1 domanda." : `Ti mancano ${missing.length} domande.`)
+                + " Se vedi il risultato ora, non potrai più rispondere.";
+            ask(text, "Vedi il risultato", "Completa le domande",
+                openSummary, () => goTo(DEMO_QUESTIONS.indexOf(missing[0])));
+        };
+
+        $("btnQuestionAudio").onclick = () => {
+            const q = DEMO_QUESTIONS[state.currentIndex];
+            toggleAudio($("btnQuestionAudio"), q.audioFile, q.audioExtendedText || q.questionText);
+        };
+        $("btnExplainAudio").onclick = () => {
+            const q = DEMO_QUESTIONS[state.currentIndex];
+            toggleAudio($("btnExplainAudio"), q.explanationAudioFile, q.explanationText);
+        };
+
+        $("logo").onclick = () => ask("Vuoi davvero abbandonare il gioco?", "Resta nel gioco", "Esci al sito",
+            () => {}, () => { location.href = "https://italianbeerschool.it"; });
+
+        try {
+            if (!localStorage.getItem("cookiesAccepted")) $("cookieBanner").hidden = false;
+        } catch (e) {}
+        $("acceptBtn").onclick = () => {
+            try { localStorage.setItem("cookiesAccepted", "true"); } catch (e) {}
+            $("cookieBanner").hidden = true;
+        };
+
+        loadState();
+        render();
+    </script>
+</body>
+</html>
