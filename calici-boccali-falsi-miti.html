@@ -44,9 +44,7 @@
         .verdict { border-radius: 10px; padding: 12px; text-align: center; font-weight: 700; margin-bottom: 12px; }
         .verdict.right { background: #2e7d32; }
         .verdict.wrong, .verdict.none { background: #a52a2a; }
-        .explain { margin: 0 0 8px; line-height: 1.55; background: rgba(255,255,255,.07); border-left: 4px solid #e0ac4c; border-radius: 6px; padding: 12px 14px; }
-        .media-box { background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.18); border-radius: 10px; padding: 10px; margin-bottom: 12px; }
-        .media-box video { width: 100%; max-height: 280px; border-radius: 8px; background: #000; display: block; }
+        .explain { margin: 0 0 4px; line-height: 1.55; background: rgba(255,255,255,.07); border-left: 4px solid #e0ac4c; border-radius: 6px; padding: 12px 14px; }
 
         .actions { position: sticky; bottom: 0; background: #0f0f0f; margin: 12px -14px -14px; padding: 10px 14px 14px; border-top: 1px solid rgba(255,255,255,.14); border-radius: 0 0 16px 16px; }
         .vf { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
@@ -121,10 +119,8 @@
                     <button type="button" id="btnQuestionAudio" class="listen"></button>
                     <div id="answerArea" aria-live="polite">
                         <div id="verdict" class="verdict"></div>
+                        <button type="button" id="btnExplainAudio" class="listen"></button>
                         <p id="explain" class="explain"></p>
-                        <div class="media-box">
-                            <video id="explanationVideo" controls playsinline preload="metadata"></video>
-                        </div>
                     </div>
                     <div class="actions">
                         <div id="vf" class="vf">
@@ -170,8 +166,8 @@
                 slug: "bicchiere-ghiacciato",
                 shortName: "Il bicchiere ghiacciato dal freezer",
                 image: "immagini/calici-boccali-falsi-miti/bicchiere-ghiacciato.webp",
-                audioFile: "bicchiere-ghiacciato.mp3",
-                videoFile: "spiegazione-bicchiere-ghiacciato.mp4",
+                audioFile: "audio/calici-boccali-falsi-miti/bicchiere-ghiacciato.mp3",
+                explanationAudioFile: "audio/calici-boccali-falsi-miti/spiegazione-bicchiere-ghiacciato.mp3",
                 questionText: "Raffreddare il bicchiere in freezer è il modo migliore per esaltare i profumi di qualsiasi birra: vero o falso?",
                 audioExtendedText: "Raffreddare il bicchiere in freezer è il modo migliore per esaltare i profumi di qualsiasi birra: vero o falso?",
                 explanationText: "È falso: il freddo intenso attenua aromi e gusto, i cristalli di ghiaccio sul vetro fanno fare schiuma in eccesso e il freezer può trasmettere odori sgradevoli. Un bicchiere fresco e pulito va benissimo, senza trasformarlo in un ghiacciolo.",
@@ -182,8 +178,8 @@
                 slug: "funzione-schiuma",
                 shortName: "A cosa serve davvero la schiuma?",
                 image: "immagini/calici-boccali-falsi-miti/funzione-schiuma.webp",
-                audioFile: "funzione-schiuma.mp3",
-                videoFile: "spiegazione-funzione-schiuma.mp4",
+                audioFile: "audio/calici-boccali-falsi-miti/funzione-schiuma.mp3",
+                explanationAudioFile: "audio/calici-boccali-falsi-miti/spiegazione-funzione-schiuma.mp3",
                 questionText: "La schiuma serve solo all'estetica del bicchiere e non ha alcuna funzione pratica sulla conservazione della birra: vero o falso?",
                 audioExtendedText: "La schiuma serve solo all'estetica del bicchiere e non ha alcuna funzione pratica sulla conservazione della birra? Vero o falso?",
                 explanationText: "È falso: Limita il contatto della birra con l'aria, e quindi l'ossidazione, contribuisce a rallentare la perdita di anidride carbonica e trattiene parte degli aromi volatili!",
@@ -194,8 +190,8 @@
                 slug: "tulipano-vs-diritto",
                 shortName: "Calice a tulipano vs. boccale diritto",
                 image: "immagini/calici-boccali-falsi-miti/tulipano-vs-diritto.webp",
-                audioFile: "tulipano-vs-diritto.mp3",
-                videoFile: "spiegazione-tulipano-vs-diritto.mp4",
+                audioFile: "audio/calici-boccali-falsi-miti/tulipano-vs-diritto.mp3",
+                explanationAudioFile: "audio/calici-boccali-falsi-miti/spiegazione-tulipano-vs-diritto.mp3",
                 questionText: "Un calice aiuta a concentrare gli aromi delle birre rispetto a un bicchiere a pareti diritte: vero o falso?",
                 audioExtendedText: "Un calice aiuta a concentrare gli aromi delle birre rispetto a un bicchiere a pareti diritte: vero o falso?",
                 explanationText: "È vero: la forma a tulipano e restringimento verso l'alto convogliano i profumi verso il naso quando porti il calice alle labbra. È la forma ideale per birre profumate e complesse.",
@@ -206,8 +202,8 @@
                 slug: "bollicine-vetro",
                 shortName: "Il nemico invisibile nel bicchiere",
                 image: "immagini/calici-boccali-falsi-miti/bollicine-vetro.webp",
-                audioFile: "bollicine-vetro.mp3",
-                videoFile: "spiegazione-bollicine-vetro.mp4",
+                audioFile: "audio/calici-boccali-falsi-miti/bollicine-vetro.mp3",
+                explanationAudioFile: "audio/calici-boccali-falsi-miti/spiegazione-bollicine-vetro.mp3",
                 questionText: "Numerose bollicine attaccate alle pareti interne del bicchiere, indicano che il vetro è perfettamente pulito e sgrassato: vero o falso?",
                 audioExtendedText: "Numerose bollicine attaccate alle pareti interne del bicchiere, indicano che il vetro è perfettamente pulito e sgrassato: vero o falso?",
                 explanationText: "È falso: di solito è il segnale opposto! Piccole impurità, tracce di detersivo mal risciacquato o residui grassi sulle pareti fungono da punti di nucleazione dove si attaccano le bollicine, facendo sparire più in fretta la schiuma.",
@@ -218,8 +214,8 @@
                 slug: "merletto-lacing",
                 shortName: "Il segno del merletto (Lacing)",
                 image: "immagini/calici-boccali-falsi-miti/merletto-lacing.webp",
-                audioFile: "merletto-lacing.mp3",
-                videoFile: "spiegazione-merletto-lacing.mp4",
+                audioFile: "audio/calici-boccali-falsi-miti/merletto-lacing.mp3",
+                explanationAudioFile: "audio/calici-boccali-falsi-miti/spiegazione-merletto-lacing.mp3",
                 questionText: "I cerchi di schiuma che restano attaccati al vetro man mano che si beve, chiamati lacing, sono segno di un bicchiere pulito. Vero o falso?",
                 audioExtendedText: "I cerchi di schiuma che restano attaccati al vetro man mano che si beve, chiamati lacing, sono segno di un bicchiere pulito. Vero o falso?",
                 explanationText: "È vero: quel \"merletto\" che resta sul vetro ad ogni sorso è un ottimo indizio! Indica un bicchiere pulito, privo di tracce di grasso o detersivo. La quantità dipende anche da proteine, luppolo e stile della birra.",
@@ -230,8 +226,8 @@
                 slug: "pinta-britannica",
                 shortName: "La pinta britannica e la misura ufficiale",
                 image: "immagini/calici-boccali-falsi-miti/pinta-britannica.webp",
-                audioFile: "pinta-britannica.mp3",
-                videoFile: "spiegazione-pinta-britannica.mp4",
+                audioFile: "audio/calici-boccali-falsi-miti/pinta-britannica.mp3",
+                explanationAudioFile: "audio/calici-boccali-falsi-miti/spiegazione-pinta-britannica.mp3",
                 questionText: "Nel Regno Unito il bicchiere da pinta non ha una capacità fissa per legge e ogni pub può servirne una misura diversa: vero o falso?",
                 audioExtendedText: "Nel Regno Unito il bicchiere da pinta non ha una capacità fissa per legge e ogni pub può servirne una misura diversa? Vero o falso?",
                 explanationText: "È falso: la pinta imperiale britannica ha una misura legale ben precisa, pari a 568 millilitri. Nei pub del Regno Unito i bicchieri da spillatura devono rispettare questo standard!",
@@ -242,8 +238,8 @@
                 slug: "calice-snifter",
                 shortName: "Lo Snifter, il calice da meditazione",
                 image: "immagini/calici-boccali-falsi-miti/calice-snifter.webp",
-                audioFile: "calice-snifter.mp3",
-                videoFile: "spiegazione-calice-snifter.mp4",
+                audioFile: "audio/calici-boccali-falsi-miti/calice-snifter.mp3",
+                explanationAudioFile: "audio/calici-boccali-falsi-miti/spiegazione-calice-snifter.mp3",
                 questionText: "La forma panciuta dello Snifter arriva in origine dal mondo dei distillati e dell'acquavite prima di essere adottata per le birre da meditazione: vero o falso?",
                 audioExtendedText: "La forma panciuta dello Snifter arriva in origine dal mondo dei distillati e dell'acquavite prima di essere adottata per le birre da meditazione: vero o falso?",
                 explanationText: "È vero: lo Snifter nasce storicamente per distillati aromatici come brandy e cognac, dove la pancia larga e il bordo stretto esaltano i profumi. Nel mondo birrario è stato ripreso proprio per birre complesse e ad alta gradazione da sorseggiare con calma.",
@@ -254,8 +250,8 @@
                 slug: "bicchiere-weizen",
                 shortName: "Il bicchiere alto delle Weizen",
                 image: "immagini/calici-boccali-falsi-miti/bicchiere-weizen.webp",
-                audioFile: "bicchiere-weizen.mp3",
-                videoFile: "spiegazione-bicchiere-weizen.mp4",
+                audioFile: "audio/calici-boccali-falsi-miti/bicchiere-weizen.mp3",
+                explanationAudioFile: "audio/calici-boccali-falsi-miti/spiegazione-bicchiere-weizen.mp3",
                 questionText: "Il bicchiere da Weizen è così alto e capiente anche per lasciare margine alla schiuma soffice e alla vivace effervescenza durante la mescita: vero o falso?",
                 audioExtendedText: "Il bicchiere da Weizen è così alto e capiente anche per lasciare margine alla schiuma soffice e alla vivace effervescenza durante la mescita: vero o falso?",
                 explanationText: "È vero: le Weizen hanno in genere una carbonazione vivace e una schiuma molto cremosa e abbondante. Un bicchiere alto e slanciato permette la persistenza di un bel cappello di schiuma.",
@@ -266,8 +262,8 @@
                 slug: "impugnare-stelo",
                 shortName: "Non tenere il calice per la coppa",
                 image: "immagini/calici-boccali-falsi-miti/impugnare-stelo.webp",
-                audioFile: "impugnare-stelo.mp3",
-                videoFile: "spiegazione-impugnare-stelo.mp4",
+                audioFile: "audio/calici-boccali-falsi-miti/impugnare-stelo.mp3",
+                explanationAudioFile: "audio/calici-boccali-falsi-miti/spiegazione-impugnare-stelo.mp3",
                 questionText: "Quando si degusta una birra leggera e rinfrescante, conviene sempre impugnare il calice direttamente dalla coppa per farla riscaldare gradualmente: vero o falso?",
                 audioExtendedText: "Quando si degusta una birra leggera e rinfrescante, conviene sempre impugnare il calice direttamente dalla coppa per farla riscaldare gradualmente: vero o falso?",
                 explanationText: "È falso: con una birra leggera e rinfrescante non hai bisogno di scaldarla con la mano, anzi, rischieresti di farle perdere freschezza troppo in fretta. Lo stelo serve proprio per non trasmettere il calore delle mani quando vuoi mantenere la temperatura più bassa.",
@@ -278,8 +274,8 @@
                 slug: "calice-forma-stile",
                 shortName: "Forma del bicchiere e stili",
                 image: "immagini/calici-boccali-falsi-miti/calice-forma-stile.webp",
-                audioFile: "calice-forma-stile.mp3",
-                videoFile: "spiegazione-calice-forma-stile.mp4",
+                audioFile: "audio/calici-boccali-falsi-miti/calice-forma-stile.mp3",
+                explanationAudioFile: "audio/calici-boccali-falsi-miti/spiegazione-calice-forma-stile.mp3",
                 questionText: "La forma dei bicchieri da birra nasce per motivi pubblicitari e in realtà non ha grandi legami con la storia o gli stili di birra: vero o falso?",
                 audioExtendedText: "La forma dei bicchieri da birra nasce per motivi pubblicitari e in realtà non ha grandi legami con la storia o gli stili di birra: vero o falso?",
                 explanationText: "È falso: molte forme storiche, come flûte, boccali, coppe o calici a tulipano, sono nate per esigenze pratiche o tradizioni locali, come gestire schiuma, temperatura o carbonazione.",
@@ -324,6 +320,7 @@
             player.pause();
             if ("speechSynthesis" in window) speechSynthesis.cancel();
             $("btnQuestionAudio").textContent = "▶ Ascolta la domanda";
+            $("btnExplainAudio").textContent = "▶ Ascolta la spiegazione";
         }
 
         function toggleAudio(button, file, text) {
@@ -392,8 +389,6 @@
             $("vf").hidden = revealed;
             $("btnQuestionAudio").hidden = revealed;
             $("answerArea").hidden = !revealed;
-
-            const vid = $("explanationVideo");
             if (revealed) {
                 const v = $("verdict");
                 if (!answered) {
@@ -407,10 +402,6 @@
                     v.textContent = `✗ Hai risposto ${word(chosen)}: la risposta è ${word(q.correctAnswer)}`;
                 }
                 $("explain").textContent = q.explanationText;
-                const vSrc = q.videoFile || `spiegazione-${q.slug}.mp4`;
-                if (vid.getAttribute("src") !== vSrc) vid.src = vSrc;
-            } else {
-                vid.pause();
             }
 
             const last = state.currentIndex === TOTAL - 1;
@@ -421,7 +412,6 @@
         }
 
         function renderSummary() {
-            $("explanationVideo").pause();
             $("score").textContent = `${score()} / ${TOTAL}`;
             $("list").replaceChildren(...CALICI_BOCCALI_QUESTIONS.map((q, i) => {
                 const a = state.answers[q.id];
@@ -459,7 +449,6 @@
 
         function ask(text, noLabel, yesLabel, onNo, onYes) {
             stopAudio();
-            $("explanationVideo").pause();
             $("modalText").textContent = text;
             $("modalNo").textContent = noLabel;
             $("modalYes").textContent = yesLabel;
@@ -486,6 +475,10 @@
         $("btnQuestionAudio").onclick = () => {
             const q = CALICI_BOCCALI_QUESTIONS[state.currentIndex];
             toggleAudio($("btnQuestionAudio"), q.audioFile, q.audioExtendedText || q.questionText);
+        };
+        $("btnExplainAudio").onclick = () => {
+            const q = CALICI_BOCCALI_QUESTIONS[state.currentIndex];
+            toggleAudio($("btnExplainAudio"), q.explanationAudioFile, q.explanationText);
         };
 
         $("logo").onclick = () => ask("Vuoi davvero abbandonare il gioco?", "Resta nel gioco", "Esci al sito",
