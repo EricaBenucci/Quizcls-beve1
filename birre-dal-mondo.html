@@ -44,9 +44,7 @@
         .verdict { border-radius: 10px; padding: 12px; text-align: center; font-weight: 700; margin-bottom: 12px; }
         .verdict.right { background: #2e7d32; }
         .verdict.wrong, .verdict.none { background: #a52a2a; }
-        .explain { margin: 0 0 8px; line-height: 1.55; background: rgba(255,255,255,.07); border-left: 4px solid #e0ac4c; border-radius: 6px; padding: 12px 14px; }
-        .media-box { background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.18); border-radius: 10px; padding: 10px; margin-bottom: 12px; }
-        .media-box video { width: 100%; max-height: 280px; border-radius: 8px; background: #000; display: block; }
+        .explain { margin: 0 0 4px; line-height: 1.55; background: rgba(255,255,255,.07); border-left: 4px solid #e0ac4c; border-radius: 6px; padding: 12px 14px; }
 
         .actions { position: sticky; bottom: 0; background: #0f0f0f; margin: 12px -14px -14px; padding: 10px 14px 14px; border-top: 1px solid rgba(255,255,255,.14); border-radius: 0 0 16px 16px; }
         .vf { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
@@ -121,10 +119,8 @@
                     <button type="button" id="btnQuestionAudio" class="listen"></button>
                     <div id="answerArea" aria-live="polite">
                         <div id="verdict" class="verdict"></div>
+                        <button type="button" id="btnExplainAudio" class="listen"></button>
                         <p id="explain" class="explain"></p>
-                        <div class="media-box">
-                            <video id="explanationVideo" controls playsinline preload="metadata"></video>
-                        </div>
                     </div>
                     <div class="actions">
                         <div id="vf" class="vf">
@@ -171,7 +167,7 @@
                 shortName: "Nel 1814 a Londra si verificò una vera e propria inondazione di birra: vero o falso?",
                 image: "immagini/birre-dal-mondo/inondazione-birra-londra-1814.webp",
                 audioFile: "audio/birre-dal-mondo/inondazione-birra-londra-1814.mp3",
-                videoFile: "video/birre-dal-mondo/spiegazione-inondazione-birra-londra-1814.mp4",
+                explanationAudioFile: "audio/birre-dal-mondo/spiegazione-inondazione-birra-londra-1814.mp3",
                 questionText: "Nel 1814 a Londra si verificò una vera e propria inondazione di birra: vero o falso?",
                 audioExtendedText: "Nell'ottobre del 1814 a Londra la rottura di un'enorme cisterna di Porter provocò un'inondazione di birra nelle strade circostanti, con gravi conseguenze. È vero o falso?",
                 explanationText: "È vero: nell'ottobre del 1814, nel quartiere di St Giles a Londra, cedette un enorme tino di Porter presso il birrificio Meux & Co. L'onda scura invase vicoli, scantinati e abitazioni, causando crolli, allagamenti e otto vittime.",
@@ -183,7 +179,7 @@
                 shortName: "In Islanda esiste una gara a cavallo in cui si deve tenere un bicchiere di birra in mano: vero o falso?",
                 image: "immagini/birre-dal-mondo/beer-tolt-islanda.webp",
                 audioFile: "audio/birre-dal-mondo/beer-tolt-islanda.mp3",
-                videoFile: "video/birre-dal-mondo/spiegazione-beer-tolt-islanda.mp4",
+                explanationAudioFile: "audio/birre-dal-mondo/spiegazione-beer-tolt-islanda.mp3",
                 questionText: "In Islanda esiste una gara a cavallo in cui si deve tenere un bicchiere di birra in mano: vero o falso?",
                 audioExtendedText: "In Islanda esiste una prova a cavallo chiamata Beer Tölt in cui si tiene un bicchiere di birra in mano cercando di non versarla: vero o falso?",
                 explanationText: "È vero: il tölt è un'andatura del cavallo islandese, capace di unire velocità e grande fluidità senza sobbalzi. Nella gara del Beer Tölt si tiene un boccale pieno in sella mentre il cavallo avanza spedito; alla fine si confrontano i bicchieri e vince chi ha versato meno birra, che a quel punto può berla. La prova serve proprio a testare la fluidità della cavalcata.",
@@ -195,7 +191,7 @@
                 shortName: "In Baviera nel Cinquecento esistevano norme che limitavano la birrificazione nei mesi caldi, spingendo a produrre birre più forti e resistenti come le Märzen: vero o falso?",
                 image: "immagini/birre-dal-mondo/marzen-baviera-mesi-caldi.webp",
                 audioFile: "audio/birre-dal-mondo/marzen-baviera-mesi-caldi.mp3",
-                videoFile: "video/birre-dal-mondo/spiegazione-marzen-baviera-mesi-caldi.mp4",
+                explanationAudioFile: "audio/birre-dal-mondo/spiegazione-marzen-baviera-mesi-caldi.mp3",
                 questionText: "In Baviera nel Cinquecento esistevano norme che limitavano la birrificazione nei mesi in certi mesi dell'anno: vero o falso?",
                 audioExtendedText: "In Baviera nel Cinquecento esistevano norme che limitavano la birrificazione nei mesi in certi mesi dell'anno: vero o falso?",
                 explanationText: "È vero: senza le moderne celle frigorifere, fare birra d'estate portava facilmente a contaminazioni. In Baviera (con ordinanze come quella del 1553) si vietava di brassare tra San Giorgio (23 aprile) e San Michele (29 settembre) ovvero nei mesi più caldi dell'anno!",
@@ -207,7 +203,7 @@
                 shortName: "La birra tradizionale finlandese Sahti è una lager limpida molto gassata, vero o falso?",
                 image: "immagini/birre-dal-mondo/sahti-finlandia.webp",
                 audioFile: "audio/birre-dal-mondo/sahti-finlandia.mp3",
-                videoFile: "video/birre-dal-mondo/spiegazione-sahti-finlandia.mp4",
+                explanationAudioFile: "audio/birre-dal-mondo/spiegazione-sahti-finlandia.mp3",
                 questionText: "La birra tradizionale finlandese Sahti è una lager limpida molto gassata, vero o falso?",
                 audioExtendedText: "La birra tradizionale finlandese Sahti è una lager limpida molto gassata. Vero o falso?",
                 explanationText: "È falso: il Sahti è un'antica birra contadina finlandese, torbida, poco gassata e ad alta fermentazione. Il mosto in genere non viene bollito: si filtra attraverso rami di ginepro in un tronco scavato chiamato kuurna. Tradizionalmente si usava il lievito di panificazione, che dona note di banana.",
@@ -219,7 +215,7 @@
                 shortName: "In Nord America il secolo scorso per festeggiare Halloween nacque la birra alla zucca: vero o falso?",
                 image: "immagini/birre-dal-mondo/birra-alla-zucca-halloween.webp",
                 audioFile: "audio/birre-dal-mondo/birra-alla-zucca-halloween.mp3",
-                videoFile: "video/birre-dal-mondo/spiegazione-birra-alla-zucca-halloween.mp4",
+                explanationAudioFile: "audio/birre-dal-mondo/spiegazione-birra-alla-zucca-halloween.mp3",
                 questionText: "In Nord America il secolo scorso per festeggiare Halloween nacque la birra alla zucca: vero o falso?",
                 audioExtendedText: "L'uso della zucca per fare birra in Nord America è un'invenzione nata solo negli ultimi decenni del secolo scorso, un'idea di marketing abbinata alla sempre più popolare festa di Halloween? Vero o falso?",
                 explanationText: "È falso: i coloni nordamericani usavano già la zucca per fare birra in epoca coloniale, quando il malto scarseggiava, ricavandone zuccheri fermentabili. La testimonianza più antica è una ricetta del 1771 inviata all'American Philosophical Society, mentre il legame con Halloween è una moda craft recente.",
@@ -231,7 +227,7 @@
                 shortName: "Le India Pale Ale (IPA) furono create con il tè bianco in epoca coloniale: vero o falso?",
                 image: "immagini/birre-dal-mondo/ipa-te-bianco-colonie.webp",
                 audioFile: "audio/birre-dal-mondo/ipa-te-bianco-colonie.mp3",
-                videoFile: "video/birre-dal-mondo/spiegazione-ipa-te-bianco-colonie.mp4",
+                explanationAudioFile: "audio/birre-dal-mondo/spiegazione-ipa-te-bianco-colonie.mp3",
                 questionText: "Le India Pale Ale (IPA) furono create con il tè bianco in epoca coloniale: vero o falso?",
                 audioExtendedText: "Le India Pale Ale nacquero ai tempi delle colonie, quando i produttori sfruttarono il tè bianco nelle birre per dare amaro e un profumo speciale che ricordava terre lontane ed esotiche. Vero o falso?",
                 explanationText: "È falso: le IPA non nacquero con il tè bianco! Erano diffuse tra Sette e Ottocento e spedite verso l'India britannica: la tipica luppolatura abbondante aiutava la conservazione durante il lungo viaggio. Non furono però «inventate» per l'India: il nome «India Pale Ale» compare solo verso il 1829, quando birre chiare e luppolate esistevano già da tempo.",
@@ -243,7 +239,7 @@
                 shortName: "A Colonia i camerieri nei pub portano birra a chi si siede anche se non viene ordinata: vero o falso?",
                 image: "immagini/birre-dal-mondo/kolsch-kobbes-colonia.webp",
                 audioFile: "audio/birre-dal-mondo/kolsch-kobbes-colonia.mp3",
-                videoFile: "video/birre-dal-mondo/spiegazione-kolsch-kobbes-colonia.mp4",
+                explanationAudioFile: "audio/birre-dal-mondo/spiegazione-kolsch-kobbes-colonia.mp3",
                 questionText: "A Colonia i camerieri nei pub portano birra a chi si siede anche se non viene ordinata: vero o falso?",
                 audioExtendedText: "A Colonia, in Germania, nei locali tradizionali i camerieri servono birra e sostituiscono i bicchieri vuoti di Kölsch senza che il cliente mai debba ordinarla: vero o falso?",
                 explanationText: "È vero: nei tradizionali Brauhaus di Colonia il servizio della Kölsch funziona a ciclo continuo. I camerieri, chiamati Köbes, girano con appositi vassoi circolari e sostituiscono ogni bicchiere vuoto con uno fresco da 20 centilitri segnando una tacca sul sottobicchiere; l'unico modo per fermarli è appoggiare il sottobicchiere sopra il bicchiere vuoto, per far sapere che è arrivata l'ora di arrendersi!",
@@ -255,7 +251,7 @@
                 shortName: "Nei pub inglesi esiste un bicchiere alto circa un metro: vero o falso?",
                 image: "immagini/birre-dal-mondo/yard-of-ale-pub-inglesi.webp",
                 audioFile: "audio/birre-dal-mondo/yard-of-ale-pub-inglesi.mp3",
-                videoFile: "video/birre-dal-mondo/spiegazione-yard-of-ale-pub-inglesi.mp4",
+                explanationAudioFile: "audio/birre-dal-mondo/spiegazione-yard-of-ale-pub-inglesi.mp3",
                 questionText: "Nei pub inglesi esiste un bicchiere alto circa un metro: vero o falso?",
                 audioExtendedText: "Nei pub tradizionali inglesi esiste una sfida in cui si beve la birra da un lunghissimo bicchiere di vetro alto circa un metro: vero o falso?",
                 explanationText: "È vero: la yard of ale è uno storico bicchiere britannico lungo circa un metro, con una base sferica a bulbo e un collo svasato. Bere fino all'ultima goccia senza versare la birra richiede una tecnica precisa: quando l'aria entra nel bulbo finale, la birra schizza fuori di colpo rischiando di fare una doccia allo sfidante!",
@@ -267,7 +263,7 @@
                 shortName: "L'Oktoberfest di Monaco si svolge interamente a ottobre come indica il nome: vero o falso?",
                 image: "immagini/birre-dal-mondo/oktoberfest-ottobre-inverno.webp",
                 audioFile: "audio/birre-dal-mondo/oktoberfest-ottobre-inverno.mp3",
-                videoFile: "video/birre-dal-mondo/spiegazione-oktoberfest-ottobre-inverno.mp4",
+                explanationAudioFile: "audio/birre-dal-mondo/spiegazione-oktoberfest-ottobre-inverno.mp3",
                 questionText: "L'Oktoberfest di Monaco si svolge interamente a ottobre come indica il nome: vero o falso?",
                 audioExtendedText: "L'Oktoberfest di Monaco si svolge interamente a ottobre come indica il nome: vero o falso?",
                 explanationText: "È falso: nonostante il nome, l'Oktoberfest inizia già a metà settembre e termina nella prima domenica di ottobre, proprio per sfruttare giornate dal clima più mite. Inoltre non ha origini medievali: nacque nel 1810 come festa pubblica e corsa di cavalli per celebrare le nozze del principe ereditario Ludovico di Baviera.",
@@ -279,7 +275,7 @@
                 shortName: "Le birre trappiste autentiche vengono prodotte esclusivamente in Belgio: vero o falso?",
                 image: "immagini/birre-dal-mondo/birre-trappiste-solo-belgio.webp",
                 audioFile: "audio/birre-dal-mondo/birre-trappiste-solo-belgio.mp3",
-                videoFile: "video/birre-dal-mondo/spiegazione-birre-trappiste-solo-belgio.mp4",
+                explanationAudioFile: "audio/birre-dal-mondo/spiegazione-birre-trappiste-solo-belgio.mp3",
                 questionText: "Le birre trappiste autentiche vengono prodotte esclusivamente in Belgio: vero o falso?",
                 audioExtendedText: "Per potersi fregiare del marchio ufficiale di birra trappista autentica, una birra deve essere prodotta obbligatoriamente all'interno di un'abbazia situata in Belgio: vero o falso?",
                 explanationText: "È falso: il Belgio ospita la maggior parte dei monasteri trappisti, ma il marchio Authentic Trappist Product non è legato a un solo paese. Esistono birrifici trappisti riconosciuti anche al di fuori del Belgio, come nei Paesi Bassi, in Inghilterra e in Italia.",
@@ -324,6 +320,7 @@
             player.pause();
             if ("speechSynthesis" in window) speechSynthesis.cancel();
             $("btnQuestionAudio").textContent = "▶ Ascolta la domanda";
+            $("btnExplainAudio").textContent = "▶ Ascolta la spiegazione";
         }
 
         function toggleAudio(button, file, text) {
@@ -392,8 +389,6 @@
             $("vf").hidden = revealed;
             $("btnQuestionAudio").hidden = revealed;
             $("answerArea").hidden = !revealed;
-
-            const vid = $("explanationVideo");
             if (revealed) {
                 const v = $("verdict");
                 if (!answered) {
@@ -407,10 +402,6 @@
                     v.textContent = `✗ Hai risposto ${word(chosen)}: la risposta è ${word(q.correctAnswer)}`;
                 }
                 $("explain").textContent = q.explanationText;
-                const vSrc = q.videoFile || `video/birre-dal-mondo/spiegazione-${q.slug}.mp4`;
-                if (vid.getAttribute("src") !== vSrc) vid.src = vSrc;
-            } else {
-                vid.pause();
             }
 
             const last = state.currentIndex === TOTAL - 1;
@@ -421,7 +412,6 @@
         }
 
         function renderSummary() {
-            $("explanationVideo").pause();
             $("score").textContent = `${score()} / ${TOTAL}`;
             $("list").replaceChildren(...BIRRE_DAL_MONDO_QUESTIONS.map((q, i) => {
                 const a = state.answers[q.id];
@@ -459,7 +449,6 @@
 
         function ask(text, noLabel, yesLabel, onNo, onYes) {
             stopAudio();
-            $("explanationVideo").pause();
             $("modalText").textContent = text;
             $("modalNo").textContent = noLabel;
             $("modalYes").textContent = yesLabel;
@@ -486,6 +475,10 @@
         $("btnQuestionAudio").onclick = () => {
             const q = BIRRE_DAL_MONDO_QUESTIONS[state.currentIndex];
             toggleAudio($("btnQuestionAudio"), q.audioFile, q.audioExtendedText || q.questionText);
+        };
+        $("btnExplainAudio").onclick = () => {
+            const q = BIRRE_DAL_MONDO_QUESTIONS[state.currentIndex];
+            toggleAudio($("btnExplainAudio"), q.explanationAudioFile, q.explanationText);
         };
 
         $("logo").onclick = () => ask("Vuoi davvero abbandonare il gioco?", "Resta nel gioco", "Esci al sito",
