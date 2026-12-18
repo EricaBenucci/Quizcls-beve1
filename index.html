@@ -28,7 +28,8 @@
 
         main { flex: 1; width: 100%; max-width: 900px; margin: 0 auto; padding: 8px; }
         .box { background: rgba(15,15,15,.92); border: 1px solid rgba(224,172,76,.45); border-radius: 16px; padding: 12px; text-align: center; }
-        h1 { margin: 2px 0; font-size: 1.5rem; color: #e0ac4c; }
+        h1 { margin: 2px 0; font-size: 1.28rem; color: #e0ac4c; display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: nowrap; white-space: nowrap; max-width: 100%; line-height: 1.15; }
+        .title-glass { height: 1.45em; width: auto; display: inline-block; vertical-align: middle; flex-shrink: 0; }
         .tagline { margin: 0 0 10px; font-size: .72rem; font-weight: 700; text-transform: uppercase; }
         h2 { margin: 0 0 8px; font-size: 1rem; color: #e0ac4c; text-transform: uppercase; letter-spacing: .8px; }
 
@@ -74,7 +75,8 @@
             #btnSite img { height: 82px; }
             main { padding: 20px; }
             .box { padding: 24px; }
-            h1 { font-size: 2.1rem; }
+            h1 { font-size: 2.1rem; gap: 8px; }
+            .title-glass { height: 1.55em; }
             .tagline { font-size: 1rem; margin-bottom: 18px; }
             .grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
             .topic { flex-direction: column; min-height: 135px; }
@@ -97,7 +99,7 @@
 
     <main>
         <section class="box">
-            <h1>CHI LA SA LA BEVE!</h1>
+            <h1>CHI LA SA... <img src="calice-titolo.png" alt="" class="title-glass" aria-hidden="true"> LA BEVE!</h1>
             <p class="tagline">Quiz di birra • Sfida gli amici • Impara • Divertiti!</p>
             <h2>Scegli la sfida</h2>
 
